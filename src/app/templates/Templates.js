@@ -38,13 +38,13 @@ export const GridAutoFitTemplate = styled.div`
   display: grid;
   grid-template-columns: repeat(
     auto-fill,
-    minmax(${(props) => props.minmax || "330px"}, 1fr)
+    minmax(min(${(props) => props.$minmax || props.minmax || "330px"}, 100%), 1fr)
   );
   grid-auto-rows: 1fr;
-  justify-items: center;
+  justify-items: stretch;
   width: 100%;
   max-width: 1240px;
-  gap: 40px 25px;
+  gap: 28px 24px;
 
   @media ${device.mobileL} {
     grid-template-columns: 1fr;

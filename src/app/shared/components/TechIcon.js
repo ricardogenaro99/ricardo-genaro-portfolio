@@ -4,12 +4,19 @@ import {
   SiAngular,
   SiAstro,
   SiCss,
+  SiHono,
   SiHtml5,
   SiNodedotjs,
   SiObsidian,
+  SiPostgresql,
   SiReact,
   SiSpringboot,
+  SiTailwindcss,
+  SiTurborepo,
+  SiTypescript,
+  SiVercel,
   SiVuedotjs,
+  SiZod,
 } from "react-icons/si";
 
 export const AstroIcon = SiAstro;
@@ -26,6 +33,13 @@ const iconMap = {
   springBoot: SiSpringboot,
   astro: SiAstro,
   obsidian: SiObsidian,
+  hono: SiHono,
+  postgresql: SiPostgresql,
+  vercel: SiVercel,
+  turborepo: SiTurborepo,
+  typescript: SiTypescript,
+  tailwind: SiTailwindcss,
+  zod: SiZod,
 };
 
 const TechIcon = ({ name, ...props }) => {

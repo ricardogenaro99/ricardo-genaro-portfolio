@@ -138,13 +138,103 @@ export const ICONS_TECH = [
       color: "#FFFFFF",
     },
   },
+  {
+    name: "hono",
+    label: "Hono v4",
+    active: true,
+    visible: false,
+    bgColor: "#E36002",
+    logo: "hono",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "postgresql",
+    label: "PostgreSQL (Neon)",
+    active: true,
+    visible: false,
+    bgColor: "#336791",
+    logo: "postgresql",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "turborepo",
+    label: "Turborepo",
+    active: true,
+    visible: false,
+    bgColor: "#EF4444",
+    logo: "turborepo",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "vercel",
+    label: "Vercel",
+    active: true,
+    visible: false,
+    bgColor: "#111827",
+    logo: "vercel",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "typescript",
+    label: "TypeScript",
+    active: true,
+    visible: false,
+    bgColor: "#3178C6",
+    logo: "typescript",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "tailwind",
+    label: "Tailwind CSS",
+    active: true,
+    visible: false,
+    bgColor: "#06B6D4",
+    logo: "tailwind",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
+    name: "zod",
+    label: "Zod",
+    active: true,
+    visible: false,
+    bgColor: "#3E67B1",
+    logo: "zod",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
 ].map(addId);
+
+export const ICONS_TECH_MAP = ICONS_TECH.reduce((acc, tech) => {
+  acc[tech.name] = tech;
+  return acc;
+}, {});
 
 export const PROJECTS = [
   {
     name: "_genaro_space",
+    featured: true,
     linkImage: inProcessImage,
-    tags: ["astro", "obsidian", "react", "node"],
+    tags: ["astro", "obsidian", "typescript", "tailwind", "zod", "vercel"],
     metadata: {
       rol: "Creator & Software Architect",
       tipo: "Publicación Editorial & Digital Garden",
@@ -167,8 +257,9 @@ export const PROJECTS = [
   },
   {
     name: "_quena",
+    featured: true,
     linkImage: quenaImage,
-    tags: ["react", "node"],
+    tags: ["react", "hono", "postgresql", "turborepo", "vercel"],
     metadata: {
       rol: "Creator & Full Stack Architect",
       tipo: "Plataforma Monorepo Full-Stack",
