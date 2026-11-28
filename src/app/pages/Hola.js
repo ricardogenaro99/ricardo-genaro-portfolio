@@ -62,7 +62,7 @@ const Hola = () => {
       </section>
       <section className="section-right">
         <CardAvatar>
-          <ImageWithSkeleton src={avatar} alt="avatar-profile" loading="lazy" />
+          <ImageWithSkeleton src={avatar} alt="avatar-profile" loading="eager" />
         </CardAvatar>
       </section>
     </HolaContainer>

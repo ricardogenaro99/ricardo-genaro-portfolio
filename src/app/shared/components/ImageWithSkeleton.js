@@ -34,7 +34,7 @@ const Skeleton = styled.div`
   );
   background-size: 200% 100%;
   animation: ${shimmer} 1.5s infinite linear;
-  display: ${(props) => (props.loaded ? "none" : "block")};
+  display: ${(props) => (props.$loaded ? "none" : "block")};
   z-index: 2;
   border-radius: inherit;
 `;
@@ -44,7 +44,7 @@ const StyledImage = styled.img`
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  opacity: ${(props) => (props.loaded ? 1 : 0)};
+  opacity: ${(props) => (props.$loaded ? 1 : 0)};
   transition: opacity 0.4s ease-in-out;
   z-index: 1;
   border-radius: inherit;
@@ -78,12 +78,12 @@ const ImageWithSkeleton = ({
 
   return (
     <SkeletonContainer className={className}>
-      <Skeleton loaded={loaded} />
+      <Skeleton $loaded={loaded} />
       <StyledImage
         ref={imgRef}
         src={src}
         alt={alt}
-        loaded={loaded}
+        $loaded={loaded}
         loading={loading}
         onLoad={() => setLoaded(true)}
         onError={handleError}

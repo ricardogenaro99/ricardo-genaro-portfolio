@@ -4,7 +4,7 @@ import { ComentMultiple } from "app/shared/components";
 import { removeAccents } from "app/shared/utils/globalFuntions";
 import { ContainerItemSectionPage } from "../styles/StyledComponents";
 
-const ModelContentSobreMi = ({ items }) => {
+const ModelContentSobreMi = ({ items = [] }) => {
   const location = useLocation();
 
   // Find the active item name from the hash
@@ -13,9 +13,10 @@ const ModelContentSobreMi = ({ items }) => {
   // Filter items based on active hash, or default to first item
   const filteredItems = activeHash
     ? items.filter((item) => removeAccents(item.itemName) === activeHash)
-    : [items[0]];
+    : items.slice(0, 1);
 
-  const itemsToRender = filteredItems.length > 0 ? filteredItems : [items[0]];
+  const itemsToRender =
+    filteredItems.length > 0 ? filteredItems : items.slice(0, 1);
 
   return (
     <Fragment>
@@ -27,24 +28,25 @@ const ModelContentSobreMi = ({ items }) => {
         </ComentMultiple>
       ) : null}
       <br />
-      {itemsToRender.map((item, i) => (
-        <Fragment key={i}>
+      {itemsToRender.map((item) => (
+        <Fragment key={item.itemName}>
           <ContainerItemSectionPage
             id={removeAccents(item.itemName)}
             className="active-item-page"
-            key={i}
           >
             &nbsp;
             <br />
             <h3 className="itemName">_{item.itemName}</h3>
-            {item.contentItem.map((e, j) => (
-              <Fragment key={j}>
-                &nbsp;
-                <br />
-                {e.titulo && <h4>{`// ${e.titulo}`}</h4>}
-                <ComentMultiple>{e.cuerpo}</ComentMultiple>
-              </Fragment>
-            ))}
+            {(Array.isArray(item.contentItem) ? item.contentItem : []).map(
+              (e, j) => (
+                <Fragment key={e.titulo || j}>
+                  &nbsp;
+                  <br />
+                  {e.titulo ? <h4>{`// ${e.titulo}`}</h4> : null}
+                  <ComentMultiple>{e.cuerpo}</ComentMultiple>
+                </Fragment>
+              )
+            )}
             &nbsp;
             <br />
           </ContainerItemSectionPage>

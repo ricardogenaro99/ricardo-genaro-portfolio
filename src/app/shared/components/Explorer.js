@@ -9,8 +9,10 @@ const Container = styled.aside`
   top: 0;
   > div {
     position: fixed;
-    height: calc(100% - var(--height-footer));
+    top: var(--height-header);
+    height: calc(100vh - var(--height-header) - var(--height-footer));
     width: var(--max-width-explorer);
+    overflow-y: auto;
     > section > * {
       outline: var(--outline);
     }
@@ -24,7 +26,10 @@ const Container = styled.aside`
   @media ${device.tabletM} {
     > div {
       position: relative;
+      top: auto;
+      height: auto;
       width: 100%;
+      overflow-y: visible;
 
       display: flex;
       flex-direction: column;

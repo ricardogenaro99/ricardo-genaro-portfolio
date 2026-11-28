@@ -510,7 +510,7 @@ export const SectionExplorerProyectos = styled.div`
         display: flex;
         align-items: center;
         cursor: pointer;
-        gap: 5px;
+        gap: 8px;
       }
       &:hover {
         color: var(--secondary-color-gray-hover-item);

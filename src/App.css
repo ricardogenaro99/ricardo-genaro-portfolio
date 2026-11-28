@@ -1,6 +1,6 @@
 .App {
   min-height: 100vh;
-  font-size: var(--size-lables);
+  font-size: var(--size-labels);
   color: var(--secondary-color-gray);
   display: grid;
   grid-template-columns: 1fr;

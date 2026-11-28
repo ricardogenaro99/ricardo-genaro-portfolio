@@ -26,7 +26,18 @@ const CheckedContainer = styled.label`
   }
 
   .cbx-input {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .cbx-input:focus-visible + .flip {
+    outline: 2px solid var(--accent-color-orange);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   .cbx-input:checked + .cbx {

@@ -63,6 +63,11 @@ export const ContentSobreMi = styled.div`
   }
 `;
 
+export const SobreMiContentWrapper = styled.div`
+  max-width: 1100px;
+  width: 100%;
+`;
+
 export const ContainerItemSectionPage = styled.div`
   background: transparent;
   padding-left: 30px;

@@ -31,12 +31,12 @@ const TabItem = styled(Link)`
   padding: 0 16px;
   height: 100%;
   border-right: 1px solid var(--lines-color);
-  background: ${(props) => (props.active ? "var(--primary-color-blue-active)" : "transparent")};
-  color: ${(props) => (props.active ? "var(--secondary-color-white)" : "var(--secondary-color-gray)")};
+  background: ${(props) => (props.$active ? "var(--primary-color-blue-active)" : "transparent")};
+  color: ${(props) => (props.$active ? "var(--secondary-color-white)" : "var(--secondary-color-gray)")};
   font-family: "Fira Code", monospace;
   font-size: 12px;
   text-decoration: none;
-  border-bottom: 1px solid ${(props) => (props.active ? "var(--accent-color-orange)" : "transparent")};
+  border-bottom: 1px solid ${(props) => (props.$active ? "var(--accent-color-orange)" : "transparent")};
   transition: background 0.15s ease, color 0.15s ease;
 
   &:hover {
@@ -53,7 +53,7 @@ const TabItem = styled(Link)`
   .close-icon {
     margin-left: 10px;
     font-size: 14px;
-    opacity: ${(props) => (props.active ? 1 : 0)};
+    opacity: ${(props) => (props.$active ? 1 : 0)};
     transition: opacity 0.15s ease;
     display: flex;
     align-items: center;
@@ -96,7 +96,7 @@ const EditorTabBar = ({ tabs = [] }) => {
         const destination = tab.hash ? `${tab.path}${tab.hash}` : tab.path;
 
         return (
-          <TabItem key={i} to={destination} active={isActive ? 1 : 0}>
+          <TabItem key={i} to={destination} $active={isActive}>
             <span className="file-icon">{getFileIcon(tab.name)}</span>
             <span>{tab.name}</span>
             <span className="close-icon">

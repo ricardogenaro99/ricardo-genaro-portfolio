@@ -2,7 +2,6 @@ import styled from "styled-components";
 import { device } from "../../../styles/Breakpoints";
 
 export const FooterContainer = styled.div`
-  position: absolute;
   bottom: 0;
   width: 100%;
   position: fixed;

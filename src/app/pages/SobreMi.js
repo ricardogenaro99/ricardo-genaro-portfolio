@@ -6,6 +6,7 @@ import {
   SobreMiFormacionExperiencia,
   SobreMiIndex,
 } from "app/components/sobre-mi";
+import { SobreMiContentWrapper } from "app/components/sobre-mi/styles/StyledComponents";
 import { Enumeracion, Explorer, EditorTabBar } from "app/shared/components";
 import {
   ContainerExplorerAndContentTemplate,
@@ -38,7 +39,7 @@ const SobreMi = () => {
       <EditorPaneTemplate>
         <EditorTabBar tabs={sobreMiTabs} />
         <WorkStationSectionTemplate ref={scrollRef}>
-          <div style={{ maxWidth: "1100px", width: "100%" }}>
+          <SobreMiContentWrapper>
             <Enumeracion>
               <Routes>
                 <Route path="/">
@@ -58,7 +59,7 @@ const SobreMi = () => {
                 />
               </Routes>
             </Enumeracion>
-          </div>
+          </SobreMiContentWrapper>
         </WorkStationSectionTemplate>
       </EditorPaneTemplate>
     </ContainerExplorerAndContentTemplate>
