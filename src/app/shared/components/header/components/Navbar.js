@@ -4,7 +4,7 @@ import { URL_GENARO_SPACE } from "app/shared/utils/globalConsts";
 
 const Navbar = ({ watchMenu, clickItemMenu }) => {
   return (
-    <Nav watchMenu={watchMenu}>
+    <Nav $watchMenu={watchMenu}>
       <section>
         <NavLinkComponent clickItemMenu={clickItemMenu} name="_hola" />
         <NavLinkComponent

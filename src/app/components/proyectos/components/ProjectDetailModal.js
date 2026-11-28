@@ -9,9 +9,9 @@ import { inProcessImage } from "app/assets/proyectos";
 import { ImageWithSkeleton } from "app/shared/components";
 import { ProjectTechPill, isGithubLink } from "./CardProyecto";
 import {
-  CardTitleGroup,
-  CategoryPill,
-  FeaturedBadge,
+  CardMeta,
+  CardMetaFeatured,
+  CardMetaSeparator,
   ModalActionLink,
   ModalActionsBar,
   ModalBackdrop,
@@ -31,9 +31,6 @@ import {
   ModalTechGrid,
   ModalTitle,
   ModalTopBar,
-  ModalTopMeta,
-  WindowDot,
-  WindowDots,
 } from "../styles/StyledComponents";
 
 const ProjectDetailModal = ({ project, onClose }) => {
@@ -82,6 +79,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
     : [];
   const tags = project.tags || [];
   const links = project.projects || [];
+  const category = project.metadata?.categoria || null;
 
   return ReactDOM.createPortal(
     <ModalBackdrop onClick={handleBackdropClick}>
@@ -93,14 +91,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
         tabIndex={-1}
       >
         <ModalTopBar>
-          <ModalTopMeta>
-            <WindowDots aria-hidden="true">
-              <WindowDot $dotColor="#ff5f56" />
-              <WindowDot $dotColor="#ffbd2e" />
-              <WindowDot $dotColor="#27c93f" />
-            </WindowDots>
-            <ModalPath>{`~/proyectos/${project.name}.json`}</ModalPath>
-          </ModalTopMeta>
+          <ModalPath>{`~/proyectos/${project.name}`}</ModalPath>
 
           <ModalCloseButton
             type="button"
@@ -122,17 +113,21 @@ const ProjectDetailModal = ({ project, onClose }) => {
           </ModalMediaFrame>
 
           <ModalHeader>
-            <CardTitleGroup>
-              <ModalTitle id="project-detail-modal-title">
-                {project.name}
-              </ModalTitle>
-              {project.featured ? (
-                <FeaturedBadge>FEATURED</FeaturedBadge>
-              ) : null}
-            </CardTitleGroup>
-            {project.metadata?.categoria ? (
-              <CategoryPill>{project.metadata.categoria}</CategoryPill>
+            {project.featured || category ? (
+              <CardMeta>
+                {project.featured ? (
+                  <CardMetaFeatured>Destacado</CardMetaFeatured>
+                ) : null}
+                {project.featured && category ? (
+                  <CardMetaSeparator aria-hidden="true">·</CardMetaSeparator>
+                ) : null}
+                {category ? <span>{category}</span> : null}
+              </CardMeta>
             ) : null}
+
+            <ModalTitle id="project-detail-modal-title">
+              {project.name}
+            </ModalTitle>
           </ModalHeader>
 
           <ModalDescription>{project.description}</ModalDescription>

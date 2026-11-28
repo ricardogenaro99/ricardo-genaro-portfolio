@@ -15,15 +15,20 @@ describe("Proyectos page", () => {
     vi.restoreAllMocks();
   });
 
-  test("renderiza proyectos destacados y otros proyectos sin TechOverlay ni .icons-tag", () => {
+  test("renderiza workspace editorial, proyectos sin chrome falso ni scrollbars internos", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const { container } = renderProyectos();
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Proyectos" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
 
     expect(
       screen.getByRole("heading", { name: "// proyectos destacados" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "// otros proyectos" })
+      screen.getByRole("heading", { name: "// más proyectos" })
     ).toBeInTheDocument();
 
     expect(
@@ -43,22 +48,130 @@ describe("Proyectos page", () => {
       screen.getByRole("heading", { name: "_inicip" })
     ).toBeInTheDocument();
 
-    expect(screen.getAllByText("FEATURED")).toHaveLength(2);
+    // Sin badges/chrome falso tipo macOS o overlay viejo
+    expect(screen.queryByText("FEATURED")).toBeNull();
+    expect(screen.queryByText(/~\/projects\//i)).toBeNull();
+    expect(container.querySelector(".icons-tag")).toBeNull();
+
+    // Indicador limpio de destacado y tech pills sin cajas anidadas
+    expect(screen.getAllByText("Destacado")).toHaveLength(2);
     expect(screen.getByText("Hono v4")).toBeInTheDocument();
     expect(screen.getByText("PostgreSQL (Neon)")).toBeInTheDocument();
     expect(screen.getByText("Turborepo")).toBeInTheDocument();
     expect(screen.getByText("+1")).toBeInTheDocument();
 
-    expect(container.querySelector(".icons-tag")).toBeNull();
+    // Sin scrollbars internos en las tarjetas de proyecto
+    const descriptions = container.querySelectorAll("article p");
+    expect(descriptions.length).toBe(6);
+    descriptions.forEach((paragraph) => {
+      const overflowY = window.getComputedStyle(paragraph).overflowY;
+      expect(overflowY).not.toBe("auto");
+      expect(overflowY).not.toBe("scroll");
+    });
+
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  test("abre ProjectDetailModal al hacer clic en ver-detalles con arquitectura, todas las tecnologías y todos los enlaces", () => {
+  test("barra de filtros rápidos sincronizada actualiza contador, adapta layout a 1 resultado spotlight y Restablecer todos restaura", () => {
+    renderProyectos();
+
+    const quickFiltersGroup = screen.getByRole("group", {
+      name: /filtros rápidos por tecnología/i,
+    });
+    const quickScope = within(quickFiltersGroup);
+
+    const getFilterCheckbox = (id) => document.getElementById(id);
+    const getQuickChip = (label) =>
+      quickScope.getByRole("button", { name: label });
+
+    expect(
+      screen.queryByRole("button", { name: /restablecer todos/i })
+    ).toBeNull();
+
+    ["React", "AWS", "Node JS", "Spring Boot", "Astro", "Obsidian"].forEach(
+      (label) => {
+        expect(getQuickChip(label)).toHaveAttribute("aria-pressed", "true");
+      }
+    );
+
+    // Desactivamos chips dejando solo Spring Boot -> 1 resultado en spotlight
+    fireEvent.click(getQuickChip("React"));
+    fireEvent.click(getQuickChip("AWS"));
+    fireEvent.click(getQuickChip("Node JS"));
+    fireEvent.click(getQuickChip("Astro"));
+    fireEvent.click(getQuickChip("Obsidian"));
+
+    expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
+    expect(getFilterCheckbox("react")).not.toBeChecked();
+    expect(getQuickChip("Spring Boot")).toHaveAttribute("aria-pressed", "true");
+    expect(getFilterCheckbox("springBoot")).toBeChecked();
+
+    expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /restablecer todos/i })
+    ).toBeInTheDocument();
+
+    expect(
+      screen.queryByRole("heading", { name: "// proyectos destacados" })
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "// proyecto" })
+    ).toBeInTheDocument();
+
+    const spotlightCard = screen
+      .getByRole("heading", { name: "_challenge-cart" })
+      .closest("article");
+    expect(spotlightCard).toHaveAttribute("data-layout", "spotlight");
+    expect(screen.queryByRole("heading", { name: "_quena" })).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: "_genaro_space" })
+    ).toBeNull();
+
+    // Restablecer todos vuelve a mostrar los 6 proyectos y sincroniza chips + sidebar
+    fireEvent.click(
+      screen.getByRole("button", { name: /restablecer todos/i })
+    );
+    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /restablecer todos/i })
+    ).toBeNull();
+    expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "true");
+    expect(getFilterCheckbox("react")).toBeChecked();
+    expect(
+      screen.getByRole("heading", { name: "// proyectos destacados" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "_genaro_space" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
+
+    // También sincroniza desde checkboxes del sidebar al desactivar todos los filtros
+    fireEvent.click(getFilterCheckbox("react"));
+    fireEvent.click(getFilterCheckbox("aws"));
+    fireEvent.click(getFilterCheckbox("node"));
+    fireEvent.click(getFilterCheckbox("springBoot"));
+    fireEvent.click(getFilterCheckbox("astro"));
+    fireEvent.click(getFilterCheckbox("obsidian"));
+
+    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /restablecer todos/i })
+    ).toBeInTheDocument();
+
+    // Activamos solo AWS (sin proyectos asociados): muestra estado vacío
+    fireEvent.click(getFilterCheckbox("aws"));
+    expect(screen.getByText("0 proyectos filtrados")).toBeInTheDocument();
+    expect(
+      screen.getByText("No se encontraron proyectos")
+    ).toBeInTheDocument();
+  });
+
+  test("abre ProjectDetailModal al hacer clic en Ver detalles con arquitectura, todas las tecnologías y todos los enlaces", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderProyectos();
 
     const detailsButtons = screen.getAllByRole("button", {
-      name: /ver-detalles/i,
+      name: /ver detalles/i,
     });
     // _genaro_space es la primera tarjeta destacada
     fireEvent.click(detailsButtons[0]);
@@ -70,7 +183,7 @@ describe("Proyectos page", () => {
 
     const modalScope = within(dialog);
     expect(
-      modalScope.getByText("~/proyectos/_genaro_space.json")
+      modalScope.getByText("~/proyectos/_genaro_space")
     ).toBeInTheDocument();
     expect(
       modalScope.getByRole("heading", { name: "// detalles & arquitectura" })
@@ -146,51 +259,5 @@ describe("Proyectos page", () => {
     fireEvent.click(dialog.parentElement);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.body.style.overflow).toBe("");
-  });
-
-  test("filtra proyectos en tiempo real desde el sidebar y muestra todos al desactivar todos los filtros", () => {
-    renderProyectos();
-
-    const getFilterCheckbox = (id) => document.getElementById(id);
-
-    // Desactivamos todos excepto Spring Boot
-    fireEvent.click(getFilterCheckbox("react"));
-    fireEvent.click(getFilterCheckbox("aws"));
-    fireEvent.click(getFilterCheckbox("node"));
-    fireEvent.click(getFilterCheckbox("astro"));
-    fireEvent.click(getFilterCheckbox("obsidian"));
-
-    expect(
-      screen.queryByRole("heading", { name: "// proyectos destacados" })
-    ).toBeNull();
-    expect(
-      screen.getByRole("heading", { name: "// otros proyectos" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_challenge-cart" })
-    ).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "_quena" })).toBeNull();
-    expect(
-      screen.queryByRole("heading", { name: "_genaro_space" })
-    ).toBeNull();
-
-    // Desactivamos el último filtro activo (springBoot): deben volver a mostrarse todos
-    fireEvent.click(getFilterCheckbox("springBoot"));
-    expect(
-      screen.getByRole("heading", { name: "// proyectos destacados" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_genaro_space" })
-    ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_workfast" })
-    ).toBeInTheDocument();
-
-    // Activamos solo AWS (sin proyectos asociados): muestra estado vacío
-    fireEvent.click(getFilterCheckbox("aws"));
-    expect(
-      screen.getByText("No se encontraron proyectos")
-    ).toBeInTheDocument();
   });
 });

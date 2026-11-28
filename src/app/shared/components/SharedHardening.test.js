@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import Accordion from "./accordion/Accordion";
 import Checked from "./Checked";
 import EditorTabBar from "./EditorTabBar";
+import Navbar from "./header/components/Navbar";
 import ImageWithSkeleton from "./ImageWithSkeleton";
 
 describe("FED-13 Shared UI & a11y hardening", () => {
@@ -161,6 +162,29 @@ describe("FED-13 Shared UI & a11y hardening", () => {
     fireEvent.load(img);
     expect(img).not.toHaveAttribute("loaded");
     expect(container.querySelector("[loaded]")).toBeNull();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  test("Navbar usa prop transitoria $watchMenu sin filtrarla al DOM", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const { container, rerender } = render(
+      <MemoryRouter initialEntries={["/proyectos"]}>
+        <Navbar watchMenu={false} clickItemMenu={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    const nav = container.querySelector("nav");
+    expect(nav).toBeInTheDocument();
+    expect(nav).not.toHaveAttribute("watchmenu");
+    expect(screen.getByRole("link", { name: "_proyectos" })).toBeInTheDocument();
+
+    rerender(
+      <MemoryRouter initialEntries={["/proyectos"]}>
+        <Navbar watchMenu={true} clickItemMenu={vi.fn()} />
+      </MemoryRouter>
+    );
+    expect(nav).not.toHaveAttribute("watchmenu");
     expect(errorSpy).not.toHaveBeenCalled();
   });
 });
