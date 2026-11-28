@@ -64,14 +64,23 @@ const SectionsExplorer = [
 ];
 
 const initialForm = {
-  nombre: null,
-  email: null,
-  mensaje: null,
+  nombre: "",
+  email: "",
+  mensaje: "",
 };
 
 const Contactame = () => {
-  const { form, loading, response, handleChange, handleSubmit, resetForm } =
-    useForm(initialForm, validationsForm);
+  const {
+    form,
+    errors,
+    submitError,
+    loading,
+    response,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    resetForm,
+  } = useForm(initialForm, validationsForm);
 
   const contactameTabs = [{ name: "contactame.js", path: "/contactame" }];
   const location = useLocation();
@@ -91,15 +100,20 @@ const Contactame = () => {
         <ContentGridTemplate gridTemplateColumns="1fr 1fr">
           <WorkStationSectionTemplate ref={scrollRef1}>
             <ContainerCenterTemplate>
-              {!loading && !response && (
+              {loading ? (
+                <Loader />
+              ) : response ? (
+                <MensajeEnviado clickNuevoMensaje={resetForm} />
+              ) : (
                 <FormContactame
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   onSubmit={handleSubmit}
                   form={form}
+                  errors={errors}
+                  submitError={submitError}
                 />
               )}
-              {loading && <Loader />}
-              {response && <MensajeEnviado clickNuevoMensaje={resetForm} />}
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>
           <WorkStationSectionTemplate ref={scrollRef2}>

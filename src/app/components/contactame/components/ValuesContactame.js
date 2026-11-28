@@ -34,7 +34,7 @@ const ValuesContactame = ({ form }) => {
             <CodeStyleContainer key={i} padding={gapPadding} gap={gapCode}>
               <span className="code-orange">{key}</span>
               <span className="code-simb">{":"}</span>
-              <span className="code-cream code-join">'{value}',</span>
+              <span className="code-cream code-join">'{value ?? ""}',</span>
             </CodeStyleContainer>
           ))}
           <CodeStyleContainer padding={gapPadding} gap={gapCode}>
