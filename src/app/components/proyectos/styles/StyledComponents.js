@@ -542,6 +542,7 @@ export const TechMorePill = styled.span`
 
 export const CardFooter = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -552,7 +553,6 @@ export const CardFooter = styled.div`
   margin-top: auto;
 
   @media ${device.mobileL} {
-    flex-wrap: wrap;
     padding: 10px 16px;
   }
 `;

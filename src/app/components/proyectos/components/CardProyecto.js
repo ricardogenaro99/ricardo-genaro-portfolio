@@ -72,8 +72,7 @@ const CardProyecto = memo(
     const extraTagsCount = tags.length - visibleTags.length;
 
     const links = project.projects || [];
-    const primaryDemo =
-      links.find((item) => !isGithubLink(item.linkProject)) || null;
+    const demos = links.filter((item) => !isGithubLink(item.linkProject));
     const githubRepo =
       links.find((item) => isGithubLink(item.linkProject)) || null;
     const category = project.metadata?.categoria || null;
@@ -148,30 +147,32 @@ const CardProyecto = memo(
                 <span>Ver detalles</span>
               </DetailsButton>
 
-              {primaryDemo ? (
-                primaryDemo.prod ? (
+              {demos.map((demo, index) =>
+                demo.prod ? (
                   <ActionLinkButton
                     as="a"
-                    href={primaryDemo.linkProject}
+                    key={`${demo.alias || "ver-proyecto"}-${index}`}
+                    href={demo.linkProject}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={primaryDemo.alias || "ver-proyecto"}
+                    title={demo.alias || "ver-proyecto"}
                   >
-                    <span>{primaryDemo.alias || "ver-proyecto"}</span>
+                    <span>{demo.alias || "ver-proyecto"}</span>
                     <RiExternalLinkLine size={14} aria-hidden="true" />
                   </ActionLinkButton>
                 ) : (
                   <ActionLinkButton
                     type="button"
+                    key={`${demo.alias || "ver-proyecto"}-${index}`}
                     disabled
                     className="disabled"
-                    title={primaryDemo.alias || "ver-proyecto"}
+                    title={demo.alias || "ver-proyecto"}
                   >
-                    <span>{primaryDemo.alias || "ver-proyecto"}</span>
+                    <span>{demo.alias || "ver-proyecto"}</span>
                     <RiExternalLinkLine size={14} aria-hidden="true" />
                   </ActionLinkButton>
                 )
-              ) : null}
+              )}
 
               {githubRepo ? (
                 githubRepo.prod ? (

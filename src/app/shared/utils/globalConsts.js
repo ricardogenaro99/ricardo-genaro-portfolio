@@ -1,6 +1,7 @@
 import { v4 as uuid } from "uuid";
 import {
   quenaImage,
+  genaroSpaceImage,
   workfast,
   todoImage,
   challengeCart,
@@ -233,7 +234,7 @@ export const PROJECTS = [
   {
     name: "_genaro_space",
     featured: true,
-    linkImage: inProcessImage,
+    linkImage: genaroSpaceImage,
     tags: ["astro", "obsidian", "typescript", "tailwind", "zod", "vercel"],
     metadata: {
       rol: "Creator & Software Architect",
@@ -245,7 +246,7 @@ export const PROJECTS = [
     projects: [
       {
         alias: "ver-sitio",
-        linkProject: "https://genaro.space",
+        linkProject: "https://genaro-space.vercel.app/",
         prod: true,
       },
       {
@@ -270,7 +271,7 @@ export const PROJECTS = [
     projects: [
       {
         alias: "ver-proyecto",
-        linkProject: "https://quena.pe",
+        linkProject: "https://quena-pe.vercel.app",
         prod: true,
       },
       {
@@ -357,7 +358,7 @@ export const PROJECTS = [
     projects: [
       {
         linkProject: "https://inicip-escpograpnp.com/",
-        prod: true,
+        prod: false,
       },
     ],
   },
@@ -373,4 +374,4 @@ export const URL_GITHUB = "https://github.com/ricardogenaro99";
 
 export const URL_GITHUB_PORTFOLIO = "/ricardo-genaro-portfolio";
 
-export const URL_GENARO_SPACE = "https://genaro.space";
+export const URL_GENARO_SPACE = "https://genaro-space.vercel.app/";

@@ -34,6 +34,9 @@ describe("Proyectos page", () => {
     expect(
       screen.getByRole("heading", { name: "_genaro_space" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "_genaro_space" }).getAttribute("src")
+    ).toContain("genaro-space-home.png");
     expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "_workfast" })
@@ -70,6 +73,25 @@ describe("Proyectos page", () => {
     });
 
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  test("muestra todos los enlaces de demo de Workfast en la tarjeta", () => {
+    renderProyectos();
+
+    const workfastCard = screen
+      .getByRole("heading", { name: "_workfast" })
+      .closest("article");
+
+    expect(
+      within(workfastCard).getByRole("link", {
+        name: /ver-workfast-postulate/i,
+      })
+    ).toHaveAttribute("href", "https://workfast-postulate.vercel.app/");
+    expect(
+      within(workfastCard).getByRole("link", {
+        name: /ver-workfast-recruiter/i,
+      })
+    ).toHaveAttribute("href", "https://workfast-recruiter.vercel.app/");
   });
 
   test("barra de filtros rápidos sincronizada actualiza contador, adapta layout a 1 resultado spotlight y Restablecer todos restaura", () => {
@@ -208,7 +230,7 @@ describe("Proyectos page", () => {
     expect(modalScope.getByText("Zod")).toBeInTheDocument();
     expect(
       modalScope.getByRole("link", { name: /ver-sitio/i })
-    ).toHaveAttribute("href", "https://genaro.space");
+    ).toHaveAttribute("href", "https://genaro-space.vercel.app/");
     expect(
       modalScope.getByRole("link", { name: /ver-repo/i })
     ).toHaveAttribute(
