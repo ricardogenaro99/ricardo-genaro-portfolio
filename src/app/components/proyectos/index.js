@@ -1,17 +1,46 @@
-import CardProyecto from "./components/CardProyecto";
+import CardProyecto, { getReadableTechAccent } from "./components/CardProyecto";
 import ItemCheckSpanDefault from "./components/ItemCheckSpanDefault";
+import ProjectDetailModal from "./components/ProjectDetailModal";
 import {
+  AdaptiveProjectsGrid,
   ContainerProyectos,
   ContentProyectos,
+  EmptyProjectsState,
+  FeaturedProjectsGrid,
+  ProjectsSection,
+  QuickFilterChip,
+  QuickFiltersBar,
+  ResetFiltersButton,
   SectionExplorerProyectos,
-  TechOverlay,
+  SectionHeading,
+  TechChipIcon,
+  WorkspaceCount,
+  WorkspaceHeader,
+  WorkspaceHeaderTop,
+  WorkspaceTitle,
+  WorkspaceTitleGroup,
 } from "./styles/StyledComponents";
 
 export {
   CardProyecto,
+  getReadableTechAccent,
+  ProjectDetailModal,
   SectionExplorerProyectos,
   ContentProyectos,
   ContainerProyectos,
+  WorkspaceHeader,
+  WorkspaceHeaderTop,
+  WorkspaceTitleGroup,
+  WorkspaceTitle,
+  WorkspaceCount,
+  ResetFiltersButton,
+  QuickFiltersBar,
+  QuickFilterChip,
+  TechChipIcon,
+  ProjectsSection,
+  SectionHeading,
+  FeaturedProjectsGrid,
+  AdaptiveProjectsGrid,
+  EmptyProjectsState,
   ItemCheckSpanDefault,
-  TechOverlay,
 };

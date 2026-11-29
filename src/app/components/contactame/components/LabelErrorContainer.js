@@ -12,7 +12,11 @@ const LabelErrorContainer = ({ id, label, error }) => {
   return (
     <Container>
       <label htmlFor={id}>{textLabel} </label>
-      {error && <span className="error-msg">{error}</span>}
+      {error ? (
+        <span className="error-msg" role="alert">
+          {error}
+        </span>
+      ) : null}
     </Container>
   );
 };

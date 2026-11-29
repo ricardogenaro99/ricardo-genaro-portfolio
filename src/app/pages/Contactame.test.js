@@ -1,0 +1,216 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import {
+  CAMPO_EMAIL,
+  CAMPO_LETRAS_ESPACIOS,
+  CAMPO_MAX_CARACTERES,
+  CAMPO_REQUERIDO,
+} from "app/shared/validators/Messages";
+import { validationsForm } from "app/shared/validators/ValidationsForm";
+import Contactame from "./Contactame";
+
+const renderContactame = () =>
+  render(
+    <MemoryRouter initialEntries={["/contactame"]}>
+      <Contactame />
+    </MemoryRouter>
+  );
+
+describe("Contactame page", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  test("renderiza sin errores prematuros ni valores 'null' en la vista de código", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderContactame();
+
+    expect(screen.queryAllByRole("alert")).toHaveLength(0);
+    expect(screen.queryByText(/'null',/i)).toBeNull();
+    expect(screen.getAllByText("'',")).toHaveLength(3);
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  test("submit vacío muestra errores en los 3 campos y no llama a fetch; errores se asignan a cada campo sin sobrescribirse ni mutar form", () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: "true" }),
+    });
+
+    const originalForm = {
+      nombre: "123",
+      email: "correo-invalido",
+      mensaje: "a".repeat(256),
+    };
+    const frozenSnapshot = { ...originalForm };
+    const unitErrors = validationsForm(originalForm);
+
+    expect(originalForm).toEqual(frozenSnapshot);
+    expect(unitErrors).toEqual({
+      nombre: CAMPO_LETRAS_ESPACIOS,
+      email: CAMPO_EMAIL,
+      mensaje: CAMPO_MAX_CARACTERES("Mensaje", 255),
+    });
+
+    renderContactame();
+
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const alerts = screen.getAllByRole("alert");
+    expect(alerts).toHaveLength(3);
+    alerts.forEach((alert) => {
+      expect(alert).toHaveTextContent(CAMPO_REQUERIDO);
+    });
+
+    expect(screen.getByLabelText(/_nombre:/i)).toHaveAttribute(
+      "aria-invalid",
+      "true"
+    );
+    expect(screen.getByLabelText(/_email:/i)).toHaveAttribute(
+      "aria-invalid",
+      "true"
+    );
+    expect(screen.getByLabelText(/_mensaje:/i)).toHaveAttribute(
+      "aria-invalid",
+      "true"
+    );
+
+    // Verifica que al ingresar valores inválidos distintos en cada campo se muestran sus mensajes diferenciados
+    fireEvent.change(screen.getByLabelText(/_nombre:/i), {
+      target: { name: "nombre", value: "Ricardo123" },
+    });
+    fireEvent.change(screen.getByLabelText(/_email:/i), {
+      target: { name: "email", value: "correo-malo" },
+    });
+    fireEvent.change(screen.getByLabelText(/_mensaje:/i), {
+      target: { name: "mensaje", value: "x".repeat(260) },
+    });
+
+    expect(screen.getByText(CAMPO_LETRAS_ESPACIOS)).toBeInTheDocument();
+    expect(screen.getByText(CAMPO_EMAIL)).toBeInTheDocument();
+    expect(
+      screen.getByText(CAMPO_MAX_CARACTERES("Mensaje", 255))
+    ).toBeInTheDocument();
+  });
+
+  test("acepta email moderno con '+' y dígitos en dominio (dev+2026@mail2.empresa.pe) y realiza un único fetch al enviar", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: "true", message: "Email sent" }),
+    });
+
+    renderContactame();
+
+    const nombreInput = screen.getByLabelText(/_nombre:/i);
+    const emailInput = screen.getByLabelText(/_email:/i);
+    const mensajeInput = screen.getByLabelText(/_mensaje:/i);
+
+    fireEvent.change(nombreInput, {
+      target: { name: "nombre", value: "Ricardo Genaro" },
+    });
+    fireEvent.change(emailInput, {
+      target: { name: "email", value: "dev+2026@mail2.empresa.pe" },
+    });
+    fireEvent.blur(emailInput);
+
+    expect(emailInput).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByText(CAMPO_EMAIL)).toBeNull();
+
+    fireEvent.change(mensajeInput, {
+      target: { name: "mensaje", value: "Hola, me interesa colaborar contigo." },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Gracias!/i)).toBeInTheDocument();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [requestUrl, requestOptions] = fetchMock.mock.calls[0];
+    expect(requestUrl).toBe(
+      "https://formsubmit.co/ajax/genaro.choquehuanca.palli@gmail.com"
+    );
+    expect(requestOptions.method).toBe("POST");
+    expect(JSON.parse(requestOptions.body)).toEqual({
+      nombre: "Ricardo Genaro",
+      email: "dev+2026@mail2.empresa.pe",
+      mensaje: "Hola, me interesa colaborar contigo.",
+    });
+  });
+
+  test("fallo de red o respuesta errónea muestra banner role='alert' y no muestra 'Gracias!'", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("Fallo de red"))
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          err: true,
+          status: 500,
+          statusText: "Error interno del servidor",
+        }),
+      });
+
+    renderContactame();
+
+    fireEvent.change(screen.getByLabelText(/_nombre:/i), {
+      target: { name: "nombre", value: "Ricardo Genaro" },
+    });
+    fireEvent.change(screen.getByLabelText(/_email:/i), {
+      target: { name: "email", value: "dev+2026@mail2.empresa.pe" },
+    });
+    fireEvent.change(screen.getByLabelText(/_mensaje:/i), {
+      target: { name: "mensaje", value: "Mensaje de prueba" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+
+    const networkAlert = await screen.findByRole("alert");
+    expect(networkAlert).toHaveTextContent(/Fallo de red/i);
+    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+
+    // Segundo intento con respuesta { err: true }
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+
+    const apiAlert = await screen.findByRole("alert");
+    expect(apiAlert).toHaveTextContent(/Error interno del servidor/i);
+    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  test("respuesta exitosa muestra 'Gracias!' y 'enviar-nuevo-mensaje' resetea el formulario", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ success: "true" }),
+    });
+
+    renderContactame();
+
+    fireEvent.change(screen.getByLabelText(/_nombre:/i), {
+      target: { name: "nombre", value: "Ricardo Genaro" },
+    });
+    fireEvent.change(screen.getByLabelText(/_email:/i), {
+      target: { name: "email", value: "ricardo@genaro.space" },
+    });
+    fireEvent.change(screen.getByLabelText(/_mensaje:/i), {
+      target: { name: "mensaje", value: "Hola Ricardo!" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+
+    expect(await screen.findByText(/Gracias!/i)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /enviar-nuevo-mensaje/i })
+    );
+
+    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+    expect(screen.getByLabelText(/_nombre:/i)).toHaveValue("");
+    expect(screen.getByLabelText(/_email:/i)).toHaveValue("");
+    expect(screen.getByLabelText(/_mensaje:/i)).toHaveValue("");
+    expect(screen.queryAllByRole("alert")).toHaveLength(0);
+  });
+});

@@ -1,4 +1,15 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const fadeInError = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
 
 export const LabelTextAreaInputContainer = styled.div`
   display: grid;
@@ -11,18 +22,7 @@ export const LabelTextAreaInputContainer = styled.div`
     font-size: 0.76em;
     line-height: 1.2em;
     font-weight: 500;
-    animation: fadeInError 0.3s ease-out;
-  }
-
-  @keyframes fadeInError {
-    from {
-      opacity: 0;
-      transform: translateY(-3px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    animation: ${fadeInError} 0.3s ease-out;
   }
 
   input,
@@ -38,6 +38,10 @@ export const LabelTextAreaInputContainer = styled.div`
     font-family: inherit;
     transition: border-color 0.25s ease, background-color 0.25s ease,
       box-shadow 0.25s ease;
+
+    &[aria-invalid="true"] {
+      border-color: var(--accent-color-error);
+    }
 
     &:hover {
       background: var(--primary-color-blue-active);
@@ -59,6 +63,18 @@ export const FormContactameContainer = styled.form`
   margin: auto;
   display: grid;
   gap: 28px;
+`;
+
+export const SubmitErrorBanner = styled.div`
+  border: 1px solid var(--accent-color-error);
+  background: rgba(204, 103, 103, 0.12);
+  color: var(--accent-color-error);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.85em;
+  line-height: 1.4;
+  font-weight: 500;
+  animation: ${fadeInError} 0.25s ease-out;
 `;
 
 export const MensajeEnviadoContainer = styled.div`

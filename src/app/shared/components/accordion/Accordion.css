@@ -49,8 +49,18 @@
 
 /* Style the accordion content panel. Note: hidden by default */
 .accordion__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition);
+}
+
+.accordion__content--open {
+  grid-template-rows: 1fr;
+}
+
+.accordion__inner {
   overflow: hidden;
-  transition: max-height var(--transition);
+  min-height: 0;
 }
 
 /* Style the accordion content text */

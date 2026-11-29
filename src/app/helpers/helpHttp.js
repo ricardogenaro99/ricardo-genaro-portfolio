@@ -1,53 +1,59 @@
 export const helpHttp = () => {
-  const customFetch = (endpoint, options) => {
+  const customFetch = (endpoint, options = {}) => {
     const defaultHeader = {
-      accept: "application/json",
+      Accept: "application/json",
     };
 
     const controller = new AbortController();
-    options.signal = controller.signal;
-    options.method = options.method || "GET";
-    options.headers = options.headers
-      ? { ...defaultHeader, ...options.headers }
-      : defaultHeader;
+    const requestOptions = {
+      ...options,
+      signal: controller.signal,
+      method: options.method || "GET",
+      headers: options.headers
+        ? { ...defaultHeader, ...options.headers }
+        : defaultHeader,
+    };
 
-    options.body = JSON.stringify(options.body) || false;
+    if (requestOptions.body !== undefined && requestOptions.body !== null) {
+      requestOptions.body = JSON.stringify(requestOptions.body);
+    } else {
+      delete requestOptions.body;
+    }
 
-    if (!options.body) delete options.body;
-
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       controller.abort();
-    }, 3000);
+    }, 10000);
 
-    return fetch(endpoint, options)
+    return fetch(endpoint, requestOptions)
       .then((res) =>
         res.ok
           ? res.json()
           : Promise.reject({
               err: true,
               status: res.status || "00",
-              statusText: res.statusText || "Ocurrio un error",
+              statusText: res.statusText || "Ocurrió un error",
             })
       )
-      .catch((err) => err);
+      .catch((err) => ({
+        err: true,
+        status: err?.status || "00",
+        statusText: err?.statusText || err?.message || "Ocurrió un error",
+      }))
+      .finally(() => {
+        clearTimeout(timeoutId);
+      });
   };
 
   const get = (url, options = {}) => customFetch(url, options);
 
-  const post = (url, options = {}) => {
-    options.method = "POST";
-    return customFetch(url, options);
-  };
+  const post = (url, options = {}) =>
+    customFetch(url, { ...options, method: "POST" });
 
-  const put = (url, options = {}) => {
-    options.method = "PUT";
-    return customFetch(url, options);
-  };
+  const put = (url, options = {}) =>
+    customFetch(url, { ...options, method: "PUT" });
 
-  const del = (url, options = {}) => {
-    options.method = "DELETE";
-    return customFetch(url, options);
-  };
+  const del = (url, options = {}) =>
+    customFetch(url, { ...options, method: "DELETE" });
 
   return {
     get,

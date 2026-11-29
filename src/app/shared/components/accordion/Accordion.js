@@ -1,55 +1,69 @@
-import { useEffect, useRef, useState } from "react";
-import useWindowDimensions from "../../../hooks/useWindowDimensions";
+import { useEffect, useState } from "react";
 import { valuePx } from "../../styles/Breakpoints";
 import "./Accordion.css";
 import Chevron from "./Chevron";
 
 const Accordion = (props) => {
-  const content = useRef(null);
-
-  const [active, setActiveState] = useState("");
-  const [height, setHeightState] = useState("0px");
-  const [rotate, setRotateState] = useState("accordion__icon");
-
-  const { widthWindow } = useWindowDimensions();
+  const [isOpen, setIsOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth > valuePx.tabletM : true
+  );
 
   useEffect(() => {
-    if (widthWindow > valuePx.tabletM && active === "") {
-      toggleAccordion();
+    if (typeof window === "undefined") return undefined;
+
+    if (typeof window.matchMedia === "function") {
+      const mediaQuery = window.matchMedia(`(max-width: ${valuePx.tabletM}px)`);
+      const handleMediaChange = (event) => {
+        setIsOpen(!event.matches);
+      };
+
+      if (typeof mediaQuery.addEventListener === "function") {
+        mediaQuery.addEventListener("change", handleMediaChange);
+        return () => mediaQuery.removeEventListener("change", handleMediaChange);
+      }
+
+      mediaQuery.addListener(handleMediaChange);
+      return () => mediaQuery.removeListener(handleMediaChange);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    let wasDesktop = window.innerWidth > valuePx.tabletM;
+    const handleResize = () => {
+      const isDesktop = window.innerWidth > valuePx.tabletM;
+      if (isDesktop !== wasDesktop) {
+        wasDesktop = isDesktop;
+        setIsOpen(isDesktop);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const toggleAccordion = () => {
-    setActiveState(active === "" ? "active_accordion" : "");
-    setHeightState(
-      active === "active_accordion"
-        ? "0px"
-        : `${content.current.scrollHeight}px`
-    );
-    setRotateState(
-      active === "active_accordion"
-        ? "accordion__icon"
-        : "accordion__icon rotate"
-    );
+    setIsOpen((prev) => !prev);
   };
 
   return (
     <section className="accordion__section">
-      <button className={`accordion ${active}`} onClick={toggleAccordion}>
+      <button
+        type="button"
+        className={`accordion ${isOpen ? "active_accordion" : ""}`.trim()}
+        aria-expanded={isOpen}
+        onClick={toggleAccordion}
+      >
         <p className="accordion__title">{props.title}</p>
         <Chevron
-          className={`${rotate}`}
+          className={`accordion__icon ${isOpen ? "rotate" : ""}`.trim()}
           width={10}
           fill={"var(--secondary-color-gray)"}
         />
       </button>
       <div
-        ref={content}
-        style={{ maxHeight: `${height}` }}
-        className="accordion__content"
+        className={`accordion__content ${isOpen ? "accordion__content--open" : ""}`.trim()}
       >
-        <div className="accordion__text">{props.content}</div>
+        <div className="accordion__inner">
+          <div className="accordion__text">{props.content}</div>
+        </div>
       </div>
     </section>
   );

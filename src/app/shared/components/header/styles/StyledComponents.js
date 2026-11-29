@@ -3,7 +3,6 @@ import styled from "styled-components";
 import { device } from "../../../styles/Breakpoints";
 
 export const HeaderContainer = styled.div`
-  position: absolute;
   top: 0;
   width: 100%;
   position: fixed;
@@ -76,9 +75,21 @@ export const Nav = styled.nav`
     justify-content: start;
     position: absolute;
     top: var(--height-header);
+    left: 0;
+    width: 100%;
     height: calc(100vh - var(--height-header));
+    height: calc(100dvh - var(--height-header));
     transform: ${(props) =>
-      props.watchMenu ? "translateX(0)" : "translateX(110vw)"};
+      props.$watchMenu ? "translateX(0)" : "translateX(100%)"};
+    visibility: ${(props) => (props.$watchMenu ? "visible" : "hidden")};
+    pointer-events: ${(props) => (props.$watchMenu ? "auto" : "none")};
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.24s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     > section {
       display: grid;
       grid-auto-rows: var(--height-header);
@@ -118,7 +129,7 @@ export const NavLinkStyle = styled(NavLink)`
   }
 
   @media ${device.tabletM} {
-    width: 100vw;
+    width: 100%;
     &.active {
       border-bottom: none;
       border-left: 2px solid var(--accent-color-orange);

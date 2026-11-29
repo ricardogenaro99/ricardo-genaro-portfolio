@@ -7,7 +7,7 @@ const ItemCheckSpanDefault = ({ label, name, active, logo, setActive }) => {
       <span className="section_explorer-flex check-label-filter">
         <Checked name={name} active={active} setActive={setActive} />
         <label className="label-filter" htmlFor={name}>
-          <TechIcon name={logo} size={20} style={{ marginRight: "8px" }} />
+          <TechIcon name={logo} size={20} />
           <span>{label}</span>
         </label>
       </span>

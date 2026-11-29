@@ -1,122 +1,209 @@
-import { useMemo, memo } from "react";
-import { inProcessImage } from "app/assets/proyectos";
-import { ButtonGrayContainer, ImageWithSkeleton, TechIcon } from "app/shared/components";
-import { ICONS_TECH } from "app/shared/utils/globalConsts";
+import { memo, useCallback } from "react";
 import {
+  RiExternalLinkLine,
+  RiGithubFill,
+  RiTerminalBoxLine,
+} from "react-icons/ri";
+import { inProcessImage } from "app/assets/proyectos";
+import { ImageWithSkeleton, TechIcon } from "app/shared/components";
+import { ICONS_TECH_MAP } from "app/shared/utils/globalConsts";
+import {
+  ActionLinkButton,
+  CardBody,
+  CardContentCol,
+  CardDescription,
+  CardFooter,
+  CardMedia,
+  CardMeta,
+  CardMetaFeatured,
+  CardMetaSeparator,
   CardModelStyle,
+  CardTitle,
   ContainerCardProyecto,
-  TechOverlay,
+  DetailsButton,
+  GithubIconLink,
+  TechChipIcon,
+  TechMorePill,
+  TechPill,
+  TechPillsRow,
 } from "../styles/StyledComponents";
 
-const CardModel = memo(({ project }) => {
-  const iconsMemo = useMemo(() => {
-    return ICONS_TECH.reduce((acc, { name, bgColor, logo, propsStyleLogo }) => {
-      acc[name] = {
-        bgColor,
-        logo,
-        propsStyleLogo,
-      };
-      return acc;
-    }, {});
-  }, []);
+const READABLE_ICON_ACCENTS = {
+  node: "#68A066",
+  vercel: "#e5e9f0",
+  postgresql: "#6fa8dc",
+  zod: "#7aa2f7",
+  obsidian: "#b084f5",
+  angular: "#f05b72",
+  typescript: "#5ca3f0",
+};
+
+export const getReadableTechAccent = (techInfo) => {
+  if (!techInfo) return "#82aaff";
+  if (READABLE_ICON_ACCENTS[techInfo.name]) {
+    return READABLE_ICON_ACCENTS[techInfo.name];
+  }
+  return techInfo.bgColor || "#82aaff";
+};
+
+export const isGithubLink = (url) =>
+  typeof url === "string" && url.toLowerCase().includes("github.com");
+
+export const ProjectTechPill = ({ tag }) => {
+  const techInfo = ICONS_TECH_MAP[tag];
+  const iconAccent = getReadableTechAccent(techInfo);
 
   return (
-    <CardModelStyle>
-      <div className="img-project-container">
-        <span className="icons-tag">
-          {project.tags.map((tag, i) => (
-            <span
-              key={i}
-              className={`icon-tag`}
-              style={{ background: iconsMemo[tag]?.bgColor }}
-            >
-              <TechIcon name={iconsMemo[tag]?.logo} {...iconsMemo[tag]?.propsStyleLogo} />
-            </span>
-          ))}
-        </span>
-        <ImageWithSkeleton
-          className="img-project"
-          src={project.linkImage || inProcessImage}
-          alt={project.alt}
-          loading="eager"
-          width={370}
-          height={190}
-        />
-      </div>
+    <TechPill>
+      <TechChipIcon $color={iconAccent} aria-hidden="true">
+        <TechIcon name={techInfo?.logo || tag} size={14} />
+      </TechChipIcon>
+      <span>{techInfo?.label || tag}</span>
+    </TechPill>
+  );
+};
 
-      <TechOverlay>
-        <div className="overlay-grid">
-          <div className="overlay-section">
-            <span className="overlay-title">{"// tecnologías"}</span>
-            <div className="tech-list">
-              {project.tags.map((tag, i) => (
-                <div className="tech-item" key={i}>
-                  <span
-                    className="tech-logo-wrapper"
-                    style={{
-                      borderLeft: `2px solid ${
-                        iconsMemo[tag]?.bgColor || "var(--secondary-color-purple)"
-                      }`,
-                    }}
-                  >
-                    <TechIcon name={iconsMemo[tag]?.logo} {...iconsMemo[tag]?.propsStyleLogo} />
-                  </span>
-                  <span>
-                    {ICONS_TECH.find((icon) => icon.name === tag)?.label || tag}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+const CardProyecto = memo(
+  ({ project, featured = false, layout = "vertical", onSelect }) => {
+    const isSpotlight = layout === "spotlight";
+    const tags = project.tags || [];
+    const maxVisibleTags = featured || isSpotlight ? 5 : 4;
+    const visibleTags = tags.slice(0, maxVisibleTags);
+    const extraTagsCount = tags.length - visibleTags.length;
 
-          {project.metadata ? (
-            <div className="overlay-section">
-              <span className="overlay-title">{"// detalles"}</span>
-              <div className="metadata-list">
-                {Object.entries(project.metadata).map(([key, val], i) => (
-                  <div className="metadata-item" key={i}>
-                    <span className="metadata-key">{key}</span>
-                    <span className="metadata-val">{val}</span>
-                  </div>
+    const links = project.projects || [];
+    const demos = links.filter((item) => !isGithubLink(item.linkProject));
+    const githubRepo =
+      links.find((item) => isGithubLink(item.linkProject)) || null;
+    const category = project.metadata?.categoria || null;
+
+    const handleCardClick = useCallback(
+      (event) => {
+        if (!event.target.closest("a, button")) {
+          if (onSelect) {
+            onSelect(project);
+          }
+        }
+      },
+      [onSelect, project]
+    );
+
+    const handleDetailsClick = useCallback(() => {
+      if (onSelect) {
+        onSelect(project);
+      }
+    }, [onSelect, project]);
+
+    return (
+      <ContainerCardProyecto data-layout={layout}>
+        <CardModelStyle
+          $featured={featured}
+          $isSpotlight={isSpotlight}
+          onClick={handleCardClick}
+        >
+          <CardMedia $isSpotlight={isSpotlight}>
+            <ImageWithSkeleton
+              src={project.linkImage || inProcessImage}
+              alt={project.alt || project.name}
+              loading="eager"
+            />
+          </CardMedia>
+
+          <CardContentCol>
+            <CardBody $isSpotlight={isSpotlight}>
+              {featured || category ? (
+                <CardMeta>
+                  {featured ? (
+                    <CardMetaFeatured>Destacado</CardMetaFeatured>
+                  ) : null}
+                  {featured && category ? (
+                    <CardMetaSeparator aria-hidden="true">·</CardMetaSeparator>
+                  ) : null}
+                  {category ? <span>{category}</span> : null}
+                </CardMeta>
+              ) : null}
+
+              <CardTitle $featured={featured} $isSpotlight={isSpotlight}>
+                {project.name}
+              </CardTitle>
+
+              <CardDescription>{project.description}</CardDescription>
+
+              <TechPillsRow>
+                {visibleTags.map((tag) => (
+                  <ProjectTechPill key={tag} tag={tag} />
                 ))}
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </TechOverlay>
+                {extraTagsCount > 0 ? (
+                  <TechMorePill title={`${extraTagsCount} tecnologías adicionales`}>
+                    {`+${extraTagsCount}`}
+                  </TechMorePill>
+                ) : null}
+              </TechPillsRow>
+            </CardBody>
 
-      <section className="body-card">
-        <p>{project.description}</p>
-        <div className="container-buttons">
-          {project.projects.map((e, i) => {
-            const props = e.prod
-              ? {
-                  as: "a",
-                  href: e.linkProject,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                }
-              : { disabled: true, className: "disabled" };
+            <CardFooter>
+              <DetailsButton type="button" onClick={handleDetailsClick}>
+                <RiTerminalBoxLine size={14} aria-hidden="true" />
+                <span>Ver detalles</span>
+              </DetailsButton>
 
-            return (
-              <ButtonGrayContainer key={i} {...props}>
-                {e.alias || "ver-proyecto"}
-              </ButtonGrayContainer>
-            );
-          })}
-        </div>
-      </section>
-    </CardModelStyle>
-  );
-});
+              {demos.map((demo, index) =>
+                demo.prod ? (
+                  <ActionLinkButton
+                    as="a"
+                    key={`${demo.alias || "ver-proyecto"}-${index}`}
+                    href={demo.linkProject}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={demo.alias || "ver-proyecto"}
+                  >
+                    <span>{demo.alias || "ver-proyecto"}</span>
+                    <RiExternalLinkLine size={14} aria-hidden="true" />
+                  </ActionLinkButton>
+                ) : (
+                  <ActionLinkButton
+                    type="button"
+                    key={`${demo.alias || "ver-proyecto"}-${index}`}
+                    disabled
+                    className="disabled"
+                    title={demo.alias || "ver-proyecto"}
+                  >
+                    <span>{demo.alias || "ver-proyecto"}</span>
+                    <RiExternalLinkLine size={14} aria-hidden="true" />
+                  </ActionLinkButton>
+                )
+              )}
 
-const CardProyecto = memo(({ maxWidth, project }) => {
-  return (
-    <ContainerCardProyecto maxWidth={maxWidth}>
-      <h3 className="name-project">{project.name}</h3>
-      <CardModel project={project} />
-    </ContainerCardProyecto>
-  );
-});
+              {githubRepo ? (
+                githubRepo.prod ? (
+                  <GithubIconLink
+                    href={githubRepo.linkProject}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={githubRepo.alias || "ver-repo"}
+                    aria-label={`Repositorio GitHub de ${project.name}`}
+                  >
+                    <RiGithubFill size={18} aria-hidden="true" />
+                  </GithubIconLink>
+                ) : (
+                  <GithubIconLink
+                    as="button"
+                    type="button"
+                    disabled
+                    className="disabled"
+                    title={githubRepo.alias || "ver-repo"}
+                    aria-label={`Repositorio GitHub de ${project.name}`}
+                  >
+                    <RiGithubFill size={18} aria-hidden="true" />
+                  </GithubIconLink>
+                )
+              ) : null}
+            </CardFooter>
+          </CardContentCol>
+        </CardModelStyle>
+      </ContainerCardProyecto>
+    );
+  }
+);
 
 export default CardProyecto;

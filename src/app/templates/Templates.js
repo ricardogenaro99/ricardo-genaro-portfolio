@@ -37,13 +37,14 @@ export const WorkStationSectionTemplate = styled.section`
 export const GridAutoFitTemplate = styled.div`
   display: grid;
   grid-template-columns: repeat(
-    auto-fit,
-    minmax(${(props) => props.minmax}, 1fr)
+    auto-fill,
+    minmax(min(${(props) => props.$minmax || props.minmax || "330px"}, 100%), 1fr)
   );
   grid-auto-rows: 1fr;
-  justify-items: center;
+  justify-items: stretch;
   width: 100%;
-  gap: 40px 25px;
+  max-width: 1240px;
+  gap: 28px 24px;
 
   @media ${device.mobileL} {
     grid-template-columns: 1fr;

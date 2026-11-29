@@ -65,7 +65,7 @@ export const pathNameLink = [
           {
             titulo: "",
             cuerpo:
-              "Al ser curioso, encontrar el porque de algo con soluciones que suelen salir de lo comun es parte de mis pasiones.",
+              "Al ser curioso, encontrar el por qué de algo con soluciones que suelen salir de lo común es parte de mis pasiones.",
           },
         ],
       },
@@ -75,7 +75,7 @@ export const pathNameLink = [
           {
             titulo: "",
             cuerpo:
-              "Evaluar cada opción o posible solución a algún problema, para así poder elegir la mas optima.",
+              "Evaluar cada opción o posible solución a algún problema, para así poder elegir la más óptima.",
           },
         ],
       },
