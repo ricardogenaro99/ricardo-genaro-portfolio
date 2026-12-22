@@ -4,11 +4,7 @@ import { CardAvatar } from "app/components/hola";
 import { HolaContainer } from "app/components/hola/styles/StyledComponents";
 import { Coment, ImageWithSkeleton } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
-import {
-  URL_GENARO_SPACE,
-  URL_GITHUB,
-  URL_GITHUB_PORTFOLIO,
-} from "app/shared/utils/globalConsts";
+import { URL_GENARO_SPACE, URL_GITHUB } from "app/shared/utils/globalConsts";
 
 const Hola = () => {
   return (
@@ -30,18 +26,13 @@ const Hola = () => {
             <span className="code-purple">const</span>
             <span className="code-green">githubLink</span>
             <span className="code-simb">{"="}</span>
-            <span className="code-orange">URL</span>
-            <span className="code-simb">{"=>"}</span>
             <a
               className="code-url code-cream"
-              href={URL_GITHUB + URL_GITHUB_PORTFOLIO}
+              href={URL_GITHUB}
               target="_blank"
               rel="noopener noreferrer"
             >
-              `{URL_GITHUB + "/"}
-              <span className="code-simb">{"${"}</span>
-              <span className="code-orange">URL</span>
-              <span className="code-simb">{"}"}</span>`
+              "{URL_GITHUB}"
             </a>
           </CodeStyleContainer>
           <Coment>{"// explora mis publicaciones y jardín digital"}</Coment>

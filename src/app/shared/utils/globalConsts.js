@@ -242,16 +242,11 @@ export const PROJECTS = [
       categoria: "Personal Publishing & AI Engineering",
     },
     description:
-      "Jardín digital multimedia y cuaderno editorial de alta gama. Arquitectura SSG estática en Astro 5 ($0.00/mes en Vercel Hobby), motor de sincronización unidireccional sanitizada desde Obsidian Local con Privacy Guard, esquemas polimórficos validados con Zod, búsqueda estática instantánea con Pagefind y entrega de assets optimizados con Sharp y Cloudflare R2.",
+      "Jardín digital multimedia y cuaderno editorial de alta gama. Arquitectura SSG estática en Astro 7 ($0.00/mes en Vercel Hobby), motor de sincronización unidireccional sanitizada desde Obsidian Local con Privacy Guard, esquemas polimórficos validados con Zod, búsqueda estática instantánea con Pagefind y entrega de assets optimizados con Sharp y Cloudflare R2.",
     projects: [
       {
         alias: "ver-sitio",
         linkProject: "https://genaro-space.vercel.app/",
-        prod: true,
-      },
-      {
-        alias: "ver-repo",
-        linkProject: "https://github.com/ricardogenaro99/genaro-space",
         prod: true,
       },
     ],
@@ -272,11 +267,6 @@ export const PROJECTS = [
       {
         alias: "ver-proyecto",
         linkProject: "https://quena-pe.vercel.app",
-        prod: true,
-      },
-      {
-        alias: "ver-repo",
-        linkProject: "https://github.com/ricardogenaro99/quena",
         prod: true,
       },
     ],
@@ -340,7 +330,13 @@ export const PROJECTS = [
       "Desarrollo de un carrito de compras para la prueba de ingeniero de software para XcaleConsulting. Este proyecto es una interfaz de comercio electrónico hecha con React que se conecta a una API Spring Boot.",
     projects: [
       {
-        linkProject: "https://cart-challenge-frontend.vercel.app/",
+        alias: "ver-repo-frontend",
+        linkProject: "https://github.com/ricardogenaro99/cart-challenge-frontend",
+        prod: true,
+      },
+      {
+        alias: "ver-repo-backend",
+        linkProject: "https://github.com/ricardogenaro99/cart-challenge-backend",
         prod: true,
       },
     ],
@@ -371,7 +367,5 @@ export const URL_MAIL =
   "mailto:genaro.choquehuanca.palli@gmail.com?Subject=SERVICIO%20DESARROLLO%20WEB";
 
 export const URL_GITHUB = "https://github.com/ricardogenaro99";
-
-export const URL_GITHUB_PORTFOLIO = "/ricardo-genaro-portfolio";
 
 export const URL_GENARO_SPACE = "https://genaro-space.vercel.app/";

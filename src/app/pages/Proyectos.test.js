@@ -110,7 +110,7 @@ describe("Proyectos page", () => {
       screen.queryByRole("button", { name: /restablecer todos/i })
     ).toBeNull();
 
-    ["React", "AWS", "Node JS", "Spring Boot", "Astro", "Obsidian"].forEach(
+    ["React", "Node JS", "Spring Boot", "Astro", "Obsidian"].forEach(
       (label) => {
         expect(getQuickChip(label)).toHaveAttribute("aria-pressed", "true");
       }
@@ -118,7 +118,6 @@ describe("Proyectos page", () => {
 
     // Desactivamos chips dejando solo Spring Boot -> 1 resultado en spotlight
     fireEvent.click(getQuickChip("React"));
-    fireEvent.click(getQuickChip("AWS"));
     fireEvent.click(getQuickChip("Node JS"));
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(getQuickChip("Obsidian"));
@@ -169,7 +168,6 @@ describe("Proyectos page", () => {
 
     // También sincroniza desde checkboxes del sidebar al desactivar todos los filtros
     fireEvent.click(getFilterCheckbox("react"));
-    fireEvent.click(getFilterCheckbox("aws"));
     fireEvent.click(getFilterCheckbox("node"));
     fireEvent.click(getFilterCheckbox("springBoot"));
     fireEvent.click(getFilterCheckbox("astro"));
@@ -180,12 +178,39 @@ describe("Proyectos page", () => {
       screen.getByRole("button", { name: /restablecer todos/i })
     ).toBeInTheDocument();
 
-    // Activamos solo AWS (sin proyectos asociados): muestra estado vacío
-    fireEvent.click(getFilterCheckbox("aws"));
-    expect(screen.getByText("0 proyectos filtrados")).toBeInTheDocument();
+    // Sin filtros activos se muestran todos los proyectos, no el estado vacío
+    expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
+
+    // Activamos solo Node JS desde el sidebar: muestra únicamente su proyecto
+    fireEvent.click(getFilterCheckbox("node"));
+    expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
     expect(
-      screen.getByText("No se encontraron proyectos")
+      screen.getByRole("heading", { name: "_workfast" })
     ).toBeInTheDocument();
+  });
+
+  test("no ofrece AWS y cada filtro ofrecido devuelve al menos un proyecto", () => {
+    const { container } = renderProyectos();
+    const quickScope = within(
+      screen.getByRole("group", { name: /filtros rápidos por tecnología/i })
+    );
+
+    expect(quickScope.queryByRole("button", { name: "AWS" })).toBeNull();
+    expect(document.getElementById("aws")).toBeNull();
+
+    const chips = quickScope.getAllByRole("button");
+    expect(chips.length).toBeGreaterThan(0);
+    chips.forEach((chip) => fireEvent.click(chip));
+
+    chips.forEach((chip) => {
+      // Deja activo solo este filtro y luego lo desactiva
+      fireEvent.click(chip);
+      expect(chip).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByText(/proyectos? filtrados?$/)).toBeInTheDocument();
+      expect(container.querySelectorAll("article").length).toBeGreaterThan(0);
+      expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
+      fireEvent.click(chip);
+    });
   });
 
   test("abre ProjectDetailModal al hacer clic en Ver detalles con arquitectura, todas las tecnologías y todos los enlaces", () => {
@@ -231,12 +256,8 @@ describe("Proyectos page", () => {
     expect(
       modalScope.getByRole("link", { name: /ver-sitio/i })
     ).toHaveAttribute("href", "https://genaro-space.vercel.app/");
-    expect(
-      modalScope.getByRole("link", { name: /ver-repo/i })
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/ricardogenaro99/genaro-space"
-    );
+    // El repo es privado: no debe enlazarse
+    expect(modalScope.queryByRole("link", { name: /ver-repo/i })).toBeNull();
 
     // También verificamos que un proyecto con múltiples demos muestre todos sus enlaces
     fireEvent.keyDown(window, { key: "Escape" });
@@ -251,6 +272,23 @@ describe("Proyectos page", () => {
     expect(
       workfastDialog.getByRole("link", { name: /ver-workfast-recruiter/i })
     ).toBeInTheDocument();
+
+    // _challenge-cart enlaza sus dos repositorios públicos
+    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.click(detailsButtons[4]);
+    const cartDialog = within(screen.getByRole("dialog"));
+    expect(
+      cartDialog.getByRole("link", { name: /ver-repo-frontend/i })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/ricardogenaro99/cart-challenge-frontend"
+    );
+    expect(
+      cartDialog.getByRole("link", { name: /ver-repo-backend/i })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/ricardogenaro99/cart-challenge-backend"
+    );
     expect(errorSpy).not.toHaveBeenCalled();
   });
 

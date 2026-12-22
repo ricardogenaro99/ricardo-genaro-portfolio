@@ -36,6 +36,13 @@ const SHORT_FILTER_LABELS = {
   aws: "AWS",
 };
 
+// Solo se ofrecen filtros que devuelven al menos un proyecto
+const AVAILABLE_FILTERS = ICONS_TECH.filter(
+  (tech) =>
+    tech.visible === true &&
+    PROJECTS.some((project) => project.tags.includes(tech.name))
+);
+
 const getAdaptiveColumns = (count) => {
   if (count <= 1) return 1;
   if (count === 2 || count === 4) return 2;
@@ -44,7 +51,7 @@ const getAdaptiveColumns = (count) => {
 
 const Proyectos = () => {
   const [filters, setFilters] = useState(() =>
-    ICONS_TECH.filter((e) => e.visible === true).map((e) => ({
+    AVAILABLE_FILTERS.map((e) => ({
       ...e,
       active: true,
     }))
