@@ -47,6 +47,8 @@ describe("Accesibilidad global", () => {
     ["/sobre-mi/aptitudes", "Stack"],
     ["/sobre-mi/no-existe", "Seleccione un archivo."],
     ["/proyectos", "Proyectos"],
+    ["/proyectos/quena", "_quena"],
+    ["/proyectos/no-existe", "Error 404, página no encontrada"],
     ["/contactame", "Contáctame"],
     ["/no-existe", "Error 404, página no encontrada"],
   ])("%s tiene un único h1", (route, name) => {

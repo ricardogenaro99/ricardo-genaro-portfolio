@@ -34,7 +34,7 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
    * Buscador interactivo con filtros de tecnologías (solo se ofrecen los que usa al menos un proyecto).
    * **Se entra sin filtros seleccionados**, con todos los proyectos a la vista; pulsar una tecnología muestra solo los que la usan.
    * Al activar/desactivar filtros, la galería se recalcula en tiempo real.
-   * Lista abierta con números de línea (`CardProyecto`): los destacados con captura y el resto en filas de texto. El detalle muestra rol, tipo y tecnologías.
+   * Lista abierta con números de línea (`CardProyecto`): los destacados con captura y el resto en filas de texto. Cada proyecto se abre como archivo en `/proyectos/<slug>` (`ProjectFile`), con resumen, recorrido, decisiones, tecnologías y captura.
    * Iconos de tecnología renderizados con el componente centralizado `TechIcon`, mapeando strings a SVG de `react-icons`.
    * Enlaces directos a demos en producción y repositorios.
 
@@ -122,7 +122,9 @@ src/
 │   │   │       └── SobreMiFormacionExperiencia.js
 │   │   ├── proyectos/
 │   │   │   └── components/
-│   │   │       ├── CardProyecto.js          # Tarjeta de proyecto (React.memo)
+│   │   │       ├── CardProyecto.js          # Fila de proyecto (React.memo)
+│   │   │       ├── ProjectFile.js           # Archivo de un proyecto (/proyectos/<slug>)
+│   │   │       ├── ProjectFilesTree.js      # Árbol de archivos en el panel lateral
 │   │   │       └── ItemCheckSpanDefault.js  # Filtro de tecnología en sidebar
 │   │   └── contactame/
 │   ├── hooks/                # useForm, usePageMeta
