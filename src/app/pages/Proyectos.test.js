@@ -435,6 +435,29 @@ describe("Proyectos page", () => {
     ).toEqual(["proyectos.json"]);
   });
 
+  test("la × de la pestaña cierra el archivo y vuelve a la lista como los demás enlaces", () => {
+    renderProyectos();
+    const page = document.documentElement;
+    expect(screen.queryByRole("link", { name: /^Cerrar/ })).toBeNull();
+
+    fireEvent.click(document.getElementById("react"));
+    page.scrollTop = 420;
+    fireEvent.click(getDetailsLink("_quena"));
+
+    const close = screen.getByRole("link", { name: /^Cerrar/ });
+    expect(close).toHaveAccessibleName("Cerrar _quena.md");
+    expect(close).toHaveAttribute("href", "/proyectos");
+    // Junto al enlace de la pestaña, no dentro de él
+    expect(close.parentElement.closest("a")).toBeNull();
+    expect(close.previousSibling).toHaveAttribute("aria-current", "page");
+
+    fireEvent.click(close);
+    expect(pathname).toBe("/proyectos");
+    expect(page.scrollTop).toBe(420);
+    expect(getDetailsLink("_quena")).toHaveFocus();
+    expect(document.getElementById("react")).toBeChecked();
+  });
+
   test("siguiente recorre todos los proyectos en orden y vuelve al primero", () => {
     renderProyectos("/proyectos/genaro-space");
 

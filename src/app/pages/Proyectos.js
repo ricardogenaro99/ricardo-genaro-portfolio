@@ -214,7 +214,11 @@ const Proyectos = () => {
   const tabs = project
     ? [
         ...PROYECTOS_TABS,
-        { name: getProjectFileName(project), path: getProjectPath(project) },
+        {
+          name: getProjectFileName(project),
+          path: getProjectPath(project),
+          closeTo: "/proyectos",
+        },
       ]
     : PROYECTOS_TABS;
 
