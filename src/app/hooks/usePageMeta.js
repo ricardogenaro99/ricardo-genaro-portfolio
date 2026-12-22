@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { matchPath, useLocation } from "react-router-dom";
+import { PROJECTS } from "app/shared/utils/globalConsts";
 
 export const SITE_URL = "https://ricardo-genaro-portfolio.vercel.app";
 
-// Al añadir una ruta aquí, actualizar también vercel.json y public/sitemap.xml
+// Al añadir una ruta aquí o un proyecto a PROJECTS, actualizar también vercel.json y public/sitemap.xml
 export const PAGES_META = [
   {
     path: "/",
@@ -35,6 +36,11 @@ export const PAGES_META = [
     description:
       "Proyectos de Ricardo Genaro: _genaro_space, _quena, _workfast y más, con su rol, arquitectura, tecnologías y enlaces a las demos.",
   },
+  ...PROJECTS.map(({ name, slug, summary }) => ({
+    path: `/proyectos/${slug}`,
+    title: `${name} | Proyectos de Ricardo Genaro`,
+    description: summary,
+  })),
   {
     path: "/contactame",
     title: "Contáctame | Ricardo Genaro",

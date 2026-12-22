@@ -12,7 +12,7 @@ const Main = () => {
         <Route path="/">
           <Route index element={<Hola />} />
           <Route path="/sobre-mi/*" element={<SobreMi />} />
-          <Route path="/proyectos" element={<Proyectos />} />
+          <Route path="/proyectos/:slug?" element={<Proyectos />} />
           <Route path="/contactame" element={<Contactame />} />
         </Route>
         <Route path="*" element={<Error404 />} />

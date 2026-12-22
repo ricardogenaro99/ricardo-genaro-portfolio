@@ -1,14 +1,43 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import {
+  MemoryRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import { PROJECTS } from "app/shared/utils/globalConsts";
 import Proyectos from "./Proyectos";
 
-const renderProyectos = () =>
+let navigate;
+let pathname;
+
+const Probe = () => {
+  navigate = useNavigate();
+  pathname = useLocation().pathname;
+  return null;
+};
+
+const renderProyectos = (route = "/proyectos") =>
   render(
-    <MemoryRouter initialEntries={["/proyectos"]}>
-      <Proyectos />
+    <MemoryRouter initialEntries={[route]}>
+      <Probe />
+      <Routes>
+        <Route path="/proyectos/:slug?" element={<Proyectos />} />
+      </Routes>
     </MemoryRouter>
   );
+
+const getDetailsLink = (name) =>
+  screen.getByRole("link", { name: `Ver detalles de ${name}` });
+const getTitle = () => screen.getByRole("heading", { level: 1 });
+const getFooter = () =>
+  within(
+    screen.getByRole("navigation", { name: "Navegación entre proyectos" })
+  );
+const getHeadings = () =>
+  screen.getAllByRole("heading").map((heading) => heading.textContent);
 
 // jsdom aplica los estilos de escritorio, donde la fila superior de filtros está
 // oculta y por tanto no se encuentra por rol ni por nombre accesible
@@ -17,7 +46,7 @@ const getQuickBar = () =>
 
 describe("Proyectos page", () => {
   afterEach(() => {
-    document.body.style.overflow = "";
+    document.documentElement.scrollTop = 0;
     vi.restoreAllMocks();
   });
 
@@ -51,7 +80,9 @@ describe("Proyectos page", () => {
       screen.getByRole("heading", { name: "_genaro_space" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: "_genaro_space" }).getAttribute("src")
+      screen
+        .getByRole("img", { name: /^Portada de genaro-space/ })
+        .getAttribute("src")
     ).toContain("genaro-space-home.webp");
     expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
     expect(
@@ -132,14 +163,13 @@ describe("Proyectos page", () => {
     const row = within(
       screen.getByRole("heading", { name }).closest("article")
     );
-    expect(
-      row.getByRole("button", { name: `Ver detalles de ${name}` })
-    ).toHaveTextContent("Ver detalles");
+    const { slug } = PROJECTS.find((project) => project.name === name);
+    expect(getDetailsLink(name)).toHaveTextContent("Ver detalles");
     expect(
       row
-        .queryAllByRole("link")
+        .getAllByRole("link")
         .map((link) => [link.textContent, link.getAttribute("href")])
-    ).toEqual(expectedLinks);
+    ).toEqual([["Ver detalles", `/proyectos/${slug}`], ...expectedLinks]);
   });
 
   test("cada acción tiene un nombre accesible distinto", () => {
@@ -161,12 +191,10 @@ describe("Proyectos page", () => {
       .closest("article");
     expect(within(row).getByText(label).closest("a, button")).toBeNull();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ver detalles de _inicip" })
-    );
-    const dialog = within(screen.getByRole("dialog"));
-    expect(dialog.getByText(label).closest("a, button")).toBeNull();
-    expect(dialog.queryByRole("link")).toBeNull();
+    fireEvent.click(getDetailsLink("_inicip"));
+    expect(getTitle()).toHaveTextContent("_inicip");
+    expect(screen.getByText(label).closest("a, button")).toBeNull();
+    expect(document.querySelector('a[target="_blank"]')).toBeNull();
   });
 
   test("en escritorio la fila superior de filtros queda fuera del árbol accesible y el panel lateral no", () => {
@@ -283,146 +311,208 @@ describe("Proyectos page", () => {
     });
   });
 
-  test("abre ProjectDetailModal al hacer clic en Ver detalles con sus datos, todas las tecnologías y todos los enlaces", () => {
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+  test("el enlace y la fila abren el archivo del proyecto; el texto seleccionado y los demás enlaces no", () => {
     renderProyectos();
 
-    const detailsButtons = screen.getAllByRole("button", {
-      name: /ver detalles/i,
-    });
-    // _genaro_space es la primera tarjeta destacada
-    fireEvent.click(detailsButtons[0]);
+    fireEvent.click(getDetailsLink("_quena"));
+    expect(pathname).toBe("/proyectos/quena");
+    expect(getTitle()).toHaveTextContent("_quena");
 
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toBeInTheDocument();
-    expect(dialog).toHaveAttribute("aria-modal", "true");
-    expect(document.body.style.overflow).toBe("hidden");
+    act(() => navigate(-1));
+    fireEvent.click(screen.getByText(/^Aplicación MERN/));
+    expect(pathname).toBe("/proyectos/workfast");
 
-    const modalScope = within(dialog);
+    act(() => navigate(-1));
+    fireEvent.click(
+      screen.getByRole("link", { name: "ver-sitio de _genaro_space" })
+    );
+    expect(pathname).toBe("/proyectos");
+
+    vi.spyOn(window, "getSelection").mockReturnValue("texto");
+    fireEvent.click(screen.getByText(/^Aplicación MERN/));
+    expect(pathname).toBe("/proyectos");
+  });
+
+  test("_quena muestra su ficha, recorrido, decisiones, tecnologías, enlaces y captura", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderProyectos("/proyectos/quena");
+
+    expect(getHeadings()).toEqual([
+      "_quena",
+      "// cómo viaja una compra",
+      "// decisiones",
+      "// tecnologías",
+    ]);
     expect(
-      modalScope.getByText("~/proyectos/_genaro_space")
+      screen.getByText(
+        "Plataforma de conciertos · Diseño y desarrollo full stack · 2023 - 2026"
+      )
     ).toBeInTheDocument();
     expect(
-      modalScope.getByRole("img", { name: "_genaro_space" })
+      screen.getByText(
+        "Los fans compran entradas y los locales gestionan sus salas, todo en un solo dominio."
+      )
     ).toBeInTheDocument();
-    expect(modalScope.getByText("rol:")).toBeInTheDocument();
-    expect(modalScope.getByText("tipo:")).toBeInTheDocument();
-    expect(modalScope.getByText("Diseño y desarrollo")).toBeInTheDocument();
-    expect(modalScope.getByText("Cuaderno digital")).toBeInTheDocument();
-    expect(modalScope.queryByText("categoria:")).toBeNull();
+
+    const steps = [...document.querySelectorAll("ol > li")];
     expect(
-      modalScope.getByText(/Mi cuaderno de ensayos, libros, cine y fotos/)
-    ).toBeInTheDocument();
-    // En el modal aparecen todas las tecnologías sin truncar
-    expect(modalScope.getByText("tecnologías:").nextSibling).toHaveTextContent(
-      "Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Vercel"
+      steps.map((step) => [
+        step.querySelector("strong").textContent,
+        step.querySelector("span:not([aria-hidden])").textContent,
+      ])
+    ).toEqual([
+      ["Portal de fans", "React 18"],
+      ["API", "Hono v4"],
+      ["Base de datos", "Neon PostgreSQL"],
+    ]);
+    // Una flecha entre pasos, ninguna tras el último
+    expect(
+      steps.map((step) => step.querySelectorAll('[aria-hidden="true"]').length)
+    ).toEqual([1, 1, 0]);
+
+    expect(screen.getByText("Sin sobreventa.").parentElement).toHaveTextContent(
+      "Sin sobreventa. Cada compra bloquea el evento mientras revisa el aforo."
     );
     expect(
-      modalScope.getByRole("link", { name: /ver-sitio/i })
-    ).toHaveAttribute("href", "https://genaro-space.vercel.app/");
-    // El repo es privado: no debe enlazarse
-    expect(modalScope.queryByRole("link", { name: /ver-repo/i })).toBeNull();
-
-    // También verificamos que un proyecto con múltiples demos muestre todos sus enlaces
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
-
-    // _workfast es la tercera tarjeta (después de _genaro_space y _quena)
-    fireEvent.click(detailsButtons[2]);
-    const workfastDialog = within(screen.getByRole("dialog"));
-    expect(
-      workfastDialog.getByRole("link", { name: /ver-postulante/i })
+      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
     ).toBeInTheDocument();
     expect(
-      workfastDialog.getByRole("link", { name: /ver-reclutador/i })
-    ).toBeInTheDocument();
-
-    // _challenge-cart enlaza sus dos repositorios públicos
-    fireEvent.keyDown(window, { key: "Escape" });
-    fireEvent.click(detailsButtons[4]);
-    const cartDialog = within(screen.getByRole("dialog"));
+      screen.getByRole("link", { name: "ver-proyecto de _quena" })
+    ).toHaveAttribute("href", "https://quena-pe.vercel.app");
     expect(
-      cartDialog.getByRole("link", { name: /ver-repo-frontend/i })
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/ricardogenaro99/cart-challenge-frontend"
-    );
-    expect(
-      cartDialog.getByRole("link", { name: /ver-repo-backend/i })
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/ricardogenaro99/cart-challenge-backend"
-    );
+      screen.getByRole("img", { name: /^Portada de Quena/ })
+    ).toHaveAttribute("height", "1560");
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  test("ProjectDetailModal retiene el foco con Tab y Shift+Tab y lo devuelve al cerrar", () => {
-    renderProyectos();
+  test("un proyecto sin recorrido ni decisiones omite esas secciones", () => {
+    renderProyectos("/proyectos/todo-app");
 
-    const detailsButton = screen.getAllByRole("button", {
-      name: /ver detalles/i,
-    })[2];
-    detailsButton.focus();
-    fireEvent.click(detailsButton);
-
-    const dialog = screen.getByRole("dialog");
-    const first = within(dialog).getByRole("button", {
-      name: /cerrar detalles del proyecto/i,
-    });
-    const links = within(dialog).getAllByRole("link");
-    const last = links[links.length - 1];
-
-    // Desde el propio contenedor, en ambos sentidos
-    expect(dialog).toHaveFocus();
-    userEvent.tab({ shift: true });
-    expect(last).toHaveFocus();
-    dialog.focus();
-    userEvent.tab();
-    expect(first).toHaveFocus();
-
-    // En los extremos cicla
-    userEvent.tab({ shift: true });
-    expect(last).toHaveFocus();
-    userEvent.tab();
-    expect(first).toHaveFocus();
-
-    // Una vuelta completa nunca sale del diálogo
-    for (let i = 0; i < 10; i++) {
-      userEvent.tab();
-      expect(dialog).toContainElement(document.activeElement);
-    }
-
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(detailsButton).toHaveFocus();
+    expect(getHeadings()).toEqual(["_todo-app", "// tecnologías"]);
+    expect(document.querySelector("ol")).toBeNull();
   });
 
-  test("cierra ProjectDetailModal con Escape, botón cerrar y clic fuera, restaurando scroll del body", () => {
+  test.each(PROJECTS)(
+    "$name tiene un único h1, encabezados sin saltos y sus pestañas",
+    ({ slug, name }) => {
+      renderProyectos(`/proyectos/${slug}`);
+
+      expect(getTitle()).toHaveTextContent(name);
+      expect(
+        screen.getAllByRole("heading").map((heading) => heading.tagName)
+      ).toEqual([
+        "H1",
+        ...getHeadings()
+          .slice(1)
+          .map(() => "H2"),
+      ]);
+
+      // Actual en la pestaña y en el árbol de archivos, que sustituye a los filtros
+      const current = [...document.querySelectorAll('[aria-current="page"]')];
+      expect(current.map((link) => link.textContent)).toEqual([
+        `${name}.md`,
+        `${name}.md`,
+      ]);
+      const tree = screen.getByRole("navigation", {
+        name: "Archivos de proyectos",
+      });
+      expect(
+        within(tree)
+          .getAllByRole("link")
+          .map((link) => link.textContent)
+      ).toEqual(PROJECTS.map((project) => `${project.name}.md`));
+      expect(screen.queryByRole("checkbox")).toBeNull();
+    }
+  );
+
+  test("la lista solo abre la pestaña proyectos.json", () => {
     renderProyectos();
 
-    // Abrir haciendo clic en el cuerpo de la fila (_quena)
-    fireEvent.click(screen.getByRole("heading", { name: "_quena" }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(
+      screen
+        .getAllByRole("link", { name: /\.(json|md)$/ })
+        .map((link) => link.textContent)
+    ).toEqual(["proyectos.json"]);
+  });
 
-    // Cerrar con Escape
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.body.style.overflow).toBe("");
+  test("siguiente recorre todos los proyectos en orden y vuelve al primero", () => {
+    renderProyectos("/proyectos/genaro-space");
 
-    // Reabrir y cerrar con botón ×
-    fireEvent.click(screen.getByRole("heading", { name: "_quena" }));
-    fireEvent.click(
-      screen.getByRole("button", { name: /cerrar detalles del proyecto/i })
-    );
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.body.style.overflow).toBe("");
+    [...PROJECTS.slice(1), PROJECTS[0]].forEach(({ name, slug }) => {
+      fireEvent.click(
+        getFooter().getByRole("link", { name: `siguiente: ${name}.md` })
+      );
+      expect(pathname).toBe(`/proyectos/${slug}`);
+      expect(getTitle()).toHaveTextContent(name);
+      expect(getTitle()).toHaveFocus();
+    });
+  });
 
-    // Reabrir y cerrar con clic en backdrop
-    fireEvent.click(screen.getByRole("heading", { name: "_quena" }));
-    const dialog = screen.getByRole("dialog");
-    fireEvent.click(dialog.parentElement);
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.body.style.overflow).toBe("");
+  test("al volver se conservan los filtros y el scroll, y el foco va a Ver detalles", () => {
+    const { container } = renderProyectos();
+    const page = document.documentElement;
+
+    fireEvent.click(document.getElementById("react"));
+    page.scrollTop = 420;
+
+    // Con el enlace de vuelta
+    fireEvent.click(getDetailsLink("_quena"));
+    expect(page.scrollTop).toBe(0);
+    expect(getTitle()).toHaveFocus();
+    expect(getTitle()).toHaveAttribute("tabindex", "-1");
+    page.scrollTop = 90;
+    fireEvent.click(getFooter().getByRole("link", { name: "proyectos.json" }));
+    expect(pathname).toBe("/proyectos");
+    expect(page.scrollTop).toBe(420);
+    expect(getDetailsLink("_quena")).toHaveFocus();
+    expect(document.getElementById("react")).toBeChecked();
+    expect(container.querySelectorAll("article")).toHaveLength(5);
+
+    // Con Atrás, y otra posición al ir Adelante
+    fireEvent.click(getDetailsLink("_workfast"));
+    act(() => navigate(-1));
+    expect(page.scrollTop).toBe(420);
+    expect(getDetailsLink("_workfast")).toHaveFocus();
+    page.scrollTop = 600;
+    act(() => navigate(1));
+    expect(page.scrollTop).toBe(0);
+    act(() => navigate(-1));
+    expect(page.scrollTop).toBe(600);
+
+    // Si el filtro oculta el proyecto del que se viene, el foco va al título
+    act(() => navigate("/proyectos/genaro-space"));
+    act(() => navigate(-1));
+    expect(getTitle()).toHaveTextContent("Proyectos");
+    expect(getTitle()).toHaveFocus();
+  });
+
+  test.each(["/proyectos", "/proyectos/quena"])(
+    "%s no mueve el foco en la carga inicial",
+    (route) => {
+      renderProyectos(route);
+      expect(document.body).toHaveFocus();
+    }
+  );
+
+  test("un proyecto desconocido muestra el error 404", () => {
+    renderProyectos("/proyectos/no-existe");
+    expect(getTitle()).toHaveTextContent("Error 404, página no encontrada");
+  });
+
+  test.each([
+    ["genaro-space", "genaro-space-home"],
+    ["quena", "quena"],
+    ["workfast", "workfast"],
+    ["todo-app", "todo"],
+    ["challenge-cart", "challenge_cart"],
+    ["inicip", "inicip"],
+  ])("%s declara las dimensiones reales de su captura", (slug, file) => {
+    const { image } = PROJECTS.find((project) => project.slug === slug);
+    // Cabecera WebP con pérdida (VP8)
+    const bytes = readFileSync(`src/app/assets/proyectos/${file}.webp`);
+    expect(image).toEqual({
+      width: bytes.readUInt16LE(26) % 0x4000,
+      height: bytes.readUInt16LE(28) % 0x4000,
+    });
   });
 });

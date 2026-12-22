@@ -1,7 +1,8 @@
 import { memo } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { inProcessImage } from "app/assets/proyectos";
 import { ImageWithSkeleton } from "app/shared/components";
-import { ICONS_TECH_MAP } from "app/shared/utils/globalConsts";
+import { getProjectPath, getTechNames } from "../util";
 import {
   ProjectAction,
   ProjectActions,
@@ -15,18 +16,16 @@ import {
 } from "../styles/StyledComponents";
 import ProjectLinks from "./ProjectLinks";
 
-export const getTechNames = (tags = []) =>
-  tags.map((tag) => ICONS_TECH_MAP[tag]?.label || tag).join(", ");
+const CardProyecto = memo(({ project, featured = false }) => {
+  const navigate = useNavigate();
+  const path = getProjectPath(project);
 
-const CardProyecto = memo(({ project, featured = false, onSelect }) => {
-  const openDetails = () => onSelect(project);
-
-  // La fila entera abre el detalle, salvo al pulsar sus propias acciones o al
+  // La fila entera abre el archivo, salvo al pulsar sus propias acciones o al
   // seleccionar texto
   const handleRowClick = (event) => {
     if (event.target.closest("a, button")) return;
     if (window.getSelection()?.toString()) return;
-    openDetails();
+    navigate(path);
   };
 
   const techAndActions = (
@@ -34,8 +33,8 @@ const CardProyecto = memo(({ project, featured = false, onSelect }) => {
       <ProjectTech $spaced={featured}>{getTechNames(project.tags)}</ProjectTech>
       <ProjectActions>
         <ProjectAction
-          type="button"
-          onClick={openDetails}
+          as={Link}
+          to={path}
           aria-label={`Ver detalles de ${project.name}`}
         >
           Ver detalles
