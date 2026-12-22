@@ -32,7 +32,6 @@ export const HolaContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
   gap: 6em 3em;
   padding: var(--padding-global);
   position: relative;
@@ -42,9 +41,13 @@ export const HolaContainer = styled.div`
   @media ${device.laptopM} {
     padding: var(--padding-page-inicio);
   }
+  @media ${device.laptopS} {
+    flex-wrap: wrap;
+  }
 
   .section-left {
     z-index: 1;
+    min-width: 0;
     display: grid;
     gap: 3.3em;
     div {
@@ -87,9 +90,13 @@ export const HolaContainer = styled.div`
 
   .section-right {
     z-index: 2;
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+    @media ${device.laptopS} {
+      flex-shrink: 1;
+    }
     img {
       width: 100%;
       object-fit: cover;

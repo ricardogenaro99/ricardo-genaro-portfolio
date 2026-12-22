@@ -9,8 +9,6 @@ import { URL_GENARO_SPACE, URL_GITHUB } from "app/shared/utils/globalConsts";
 const Hola = () => {
   return (
     <HolaContainer>
-      <div className="ambient-glow purple" />
-      <div className="ambient-glow green" />
       <section className="section-left">
         <div className="section-left-intro">
           <span>Hola a todos, soy</span>
