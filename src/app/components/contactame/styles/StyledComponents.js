@@ -19,7 +19,7 @@ export const LabelTextAreaInputContainer = styled.div`
 
   .error-msg {
     color: var(--accent-color-error);
-    font-size: 0.76em;
+    font-size: var(--size-caption);
     line-height: 1.2em;
     font-weight: 500;
     animation: ${fadeInError} 0.3s ease-out;
@@ -74,7 +74,7 @@ export const CharacterCount = styled.span`
   color: var(--secondary-color-gray);
 
   && {
-    font-size: 0.76em;
+    font-size: var(--size-caption);
     line-height: 1.2em;
   }
 `;
@@ -93,7 +93,7 @@ export const SubmitErrorBanner = styled.div`
   color: var(--accent-color-error);
   border-radius: 8px;
   padding: 12px 16px;
-  font-size: 0.85em;
+  font-size: var(--size-code);
   line-height: 1.4;
   font-weight: 500;
   animation: ${fadeInError} 0.25s ease-out;
@@ -118,8 +118,8 @@ export const MensajeEnviadoContainer = styled.div`
     flex-wrap: wrap;
 
     span {
-      font-size: 1.8em;
-      font-weight: 450;
+      font-size: var(--size-subheadline);
+      font-weight: 400;
       color: var(--secondary-color-white);
     }
 

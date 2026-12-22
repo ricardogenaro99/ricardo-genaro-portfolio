@@ -11,12 +11,15 @@
   /* --primary-color-blue-active: #011221; */
   --primary-color-blue-active: #01111ff3;
 
-  --secondary-color-gray: #7089a5;
   --secondary-color-gray-hover-item: #8da0b3;
   --secondary-color-green: #3c9d93;
   --secondary-color-purple: #7582e8;
-  --secondary-color-white: #e5e9f0;
   --secondary-color-yellow: #ffd900;
+
+  /* Tonos de texto: primario, secundario y apagado */
+  --secondary-color-white: #e5e9f0;
+  --secondary-color-silver: #c8d6e5;
+  --secondary-color-gray: #7089a5;
 
   --accent-color-orange: #fea55f;
   --accent-color-green: #43d9ad;
@@ -30,9 +33,11 @@
 
   --size-headline: 64px;
   --size-subheadline: 32px;
+  --size-title: 20px;
   --size-body: 16px;
   --size-labels: 15px;
   --size-code: 14px;
+  --size-caption: 12px;
 
   --max-width-explorer: 300px;
   --min-width-explorer: 220px;
@@ -68,6 +73,10 @@ body {
   -moz-box-sizing: border-box;
   box-sizing: border-box;
   font-family: "Fira Code", monospace;
+}
+
+h1, h2, h3, b {
+  font-weight: 600;
 }
 
 a, button, input, select, textarea {

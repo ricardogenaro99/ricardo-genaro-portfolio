@@ -1,10 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import { device } from "app/shared/styles/Breakpoints";
 
-const UI_FONT =
-  '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-const CODE_FONT = '"Fira Code", monospace';
-
 const modalFadeIn = keyframes`
   from {
     opacity: 0;
@@ -69,10 +65,9 @@ export const WorkspaceTitleGroup = styled.div`
 `;
 
 export const WorkspaceTitle = styled.h1`
-  font-family: ${UI_FONT};
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #e5e9f0;
+  color: var(--secondary-color-white);
   margin: 0;
   && {
     font-size: clamp(1.75rem, 2.1vw, 2rem);
@@ -81,11 +76,7 @@ export const WorkspaceTitle = styled.h1`
 `;
 
 export const WorkspaceCount = styled.span`
-  &,
-  & * {
-    font-family: ${CODE_FONT};
-  }
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
   padding: 3px 10px;
   border-radius: 6px;
   background: rgba(130, 170, 255, 0.08);
@@ -98,10 +89,6 @@ export const WorkspaceCount = styled.span`
 `;
 
 export const ResetFiltersButton = styled.button`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +96,7 @@ export const ResetFiltersButton = styled.button`
   padding: 6px 12px;
   border-radius: 8px;
   font-weight: 500;
-  color: #fea55f;
+  color: var(--accent-color-orange);
   background: rgba(254, 165, 95, 0.1);
   border: 1px solid rgba(254, 165, 95, 0.28);
   cursor: pointer;
@@ -156,10 +143,6 @@ export const QuickFiltersBar = styled.div`
 `;
 
 export const QuickFilterChip = styled.button`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -170,7 +153,7 @@ export const QuickFilterChip = styled.button`
   white-space: nowrap;
   background: ${(props) =>
     props.$active ? "rgba(130, 170, 255, 0.24)" : "rgba(6, 28, 48, 0.5)"};
-  color: ${(props) => (props.$active ? "#ffffff" : "#c8d6e5")};
+  color: ${(props) => (props.$active ? "#ffffff" : "var(--secondary-color-silver)")};
   border: 1px solid
     ${(props) => (props.$active ? "#82aaff" : "rgba(130, 170, 255, 0.28)")};
   /* Engrosa el borde del seleccionado sin mover los demás chips */
@@ -223,7 +206,6 @@ export const ProjectsSection = styled.section`
 `;
 
 export const SectionHeading = styled.h2`
-  font-family: ${CODE_FONT};
   font-weight: 500;
   color: var(--accent-color-green);
   display: flex;
@@ -281,17 +263,13 @@ export const AdaptiveProjectsGrid = styled.div`
 `;
 
 export const EmptyProjectsState = styled.div`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   width: 100%;
   padding: 48px 24px;
   text-align: center;
   border-radius: var(--border-radius-card);
   border: 1px dashed rgba(130, 170, 255, 0.22);
   background: #061c30;
-  color: #c8d6e5;
+  color: var(--secondary-color-silver);
   && {
     font-size: 0.95rem;
     line-height: 1.5;
@@ -426,15 +404,11 @@ export const CardBody = styled.div`
 `;
 
 export const CardMeta = styled.div`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 6px;
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
   min-width: 0;
   &&,
   && * {
@@ -444,7 +418,7 @@ export const CardMeta = styled.div`
 `;
 
 export const CardMetaFeatured = styled.span`
-  color: #fea55f;
+  color: var(--accent-color-orange);
   font-weight: 600;
 `;
 
@@ -453,7 +427,6 @@ export const CardMetaSeparator = styled.span`
 `;
 
 export const CardTitle = styled.h3`
-  font-family: ${CODE_FONT};
   color: #82aaff;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -468,11 +441,7 @@ export const CardTitle = styled.h3`
 `;
 
 export const CardDescription = styled.p`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
-  color: #c8d6e5;
+  color: var(--secondary-color-silver);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -496,17 +465,13 @@ export const TechPillsRow = styled.div`
 `;
 
 export const TechPill = styled.span`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 4px 9px;
   border-radius: 6px;
   background: rgba(130, 170, 255, 0.08);
-  color: #d6deeb;
+  color: var(--secondary-color-silver);
   white-space: nowrap;
   &&,
   && * {
@@ -524,17 +489,13 @@ export const TechChipIcon = styled.span`
 `;
 
 export const TechMorePill = styled.span`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 4px 8px;
   border-radius: 6px;
   background: rgba(130, 170, 255, 0.06);
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
   &&,
   && * {
     font-size: 0.76rem;
@@ -560,10 +521,6 @@ export const CardFooter = styled.div`
 `;
 
 export const DetailsButton = styled.button`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   flex: 1;
   min-width: 112px;
   display: inline-flex;
@@ -574,7 +531,7 @@ export const DetailsButton = styled.button`
   border-radius: 8px;
   font-weight: 500;
   background: #17324f;
-  color: #e5e9f0;
+  color: var(--secondary-color-white);
   border: 1px solid rgba(130, 170, 255, 0.18);
   cursor: pointer;
   white-space: nowrap;
@@ -612,10 +569,6 @@ export const DetailsButton = styled.button`
 `;
 
 export const ActionLinkButton = styled.button`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   flex: 1;
   min-width: 112px;
   display: inline-flex;
@@ -626,7 +579,7 @@ export const ActionLinkButton = styled.button`
   border-radius: 8px;
   font-weight: 500;
   background: rgba(130, 170, 255, 0.08);
-  color: #d6deeb;
+  color: var(--secondary-color-silver);
   border: 1px solid rgba(130, 170, 255, 0.14);
   cursor: pointer;
   white-space: nowrap;
@@ -649,7 +602,7 @@ export const ActionLinkButton = styled.button`
     &:not(.disabled):not(:disabled):hover {
       background: rgba(130, 170, 255, 0.16);
       border-color: rgba(130, 170, 255, 0.34);
-      color: #e5e9f0;
+      color: var(--secondary-color-white);
     }
   }
 
@@ -681,7 +634,7 @@ export const GithubIconLink = styled.a`
   justify-content: center;
   border-radius: 8px;
   background: rgba(130, 170, 255, 0.08);
-  color: #d6deeb;
+  color: var(--secondary-color-silver);
   border: 1px solid rgba(130, 170, 255, 0.14);
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease,
@@ -835,9 +788,8 @@ export const ModalTopBar = styled.div`
 `;
 
 export const ModalPath = styled.span`
-  font-family: ${CODE_FONT};
   font-size: 0.82rem;
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -852,7 +804,7 @@ export const ModalCloseButton = styled.button`
   justify-content: center;
   border-radius: 6px;
   background: transparent;
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease,
     transform 100ms ease-out;
@@ -860,7 +812,7 @@ export const ModalCloseButton = styled.button`
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: rgba(130, 170, 255, 0.12);
-      color: #e5e9f0;
+      color: var(--secondary-color-white);
     }
   }
 
@@ -928,7 +880,6 @@ export const ModalHeader = styled.div`
 `;
 
 export const ModalTitle = styled.h2`
-  font-family: ${CODE_FONT};
   color: #82aaff;
   font-size: 1.35rem;
   font-weight: 600;
@@ -939,13 +890,9 @@ export const ModalTitle = styled.h2`
 `;
 
 export const ModalDescription = styled.p`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   font-size: 0.94rem;
   line-height: 1.65;
-  color: #d6deeb;
+  color: var(--secondary-color-silver);
   margin: 0;
 `;
 
@@ -960,7 +907,6 @@ export const ModalSection = styled.div`
 `;
 
 export const ModalSectionTitle = styled.h3`
-  font-family: ${CODE_FONT};
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--accent-color-orange);
@@ -989,23 +935,15 @@ export const ModalMetadataCard = styled.div`
 `;
 
 export const ModalMetadataKey = styled.span`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #8da0b3;
+  color: var(--secondary-color-gray);
 `;
 
 export const ModalMetadataVal = styled.span`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   font-size: 0.86rem;
-  color: #e5e9f0;
+  color: var(--secondary-color-white);
   font-weight: 500;
   line-height: 1.4;
 `;
@@ -1029,10 +967,6 @@ export const ModalActionsBar = styled.div`
 `;
 
 export const ModalActionLink = styled.button`
-  &,
-  & * {
-    font-family: ${UI_FONT};
-  }
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1042,7 +976,7 @@ export const ModalActionLink = styled.button`
   font-size: 0.85rem;
   font-weight: 500;
   background: rgba(130, 170, 255, 0.1);
-  color: #e5e9f0;
+  color: var(--secondary-color-white);
   border: 1px solid rgba(130, 170, 255, 0.18);
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease,

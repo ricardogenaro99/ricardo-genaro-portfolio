@@ -78,7 +78,7 @@ export const HolaContainer = styled.div`
         }
         span,
         h2 {
-          font-weight: 450;
+          font-weight: 500;
         }
         span,
         h1 {

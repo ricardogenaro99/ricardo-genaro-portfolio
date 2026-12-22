@@ -23,7 +23,7 @@ export const HeaderContainer = styled.div`
       outline: var(--outline);
 
       .name-text {
-        font-weight: bold;
+        font-weight: 600;
       }
     }
 

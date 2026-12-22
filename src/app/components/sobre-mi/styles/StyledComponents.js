@@ -92,7 +92,7 @@ export const ContainerItemSectionPage = styled.div`
 
   .itemName {
     font-weight: 600;
-    font-size: 1.05em;
+    font-size: var(--size-title);
   }
 `;
 
@@ -124,7 +124,7 @@ export const ExperienceEntry = styled.div`
     padding-left: 28px;
     border-left: 1px solid var(--lines-color);
     list-style: disc;
-    color: #c8d6e5;
+    color: var(--secondary-color-silver);
   }
 
   li::marker {
