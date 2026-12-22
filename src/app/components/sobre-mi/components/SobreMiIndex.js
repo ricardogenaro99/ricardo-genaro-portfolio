@@ -11,40 +11,21 @@ const SobreMiIndex = () => {
     <ComentMultiple>
       <Container>
         <p>
-          Soy un apasionado Líder Técnico y Backend Developer Specialist con más
-          de 5 años de experiencia en el desarrollo de soluciones altamente
-          escalables, robustas y de alta disponibilidad. Especializado en el
-          diseño de arquitecturas de microservicios y plataformas resilientes
-          para sectores de alta exigencia como Seguros y Banca/Fintech.
+          Lidero equipos backend y diseño microservicios en AWS para seguros y
+          banca. Más de 5 años de experiencia.
         </p>
         <p>
-          Mi experiencia técnica se centra principalmente en el backend usando
-          Node.js, TypeScript y Java (Spring Boot), con un profundo dominio del
-          ecosistema AWS (CDK, EKS, Step Functions, EventBridge, Lambda, RDS,
-          DynamoDB, SQS, Cognito, etc.). Además, cuento con conocimientos
-          sólidos en la automatización de procesos de negocio empleando
-          herramientas BPM (Camunda 7) y en la optimización de desarrollos
-          mediante IA.
+          Trabajo sobre todo con Node.js, TypeScript y Java (Spring Boot), y en
+          AWS con CDK, EKS, Step Functions, EventBridge, Lambda, RDS, DynamoDB,
+          SQS y Cognito. También automatizo procesos de negocio con Camunda 7 y
+          uso IA para optimizar desarrollos.
         </p>
         <p>
-          A lo largo de mi trayectoria de más de 3 años coliderando y liderando
-          equipos técnicos, me he enfocado en lograr un balance óptimo entre el
-          time-to-market y la excelencia técnica. Defino estándares de calidad,
-          estrategias de pruebas robustas (Unit, Integration, E2E) e implemento
-          estrategias de resiliencia como Circuit Breakers y Fallbacks.
+          Llevo más de 3 años coliderando y liderando equipos, con Scrum. Defino
+          estándares de calidad y pruebas unitarias, de integración y E2E, y uso
+          Circuit Breaker y Fallbacks para que los servicios toleren fallos.
         </p>
-        <p>
-          Me destaco por mi capacidad analítica y crítica para prevenir
-          escenarios de error, mi visión estratégica de negocio y mi liderazgo
-          colaborativo en equipos multidisciplinarios bajo metodologías ágiles
-          (Scrum).
-        </p>
-        <p>
-          Estoy siempre en la búsqueda de oportunidades y retos complejos que me
-          permitan diseñar soluciones de gran envergadura, optimizar procesos y
-          guiar a equipos hacia el éxito técnico. Si deseas conversar sobre cómo
-          puedo sumar valor a tu equipo, ¡no dudes en contactarme!
-        </p>
+        <p>Si quieres conversar sobre tu equipo o tu proyecto, escríbeme.</p>
       </Container>
     </ComentMultiple>
   );

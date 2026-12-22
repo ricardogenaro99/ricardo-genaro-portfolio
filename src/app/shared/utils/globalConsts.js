@@ -24,7 +24,6 @@ export const ICONS_TECH = [
     label: "React",
     active: true,
     visible: true,
-    bgColor: "#86E1F9",
     logo: "react",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -36,7 +35,6 @@ export const ICONS_TECH = [
     label: "Angular",
     active: true,
     visible: false,
-    bgColor: "#B9213A",
     logo: "angular",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -48,7 +46,6 @@ export const ICONS_TECH = [
     label: "HTML",
     active: true,
     visible: false,
-    bgColor: "#E44D25",
     logo: "html",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -60,7 +57,6 @@ export const ICONS_TECH = [
     label: "CSS",
     active: true,
     visible: false,
-    bgColor: "#369AD6",
     logo: "css",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -72,7 +68,6 @@ export const ICONS_TECH = [
     label: "Vue",
     active: true,
     visible: false,
-    bgColor: "#00C180",
     logo: "vue",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -84,7 +79,6 @@ export const ICONS_TECH = [
     label: "Amazon Web Services",
     active: true,
     visible: true,
-    bgColor: "#FF9900",
     logo: "aws",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -96,7 +90,6 @@ export const ICONS_TECH = [
     label: "Node JS",
     active: true,
     visible: true,
-    bgColor: "#303030",
     logo: "node",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -108,7 +101,6 @@ export const ICONS_TECH = [
     label: "Spring Boot",
     active: true,
     visible: true,
-    bgColor: "#6DB33F",
     logo: "springBoot",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -120,7 +112,6 @@ export const ICONS_TECH = [
     label: "Astro",
     active: true,
     visible: true,
-    bgColor: "#FF5D01",
     logo: "astro",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -132,7 +123,6 @@ export const ICONS_TECH = [
     label: "Obsidian",
     active: true,
     visible: true,
-    bgColor: "#7C3AED",
     logo: "obsidian",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -144,7 +134,6 @@ export const ICONS_TECH = [
     label: "Hono v4",
     active: true,
     visible: false,
-    bgColor: "#E36002",
     logo: "hono",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -156,7 +145,6 @@ export const ICONS_TECH = [
     label: "PostgreSQL (Neon)",
     active: true,
     visible: false,
-    bgColor: "#336791",
     logo: "postgresql",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -168,7 +156,6 @@ export const ICONS_TECH = [
     label: "Turborepo",
     active: true,
     visible: false,
-    bgColor: "#EF4444",
     logo: "turborepo",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -180,7 +167,6 @@ export const ICONS_TECH = [
     label: "Vercel",
     active: true,
     visible: false,
-    bgColor: "#111827",
     logo: "vercel",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -192,7 +178,6 @@ export const ICONS_TECH = [
     label: "TypeScript",
     active: true,
     visible: false,
-    bgColor: "#3178C6",
     logo: "typescript",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -204,7 +189,6 @@ export const ICONS_TECH = [
     label: "Tailwind CSS",
     active: true,
     visible: false,
-    bgColor: "#06B6D4",
     logo: "tailwind",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -216,7 +200,6 @@ export const ICONS_TECH = [
     label: "Zod",
     active: true,
     visible: false,
-    bgColor: "#3E67B1",
     logo: "zod",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -237,21 +220,15 @@ export const PROJECTS = [
     linkImage: genaroSpaceImage,
     tags: ["astro", "obsidian", "typescript", "tailwind", "zod", "vercel"],
     metadata: {
-      rol: "Creator & Software Architect",
-      tipo: "Publicación Editorial & Digital Garden",
-      categoria: "Personal Publishing & AI Engineering",
+      rol: "Diseño y desarrollo",
+      tipo: "Cuaderno digital",
     },
     description:
-      "Jardín digital multimedia y cuaderno editorial de alta gama. Arquitectura SSG estática en Astro 5 ($0.00/mes en Vercel Hobby), motor de sincronización unidireccional sanitizada desde Obsidian Local con Privacy Guard, esquemas polimórficos validados con Zod, búsqueda estática instantánea con Pagefind y entrega de assets optimizados con Sharp y Cloudflare R2.",
+      "Mi cuaderno de ensayos, libros, cine y fotos. Escribo en Obsidian y se publica como sitio estático. Hecho con Astro 7, Zod, Pagefind, Sharp y Cloudflare R2.",
     projects: [
       {
         alias: "ver-sitio",
         linkProject: "https://genaro-space.vercel.app/",
-        prod: true,
-      },
-      {
-        alias: "ver-repo",
-        linkProject: "https://github.com/ricardogenaro99/genaro-space",
         prod: true,
       },
     ],
@@ -262,21 +239,15 @@ export const PROJECTS = [
     linkImage: quenaImage,
     tags: ["react", "hono", "postgresql", "turborepo", "vercel"],
     metadata: {
-      rol: "Creator & Full Stack Architect",
-      tipo: "Plataforma Monorepo Full-Stack",
-      categoria: "Concerts & Music Tech",
+      rol: "Diseño y desarrollo full stack",
+      tipo: "Plataforma de conciertos",
     },
     description:
-      "Plataforma integral para conciertos en vivo y gestión de venues musicales. Monorepo full-stack en React 18 y Hono v4 con Neon PostgreSQL Serverless, unificando la landing maestra, el portal de fans y la administración de locales bajo un solo dominio Zero-CORS.",
+      "Conciertos en vivo y gestión de locales: portal para fans y administración en un solo dominio. Monorepo con React 18, Hono v4 y Neon PostgreSQL.",
     projects: [
       {
         alias: "ver-proyecto",
         linkProject: "https://quena-pe.vercel.app",
-        prod: true,
-      },
-      {
-        alias: "ver-repo",
-        linkProject: "https://github.com/ricardogenaro99/quena",
         prod: true,
       },
     ],
@@ -286,12 +257,10 @@ export const PROJECTS = [
     linkImage: workfast,
     tags: ["react", "node"],
     metadata: {
-      rol: "Full Stack Developer",
-      tipo: "Plataforma MERN",
-      categoria: "Recruiting & Jobs",
+      rol: "Desarrollo full stack",
+      tipo: "Plataforma de empleo",
     },
-    description:
-      "Aplicación MERN Stack con arquitectura API-REST, la cual tiene como objetivo la busqueda de empleos",
+    description: "Aplicación MERN con API REST para la búsqueda de empleos.",
     projects: [
       // {
       //   alias: "ver-workfast-landing",
@@ -299,12 +268,12 @@ export const PROJECTS = [
       //   prod: true,
       // },
       {
-        alias: "ver-workfast-postulate",
+        alias: "ver-postulante",
         linkProject: "https://workfast-postulate.vercel.app/",
         prod: true,
       },
       {
-        alias: "ver-workfast-recruiter",
+        alias: "ver-reclutador",
         linkProject: "https://workfast-recruiter.vercel.app/",
         prod: true,
       },
@@ -315,11 +284,10 @@ export const PROJECTS = [
     linkImage: todoImage,
     tags: ["react"],
     metadata: {
-      rol: "Frontend Developer",
-      tipo: "Single Page App",
-      categoria: "Productivity",
+      rol: "Desarrollo frontend",
+      tipo: "Aplicación de una sola página",
     },
-    description: "Lista de tareas con almacenamiento en LocalStorage",
+    description: "Lista de tareas con almacenamiento en LocalStorage.",
     projects: [
       {
         linkProject: "https://todo-app-challenge-ricardogenaro.vercel.app/",
@@ -332,15 +300,22 @@ export const PROJECTS = [
     linkImage: challengeCart,
     tags: ["react", "springBoot"],
     metadata: {
-      rol: "Full Stack Developer",
-      tipo: "E-Commerce Frontend/API",
-      categoria: "Technical Challenge",
+      rol: "Desarrollo full stack",
+      tipo: "Prueba técnica",
     },
     description:
-      "Desarrollo de un carrito de compras para la prueba de ingeniero de software para XcaleConsulting. Este proyecto es una interfaz de comercio electrónico hecha con React que se conecta a una API Spring Boot.",
+      "Carrito de compras para la prueba de ingeniero de software de XcaleConsulting. La interfaz, hecha con React, se conecta a una API Spring Boot.",
     projects: [
       {
-        linkProject: "https://cart-challenge-frontend.vercel.app/",
+        alias: "ver-repo-frontend",
+        linkProject:
+          "https://github.com/ricardogenaro99/cart-challenge-frontend",
+        prod: true,
+      },
+      {
+        alias: "ver-repo-backend",
+        linkProject:
+          "https://github.com/ricardogenaro99/cart-challenge-backend",
         prod: true,
       },
     ],
@@ -350,11 +325,11 @@ export const PROJECTS = [
     linkImage: inicipImage,
     tags: ["react"],
     metadata: {
-      rol: "Frontend Developer",
-      tipo: "Portal Institucional",
-      categoria: "Education",
+      rol: "Desarrollo frontend",
+      tipo: "Portal institucional",
     },
-    description: "El INICIP, forma parte de la Escuela de Posgrado de la PNP",
+    description:
+      "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP.",
     projects: [
       {
         linkProject: "https://inicip-escpograpnp.com/",
@@ -371,7 +346,5 @@ export const URL_MAIL =
   "mailto:genaro.choquehuanca.palli@gmail.com?Subject=SERVICIO%20DESARROLLO%20WEB";
 
 export const URL_GITHUB = "https://github.com/ricardogenaro99";
-
-export const URL_GITHUB_PORTFOLIO = "/ricardo-genaro-portfolio";
 
 export const URL_GENARO_SPACE = "https://genaro-space.vercel.app/";

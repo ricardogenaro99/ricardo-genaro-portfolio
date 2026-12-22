@@ -1,28 +1,23 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import {
-  AdaptiveProjectsGrid,
   CardProyecto,
   ContainerProyectos,
   EmptyProjectsState,
-  FeaturedProjectsGrid,
+  FiltersPanel,
   ItemCheckSpanDefault,
   ProjectDetailModal,
   ProjectsSection,
-  QuickFilterChip,
+  QuickFilterButton,
   QuickFiltersBar,
   ResetFiltersButton,
   SectionExplorerProyectos,
   SectionHeading,
-  TechChipIcon,
   WorkspaceCount,
   WorkspaceHeader,
-  WorkspaceHeaderTop,
   WorkspaceTitle,
-  WorkspaceTitleGroup,
-  getReadableTechAccent,
 } from "app/components/proyectos";
-import { Explorer, EditorTabBar, TechIcon } from "app/shared/components";
+import { Enumeracion, Explorer, EditorTabBar } from "app/shared/components";
 import {
   ContainerExplorerAndContentTemplate,
   WorkStationSectionTemplate,
@@ -36,17 +31,18 @@ const SHORT_FILTER_LABELS = {
   aws: "AWS",
 };
 
-const getAdaptiveColumns = (count) => {
-  if (count <= 1) return 1;
-  if (count === 2 || count === 4) return 2;
-  return 3;
-};
+// Solo se ofrecen filtros que devuelven al menos un proyecto
+const AVAILABLE_FILTERS = ICONS_TECH.filter(
+  (tech) =>
+    tech.visible === true &&
+    PROJECTS.some((project) => project.tags.includes(tech.name))
+);
 
 const Proyectos = () => {
   const [filters, setFilters] = useState(() =>
-    ICONS_TECH.filter((e) => e.visible === true).map((e) => ({
+    AVAILABLE_FILTERS.map((e) => ({
       ...e,
-      active: true,
+      active: false,
     }))
   );
   const [selectedProject, setSelectedProject] = useState(null);
@@ -71,7 +67,7 @@ const Proyectos = () => {
   const handleResetFilters = useCallback(() => {
     setFilters((prevFilters) =>
       prevFilters.map((element) =>
-        element.active ? element : { ...element, active: true }
+        element.active ? { ...element, active: false } : element
       )
     );
   }, []);
@@ -84,12 +80,7 @@ const Proyectos = () => {
     setSelectedProject(null);
   }, []);
 
-  const activeFiltersCount = useMemo(
-    () => filters.filter((filter) => filter.active).length,
-    [filters]
-  );
-
-  const hasInactiveFilters = activeFiltersCount < filters.length;
+  const hasActiveFilters = filters.some((filter) => filter.active);
 
   const filteredProjects = useMemo(() => {
     const activeFilterNames = new Set(
@@ -120,13 +111,15 @@ const Proyectos = () => {
   }, [filteredProjects]);
 
   const projectCountLabel = useMemo(() => {
-    if (!hasInactiveFilters || activeFiltersCount === 0) {
+    if (!hasActiveFilters) {
       return `${filteredProjects.length} de ${PROJECTS.length} proyectos`;
     }
     return `${filteredProjects.length} ${
-      filteredProjects.length === 1 ? "proyecto filtrado" : "proyectos filtrados"
+      filteredProjects.length === 1
+        ? "proyecto filtrado"
+        : "proyectos filtrados"
     }`;
-  }, [activeFiltersCount, filteredProjects.length, hasInactiveFilters]);
+  }, [filteredProjects.length, hasActiveFilters]);
 
   const sectionsExplorer = useMemo(
     () => [
@@ -145,140 +138,103 @@ const Proyectos = () => {
                 />
               </span>
             ))}
+            {hasActiveFilters ? (
+              <ResetFiltersButton type="button" onClick={handleResetFilters}>
+                Restablecer
+              </ResetFiltersButton>
+            ) : null}
           </SectionExplorerProyectos>
         ),
       },
     ],
-    [filters, toggleFilter]
+    [filters, hasActiveFilters, handleResetFilters, toggleFilter]
   );
 
   const isSingleResult = filteredProjects.length === 1;
-  const singleResultProject = isSingleResult ? filteredProjects[0] : null;
-  const otherColumns = getAdaptiveColumns(otherProjects.length);
+  const featuredHeading = isSingleResult
+    ? "// proyecto destacado"
+    : "// proyectos destacados";
+  const othersHeading = isSingleResult
+    ? "// proyecto"
+    : featuredProjects.length > 0
+    ? "// más proyectos"
+    : "// proyectos";
 
   return (
     <ContainerExplorerAndContentTemplate>
-      <Explorer sections={sectionsExplorer} />
+      <FiltersPanel>
+        <Explorer sections={sectionsExplorer} />
+      </FiltersPanel>
       <EditorPaneTemplate>
         <EditorTabBar tabs={PROYECTOS_TABS} />
         <WorkStationSectionTemplate ref={scrollRef}>
           <ContainerProyectos>
-            <WorkspaceHeader>
-              <WorkspaceHeaderTop>
-                <WorkspaceTitleGroup>
-                  <WorkspaceTitle>Proyectos</WorkspaceTitle>
-                  <WorkspaceCount aria-live="polite">
-                    {projectCountLabel}
-                  </WorkspaceCount>
-                </WorkspaceTitleGroup>
-              </WorkspaceHeaderTop>
+            <Enumeracion>
+              <WorkspaceHeader>
+                <WorkspaceTitle>Proyectos</WorkspaceTitle>
+                <WorkspaceCount aria-live="polite">
+                  {projectCountLabel}
+                </WorkspaceCount>
+              </WorkspaceHeader>
 
               <QuickFiltersBar
                 role="group"
                 aria-label="Filtros rápidos por tecnología"
               >
                 {filters.map((filter) => (
-                  <QuickFilterChip
+                  <QuickFilterButton
                     key={filter.id}
                     type="button"
-                    $active={filter.active}
                     aria-pressed={filter.active}
-                    title={filter.label}
                     onClick={() => toggleFilter(filter.id)}
                   >
-                    <TechChipIcon
-                      $color={
-                        filter.active
-                          ? getReadableTechAccent(filter)
-                          : "#607b96"
-                      }
-                      aria-hidden="true"
-                    >
-                      <TechIcon name={filter.logo} size={14} />
-                    </TechChipIcon>
-                    <span>
-                      {SHORT_FILTER_LABELS[filter.name] || filter.label}
-                    </span>
-                  </QuickFilterChip>
+                    {SHORT_FILTER_LABELS[filter.name] || filter.label}
+                  </QuickFilterButton>
                 ))}
 
-                {hasInactiveFilters ? (
-                  <ResetFiltersButton type="button" onClick={handleResetFilters}>
-                    Restablecer todos
+                {hasActiveFilters ? (
+                  <ResetFiltersButton
+                    type="button"
+                    onClick={handleResetFilters}
+                  >
+                    Restablecer
                   </ResetFiltersButton>
                 ) : null}
               </QuickFiltersBar>
-            </WorkspaceHeader>
 
-            {filteredProjects.length === 0 ? (
-              <EmptyProjectsState>
-                No se encontraron proyectos
-              </EmptyProjectsState>
-            ) : isSingleResult ? (
-              <ProjectsSection>
-                <SectionHeading>
-                  {singleResultProject.featured
-                    ? "// proyecto destacado"
-                    : "// proyecto"}
-                </SectionHeading>
-                <AdaptiveProjectsGrid $columns={1}>
-                  <CardProyecto
-                    key={singleResultProject.id}
-                    project={singleResultProject}
-                    featured={Boolean(singleResultProject.featured)}
-                    layout="spotlight"
-                    onSelect={handleSelectProject}
-                  />
-                </AdaptiveProjectsGrid>
-              </ProjectsSection>
-            ) : (
-              <>
-                {featuredProjects.length > 0 ? (
-                  <ProjectsSection>
-                    <SectionHeading>{"// proyectos destacados"}</SectionHeading>
-                    <FeaturedProjectsGrid $single={featuredProjects.length === 1}>
-                      {featuredProjects.map((project) => (
-                        <CardProyecto
-                          key={project.id}
-                          project={project}
-                          featured
-                          layout={
-                            featuredProjects.length === 1
-                              ? "spotlight"
-                              : "vertical"
-                          }
-                          onSelect={handleSelectProject}
-                        />
-                      ))}
-                    </FeaturedProjectsGrid>
-                  </ProjectsSection>
-                ) : null}
+              {filteredProjects.length === 0 ? (
+                <EmptyProjectsState>
+                  No se encontraron proyectos
+                </EmptyProjectsState>
+              ) : null}
 
-                {otherProjects.length > 0 ? (
-                  <ProjectsSection>
-                    <SectionHeading>
-                      {featuredProjects.length > 0
-                        ? "// más proyectos"
-                        : "// proyectos"}
-                    </SectionHeading>
-                    <AdaptiveProjectsGrid $columns={otherColumns}>
-                      {otherProjects.map((project) => (
-                        <CardProyecto
-                          key={project.id}
-                          project={project}
-                          layout={
-                            otherProjects.length === 1
-                              ? "spotlight"
-                              : "vertical"
-                          }
-                          onSelect={handleSelectProject}
-                        />
-                      ))}
-                    </AdaptiveProjectsGrid>
-                  </ProjectsSection>
-                ) : null}
-              </>
-            )}
+              {featuredProjects.length > 0 ? (
+                <ProjectsSection>
+                  <SectionHeading>{featuredHeading}</SectionHeading>
+                  {featuredProjects.map((project) => (
+                    <CardProyecto
+                      key={project.id}
+                      project={project}
+                      featured
+                      onSelect={handleSelectProject}
+                    />
+                  ))}
+                </ProjectsSection>
+              ) : null}
+
+              {otherProjects.length > 0 ? (
+                <ProjectsSection>
+                  <SectionHeading>{othersHeading}</SectionHeading>
+                  {otherProjects.map((project) => (
+                    <CardProyecto
+                      key={project.id}
+                      project={project}
+                      onSelect={handleSelectProject}
+                    />
+                  ))}
+                </ProjectsSection>
+              ) : null}
+            </Enumeracion>
           </ContainerProyectos>
         </WorkStationSectionTemplate>
       </EditorPaneTemplate>

@@ -68,7 +68,7 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 ### 1. Referencias de Contexto
 * **Estructura y Arquitectura:** Consulta el archivo [.agents/resumen-proyecto.md](file:///Users/ricardogenaro1999/Documents/GitHub/ricardogenaro99/ricardo-genaro-portfolio/.agents/resumen-proyecto.md) para entender la organización de carpetas, enrutamiento de vistas, patrones de navegación y dependencias del portafolio.
-* **Sistema de Diseño (UI/UX):** Consulta [.agents/design-system.md](file:///Users/ricardogenaro1999/Documents/GitHub/ricardogenaro99/ricardo-genaro-portfolio/.agents/design-system.md) para aplicar la paleta de colores (Night Owl), tipografías (`Fira Code`/`Inter`), templates de layout y reglas de componentes del tema **Dark Mode (OLED)**.
+* **Sistema de Diseño (UI/UX):** Consulta [.agents/design-system.md](file:///Users/ricardogenaro1999/Documents/GitHub/ricardogenaro99/ricardo-genaro-portfolio/.agents/design-system.md) para aplicar la paleta de colores (Night Owl), tipografía (`Fira Code`), templates de layout y reglas de componentes del tema **Dark Mode (OLED)**.
 
 ### 2. Lineamientos Técnicos Obligatorios
 
@@ -88,7 +88,7 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 * **Estado Inicial Correcto:** Inicializar el estado de React con el valor correcto desde el principio. No usar `useEffect` como parche para corregir un estado inicial incorrecto.
 
-* **Filtros de Proyectos:** Los filtros de tecnología se inicializan con `active: true` para que todos los proyectos se listen al entrar a `/proyectos`. Al desactivar todos los filtros, se muestran todos los proyectos.
+* **Filtros de Proyectos:** Los filtros de tecnología se inicializan sin selección (`active: false`) y se listan todos los proyectos. Al pulsar uno o varios, se muestran los proyectos que usan alguna de esas tecnologías.
 
 ### 3. Patrones de React a Aplicar
 

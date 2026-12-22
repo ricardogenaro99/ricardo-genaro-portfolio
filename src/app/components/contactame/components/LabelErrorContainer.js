@@ -6,6 +6,8 @@ const Container = styled.div`
   justify-content: space-between;
   align-items: center;
 `;
+export const getErrorId = (id) => `${id}-error`;
+
 const LabelErrorContainer = ({ id, label, error }) => {
   const textLabel = `_${label}:`;
 
@@ -13,7 +15,7 @@ const LabelErrorContainer = ({ id, label, error }) => {
     <Container>
       <label htmlFor={id}>{textLabel} </label>
       {error ? (
-        <span className="error-msg" role="alert">
+        <span id={getErrorId(id)} className="error-msg" role="alert">
           {error}
         </span>
       ) : null}

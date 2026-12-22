@@ -32,10 +32,10 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
    * **Comportamiento:** Al seleccionar un archivo en el explorador lateral, la barra de pestañas activa la pestaña correspondiente y el editor muestra **únicamente el contenido de ese archivo aislado**. Los directorios se representan con iconos de carpeta y los archivos con icono de Markdown (`.md`).
 
 3. **Proyectos Explorer (`/proyectos`):**
-   * Buscador interactivo con filtros de tecnologías (React, Node, AWS, Spring Boot, etc.).
-   * **Todos los filtros se inicializan activos** al entrar, mostrando el portafolio completo por defecto.
+   * Buscador interactivo con filtros de tecnologías (solo se ofrecen los que usa al menos un proyecto).
+   * **Se entra sin filtros seleccionados**, con todos los proyectos a la vista; pulsar una tecnología muestra solo los que la usan.
    * Al activar/desactivar filtros, la galería se recalcula en tiempo real.
-   * Visualización mediante tarjetas (`CardProyecto`) con animaciones hover en cascada (stagger) que muestran tecnologías, rol y categoría de negocio.
+   * Lista abierta con números de línea (`CardProyecto`): los destacados con captura y el resto en filas de texto. El detalle muestra rol, tipo y tecnologías.
    * Iconos de tecnología renderizados con el componente centralizado `TechIcon`, mapeando strings a SVG de `react-icons`.
    * Enlaces directos a demos en producción y repositorios.
 
@@ -69,7 +69,6 @@ El proyecto sigue una arquitectura modular en el frontend:
     * `Enumeracion` — Numerador de líneas de código (columna izquierda del editor).
     * `ComentMultiple` — Bloque de texto estilo comentario multi-línea (`/** ... **/`).
     * `Explorer` — Panel lateral de explorador de archivos y directorios.
-  * `hooks/` — Custom hooks reutilizables (`useScrollToAnchor`).
   * `utils/` — Constantes globales (`globalConsts.js`) y funciones de utilidad (`globalFuntions.js`).
   * `styles/` — Breakpoints responsivos (`Breakpoints.js`).
 * **`src/app/templates/Templates.js`:** Plantillas de layout reutilizables:
@@ -94,7 +93,7 @@ El proyecto sigue una arquitectura modular en el frontend:
 ### Integraciones
 * **Demos en producción:** Vercel Hosting para redirección a proyectos en producción.
 * **APIs de Mensajería:** APIs de WhatsApp Web y Mailto para inicio de conversaciones directas.
-* **EmailJS:** Servicio de envío de formulario de contacto sin backend.
+* **FormSubmit:** Envío del formulario de contacto sin backend propio (`src/app/hooks/useForm.js`).
 
 ### Dependencias Clave
 * `styled-components`: Motor de estilos CSS-in-JS para encapsulación de diseño dinámico.
@@ -127,17 +126,16 @@ src/
 │   │   │       ├── CardProyecto.js          # Tarjeta de proyecto (React.memo)
 │   │   │       └── ItemCheckSpanDefault.js  # Filtro de tecnología en sidebar
 │   │   └── contactame/
+│   ├── hooks/                # useForm, usePageMeta
 │   ├── pages/                # Vistas de primer nivel
 │   │   ├── SobreMi.js        # Página con tabs, scroll reset y rutas anidadas
-│   │   ├── Proyectos.js      # Página con filtros activos por defecto
+│   │   ├── Proyectos.js      # Página con filtros por selección
 │   │   └── Contactame.js
 │   ├── shared/
 │   │   ├── components/
 │   │   │   ├── EditorTabBar.js    # Barra de pestañas tipo VS Code
 │   │   │   ├── TechIcon.js        # Mapeador string → SVG de tecnología
 │   │   │   └── editor-text-style/ # Enumeracion, ComentMultiple, Coment
-│   │   ├── hooks/
-│   │   │   └── useScrollToAnchor.js
 │   │   ├── styles/
 │   │   │   └── Breakpoints.js
 │   │   └── utils/

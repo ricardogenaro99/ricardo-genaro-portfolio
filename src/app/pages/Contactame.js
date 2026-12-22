@@ -96,6 +96,7 @@ const Contactame = () => {
     <ContainerExplorerAndContentTemplate>
       <Explorer sections={SectionsExplorer} />
       <EditorPaneTemplate>
+        <h1 className="sr-only">Contáctame</h1>
         <EditorTabBar tabs={contactameTabs} />
         <ContentGridTemplate gridTemplateColumns="1fr 1fr">
           <WorkStationSectionTemplate ref={scrollRef1}>
@@ -117,7 +118,8 @@ const Contactame = () => {
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>
           <WorkStationSectionTemplate ref={scrollRef2}>
-            <ContainerCenterTemplate>
+            {/* Duplicado decorativo del formulario */}
+            <ContainerCenterTemplate aria-hidden="true">
               <ValuesContactame form={form} />
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>

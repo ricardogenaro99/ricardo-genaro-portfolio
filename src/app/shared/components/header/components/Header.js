@@ -6,7 +6,7 @@ import {
   HeaderContainer,
   sizeButtonMenu,
 } from "../styles/StyledComponents";
-import Navbar from "./Navbar";
+import Navbar, { NAV_ID } from "./Navbar";
 
 const Header = () => {
   const [watchMenu, setWatchMenu] = useState(false);
@@ -18,11 +18,17 @@ const Header = () => {
       <div className="container-header">
         <div className="name-portfolio">
           <Link to="/">
-            <h1>ricardo-genaro</h1>
+            <span className="name-text">ricardo-genaro</span>
           </Link>
 
-          <ButtonMenu onClick={clickItemButtonMenu}>
-            <RiMenuFill size={sizeButtonMenu} />
+          <ButtonMenu
+            type="button"
+            aria-label={watchMenu ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={watchMenu}
+            aria-controls={NAV_ID}
+            onClick={clickItemButtonMenu}
+          >
+            <RiMenuFill size={sizeButtonMenu} aria-hidden="true" />
           </ButtonMenu>
         </div>
 

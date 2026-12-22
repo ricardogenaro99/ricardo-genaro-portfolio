@@ -2,7 +2,36 @@ import { Fragment } from "react";
 import { useLocation } from "react-router-dom";
 import { ComentMultiple } from "app/shared/components";
 import { removeAccents } from "app/shared/utils/globalFuntions";
-import { ContainerItemSectionPage } from "../styles/StyledComponents";
+import { ItemSection, SectionEntry } from "../styles/StyledComponents";
+
+const Entry = ({ titulo, entidad, periodo, cuerpo, logros }) => (
+  <SectionEntry>
+    <h3>
+      <span className="prefix" aria-hidden="true">
+        {"// "}
+      </span>
+      {titulo}
+    </h3>
+    <p className="data">
+      <span className="entity">{entidad}</span>
+      {periodo ? (
+        <>
+          {" "}
+          <span className="period">{periodo}</span>
+        </>
+      ) : null}
+    </p>
+    {logros ? (
+      <ul>
+        {logros.map((logro) => (
+          <li key={logro}>{logro}</li>
+        ))}
+      </ul>
+    ) : (
+      <p className="body">{cuerpo}</p>
+    )}
+  </SectionEntry>
+);
 
 const ModelContentSobreMi = ({ items = [] }) => {
   const location = useLocation();
@@ -27,32 +56,17 @@ const ModelContentSobreMi = ({ items = [] }) => {
           proactividad
         </ComentMultiple>
       ) : null}
-      <br />
       {itemsToRender.map((item) => (
-        <Fragment key={item.itemName}>
-          <ContainerItemSectionPage
-            id={removeAccents(item.itemName)}
-            className="active-item-page"
-          >
-            &nbsp;
-            <br />
-            <h3 className="itemName">_{item.itemName}</h3>
-            {(Array.isArray(item.contentItem) ? item.contentItem : []).map(
-              (e, j) => (
-                <Fragment key={e.titulo || j}>
-                  &nbsp;
-                  <br />
-                  {e.titulo ? <h4>{`// ${e.titulo}`}</h4> : null}
-                  <ComentMultiple>{e.cuerpo}</ComentMultiple>
-                </Fragment>
-              )
-            )}
-            &nbsp;
-            <br />
-          </ContainerItemSectionPage>
-          &nbsp;
-          <br />
-        </Fragment>
+        <ItemSection key={item.itemName} id={removeAccents(item.itemName)}>
+          <h2>_{item.itemName}</h2>
+          {(Array.isArray(item.contentItem) ? item.contentItem : []).map((e) =>
+            e.titulo ? (
+              <Entry key={e.titulo} {...e} />
+            ) : (
+              <ComentMultiple key={e.cuerpo}>{e.cuerpo}</ComentMultiple>
+            )
+          )}
+        </ItemSection>
       ))}
     </Fragment>
   );

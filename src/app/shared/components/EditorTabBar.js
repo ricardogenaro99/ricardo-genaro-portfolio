@@ -2,7 +2,6 @@ import React from "react";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 import { SiMarkdown, SiJson, SiJavascript } from "react-icons/si";
-import { RiCloseLine } from "react-icons/ri";
 
 const TabBarContainer = styled.div`
   display: flex;
@@ -49,25 +48,6 @@ const TabItem = styled(Link)`
     display: flex;
     align-items: center;
   }
-
-  .close-icon {
-    margin-left: 10px;
-    font-size: 14px;
-    opacity: ${(props) => (props.$active ? 1 : 0)};
-    transition: opacity 0.15s ease;
-    display: flex;
-    align-items: center;
-    border-radius: 4px;
-    padding: 1px;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-  }
-
-  &:hover .close-icon {
-    opacity: 1;
-  }
 `;
 
 const getFileIcon = (name) => {
@@ -78,30 +58,31 @@ const getFileIcon = (name) => {
 };
 
 const EditorTabBar = ({ tabs = [] }) => {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
+
+  // Sin hash, o con uno desconocido, se muestra la primera pestaña de la ruta
+  const cleanLocation = pathname.replace(/\/$/, "");
+  const routeTabs = tabs.filter(
+    (tab) => tab.path.replace(/\/$/, "") === cleanLocation
+  );
+  const activeTab =
+    routeTabs.find((tab) => tab.hash === hash) || routeTabs[0];
 
   return (
     <TabBarContainer>
       {tabs.map((tab, i) => {
-        // Strip trailing slash for consistency
-        const cleanPath = tab.path.replace(/\/$/, "");
-        const cleanLocation = location.pathname.replace(/\/$/, "");
-        
-        let isActive = cleanLocation === cleanPath;
-        if (isActive && tab.hash) {
-          const currentHash = location.hash || "#index";
-          isActive = currentHash === tab.hash;
-        }
-
+        const isActive = tab === activeTab;
         const destination = tab.hash ? `${tab.path}${tab.hash}` : tab.path;
 
         return (
-          <TabItem key={i} to={destination} $active={isActive}>
+          <TabItem
+            key={i}
+            to={destination}
+            $active={isActive}
+            aria-current={isActive ? "page" : undefined}
+          >
             <span className="file-icon">{getFileIcon(tab.name)}</span>
             <span>{tab.name}</span>
-            <span className="close-icon">
-              <RiCloseLine />
-            </span>
           </TabItem>
         );
       })}
