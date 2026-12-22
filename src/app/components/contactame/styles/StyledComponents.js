@@ -46,9 +46,8 @@ export const LabelTextAreaInputContainer = styled.div`
 
     &:focus {
       background: var(--primary-color-blue-active);
-      border-color: var(--secondary-color-purple);
-      box-shadow: 0 0 0 1px var(--secondary-color-purple),
-        0 0 12px rgba(77, 91, 206, 0.25);
+      border-color: var(--accent-color-orange);
+      box-shadow: 0 0 0 1px var(--accent-color-orange);
       color: var(--secondary-color-white);
     }
 
@@ -59,7 +58,7 @@ export const LabelTextAreaInputContainer = styled.div`
     }
 
     &:-webkit-autofill:focus {
-      box-shadow: 0 0 0 1px var(--secondary-color-purple),
+      box-shadow: 0 0 0 1px var(--accent-color-orange),
         inset 0 0 0 100px var(--primary-color-blue);
     }
 

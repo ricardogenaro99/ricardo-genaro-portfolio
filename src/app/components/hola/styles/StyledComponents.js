@@ -13,19 +13,17 @@ export const CtaLink = styled(ButtonGrayContainer).attrs({ as: Link })`
           color: var(--primary-color-blue);
 
           &:not(.disabled):hover {
-            background: var(--accent-color-cream);
+            background: var(--secondary-color-white);
           }
         `
       : ""}
+`;
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:not(.disabled):hover,
-    &:not(.disabled):active {
-      transform: none;
-    }
-  }
+/* Reserva el sitio de la imagen (640 x 706) para que no haya saltos al cargar */
+export const Avatar = styled.div`
+  width: clamp(280px, 30vw, 460px);
+  max-width: 100%;
+  aspect-ratio: 640 / 706;
 `;
 
 export const HolaContainer = styled.div`
@@ -71,7 +69,7 @@ export const HolaContainer = styled.div`
         }
         h2 {
           font-size: var(--size-subheadline);
-          color: var(--secondary-color-purple);
+          color: var(--secondary-color-silver);
           @media ${device.mobileS} {
             font-size: calc(var(--size-subheadline) - 5px);
           }
@@ -96,11 +94,6 @@ export const HolaContainer = styled.div`
     align-items: center;
     @media ${device.laptopS} {
       flex-shrink: 1;
-    }
-    img {
-      width: 100%;
-      object-fit: cover;
-      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.8)) brightness(73%);
     }
   }
 `;

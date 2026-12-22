@@ -1,7 +1,10 @@
 import React from "react";
 import avatar from "app/assets/avatar-profile.webp";
-import { CardAvatar } from "app/components/hola";
-import { CtaLink, HolaContainer } from "app/components/hola/styles/StyledComponents";
+import {
+  Avatar,
+  CtaLink,
+  HolaContainer,
+} from "app/components/hola/styles/StyledComponents";
 import { Coment, ImageWithSkeleton } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
 import { URL_GENARO_SPACE, URL_GITHUB } from "app/shared/utils/globalConsts";
@@ -56,9 +59,9 @@ const Hola = () => {
         </div>
       </section>
       <section className="section-right">
-        <CardAvatar>
+        <Avatar>
           <ImageWithSkeleton src={avatar} alt="avatar-profile" loading="eager" />
-        </CardAvatar>
+        </Avatar>
       </section>
     </HolaContainer>
   );
