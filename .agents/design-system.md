@@ -8,49 +8,49 @@
 
 **Project:** Ricardo Genaro Portfolio
 **Theme:** IDE Dark Mode (VS Code inspired)
-**Last Updated:** 2026-07-19
+**Last Updated:** 2026-12-21
 **Category:** Developer Tool / IDE
 
 ---
 
 ## Global Rules
 
+### Principio: cada página es un archivo abierto
+
+El contenido va directo sobre el editor, con números de línea y separado por líneas finas. Sin tarjetas, píldoras, fondos translúcidos, sombras ni resplandores. El color fuerte queda para el avatar y las capturas de proyectos.
+
 ### Color Palette
 
-Variables CSS definidas en `src/index.css`:
+La fuente de verdad es `src/index.css`:
 
-| Role                    | Hex / Value                       | CSS Variable                       |
-| ----------------------- | --------------------------------- | ---------------------------------- |
-| Background principal    | `#011627`                         | `--primary-color-blue`             |
-| Background activo/hover | `#1d3b53`                         | `--primary-color-blue-active`      |
-| Texto blanco            | `#d6deeb`                         | `--secondary-color-white`          |
-| Texto gris (comentario) | `#637777`                         | `--secondary-color-gray`           |
-| Acento naranja          | `#c792ea` / tab active indicator  | `--accent-color-orange`            |
-| Acento verde            | `#addb67`                         | `--accent-color-green`             |
-| Acento amarillo         | `#ffcb8b`                         | `--accent-color-yellow`            |
-| Acento azul             | `#80cbc4`                         | `--accent-color-blue`              |
-| Líneas / bordes         | `rgba(255,255,255,0.1)`           | `--lines-color`                    |
-| Explorer background     | `var(--primary-color-blue)`       | —                                  |
+| Uso | Valor | Variable CSS |
+| --- | --- | --- |
+| Fondo principal | `#011627` | `--primary-color-blue` |
+| Fondo activo | `#01111ff3` | `--primary-color-blue-active` |
+| Texto primario | `#e5e9f0` | `--secondary-color-white` |
+| Texto secundario | `#c8d6e5` | `--secondary-color-silver` |
+| Texto apagado | `#7089a5` | `--secondary-color-gray` |
+| Único acento de interfaz | `#fea55f` | `--accent-color-orange` |
+| Error | `#cc6767` | `--accent-color-error` |
+| Líneas y bordes | `#1e2d3d` | `--lines-color` |
 
-> **Nota:** La paleta sigue el tema **Night Owl** de VS Code para máxima familiaridad entre desarrolladores.
+Los demás colores (verde, violeta, crema, amarillo) son de sintaxis: solo dentro de código o iconos de archivo.
 
 ---
 
 ### Typography
 
-- **Fuente de Código:** `Fira Code` (Google Fonts) — usada en todo el editor, pestañas y explorador.
-- **Fuente de UI:** `Inter` — usada en elementos de navegación y botones del header.
-- **Variables CSS de tamaño:**
+Una sola familia, `Fira Code`, con pesos 400, 500 y 600. Se carga en `index.html`.
 
-| Token                    | Uso                                    |
-| ------------------------ | -------------------------------------- |
-| `--size-body`            | Tamaño base del texto del editor       |
-| `--size-labels`          | Etiquetas y nombres de archivo         |
-| `--line-height-work-station` | Espaciado entre líneas del editor  |
-
-```css
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap");
-```
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--size-caption` | `12px` | Contadores y notas |
+| `--size-code` | `14px` | Metadatos y tecnologías |
+| `--size-labels` | `15px` | Navegación y nombres de archivo |
+| `--size-body` | `16px` | Texto del editor |
+| `--size-title` | `20px` | Títulos dentro del archivo |
+| `--size-subheadline` | `32px` | Título de página y subtítulo de portada |
+| `--size-headline` | `64px` | Nombre en portada |
 
 ---
 
@@ -58,10 +58,10 @@ Variables CSS definidas en `src/index.css`:
 
 | Token                      | Valor                             | Uso                              |
 | -------------------------- | --------------------------------- | -------------------------------- |
-| `--max-width-explorer`     | `250px`                           | Ancho fijo del panel lateral     |
-| `--height-header`          | `~40px`                           | Alto del header principal        |
-| `--height-footer`          | `~25px`                           | Alto del footer                  |
-| `--line-height-work-station` | Variable                        | Espaciado interno del editor     |
+| `--max-width-explorer`     | `300px`                           | Ancho máximo del panel lateral     |
+| `--height-header`          | `56px`                            | Alto del header principal        |
+| `--height-footer`          | `50px`                            | Alto del footer                  |
+| `--line-height-work-station` | `28px`                          | Ritmo de línea del editor     |
 
 ---
 
@@ -179,7 +179,9 @@ Renderizador dinámico de contenido para las sub-secciones de Sobre Mí.
 
 ### CardProyecto (`src/app/components/proyectos/components/CardProyecto.js`)
 
-Tarjeta de proyecto envuelta en `React.memo` para evitar re-renderizados innecesarios al cambiar filtros.
+Fila de proyecto (en `React.memo`). Los destacados muestran captura a un lado; el resto, solo texto. Las tecnologías van como texto y las acciones como enlaces subrayados.
+
+Los filtros están en el panel lateral en escritorio y en la fila superior por debajo de `830px`, nunca en ambos a la vez.
 
 ---
 
@@ -204,14 +206,16 @@ useEffect(() => {
 | Name        | Max Width | Uso Principal                              |
 | ----------- | --------- | ------------------------------------------ |
 | `mobileL`   | `463px`   | Colapso total de columnas                  |
-| `tabletM`   | `~768px`  | Layout de explorador a columna única       |
-| `laptopS`   | `~1024px` | Cambio de scroll local a scroll de página  |
+| `tabletM`   | `830px`   | Layout de explorador a columna única       |
+| `laptopS`   | `1124px`  | Cambio de scroll local a scroll de página  |
 | `laptopL`   | `1440px`  | Tope de ancho para grillas de proyectos    |
 
 ---
 
 ## Anti-Patterns (Do NOT Use)
 
+- ❌ **Tarjetas, píldoras, degradados, sombras o resplandores** — El contenido va directo sobre el editor
+- ❌ **Otra tipografía o un segundo acento de interfaz**
 - ❌ **Emojis como iconos** — Usar SVG de `react-icons`
 - ❌ **Inline styles en componentes de página** — Todo estilo en Styled Components de `Templates.js` o `styles/StyledComponents.js`
 - ❌ **`useScrollToAnchor` en vistas con contenido aislado** — Provoca scroll al medio del pane
