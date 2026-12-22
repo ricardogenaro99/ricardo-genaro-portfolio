@@ -44,7 +44,7 @@ describe("Accesibilidad global", () => {
     ["/", "Ricardo Genaro"],
     ["/sobre-mi", "Sobre mí"],
     ["/sobre-mi/formacion-experiencia", "Formación y experiencia"],
-    ["/sobre-mi/aptitudes", "Aptitudes"],
+    ["/sobre-mi/aptitudes", "Stack"],
     ["/sobre-mi/no-existe", "Seleccione un archivo."],
     ["/proyectos", "Proyectos"],
     ["/contactame", "Contáctame"],
@@ -73,7 +73,7 @@ describe("Accesibilidad global", () => {
       );
     });
     expect(
-      screen.getByText(/Lidero equipos backend y diseño microservicios/).closest("[aria-hidden]")
+      screen.getByText(/Soy Tech Lead backend en Rimac Seguros/).closest("[aria-hidden]")
     ).toBeNull();
   });
 

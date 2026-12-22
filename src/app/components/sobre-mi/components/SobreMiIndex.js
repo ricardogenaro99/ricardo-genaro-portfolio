@@ -11,19 +11,12 @@ const SobreMiIndex = () => {
     <ComentMultiple>
       <Container>
         <p>
-          Lidero equipos backend y diseño microservicios en AWS para seguros y
-          banca. Más de 5 años de experiencia.
+          Soy Tech Lead backend en Rimac Seguros. Diseño microservicios en AWS y
+          lidero a los equipos que los construyen.
         </p>
         <p>
-          Trabajo sobre todo con Node.js, TypeScript y Java (Spring Boot), y en
-          AWS con CDK, EKS, Step Functions, EventBridge, Lambda, RDS, DynamoDB,
-          SQS y Cognito. También automatizo procesos de negocio con Camunda 7 y
-          uso IA para optimizar desarrollos.
-        </p>
-        <p>
-          Llevo más de 3 años coliderando y liderando equipos, con Scrum. Defino
-          estándares de calidad y pruebas unitarias, de integración y E2E, y uso
-          Circuit Breaker y Fallbacks para que los servicios toleren fallos.
+          Tengo más de 5 años de experiencia en seguros, banca y logística, 3 de
+          ellos liderando equipos técnicos y de soporte.
         </p>
         <p>Si quieres conversar sobre tu equipo o tu proyecto, escríbeme.</p>
       </Container>

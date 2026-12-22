@@ -1,10 +1,9 @@
 import { Fragment } from "react";
 import { useLocation } from "react-router-dom";
-import { ComentMultiple } from "app/shared/components";
 import { removeAccents } from "app/shared/utils/globalFuntions";
-import { ItemSection, SectionEntry } from "../styles/StyledComponents";
+import { ItemSection, SectionEntry, StackList } from "../styles/StyledComponents";
 
-const Entry = ({ titulo, entidad, periodo, cuerpo, logros }) => (
+const Entry = ({ titulo, entidad, cliente, periodo, cuerpo, logros }) => (
   <SectionEntry>
     <h3>
       <span className="prefix" aria-hidden="true">
@@ -12,15 +11,23 @@ const Entry = ({ titulo, entidad, periodo, cuerpo, logros }) => (
       </span>
       {titulo}
     </h3>
-    <p className="data">
-      <span className="entity">{entidad}</span>
-      {periodo ? (
-        <>
-          {" "}
-          <span className="period">{periodo}</span>
-        </>
-      ) : null}
-    </p>
+    {entidad ? (
+      <p className="data">
+        <span className="entity">{entidad}</span>
+        {cliente ? (
+          <>
+            {" "}
+            <span className="client">Cliente: {cliente}</span>
+          </>
+        ) : null}
+        {periodo ? (
+          <>
+            {" "}
+            <span className="period">{periodo}</span>
+          </>
+        ) : null}
+      </p>
+    ) : null}
     {logros ? (
       <ul>
         {logros.map((logro) => (
@@ -31,6 +38,17 @@ const Entry = ({ titulo, entidad, periodo, cuerpo, logros }) => (
       <p className="body">{cuerpo}</p>
     )}
   </SectionEntry>
+);
+
+const Stack = ({ grupos }) => (
+  <StackList>
+    {grupos.map(({ categoria, valores }) => (
+      <Fragment key={categoria}>
+        <dt>{categoria}</dt>
+        <dd>{valores}</dd>
+      </Fragment>
+    ))}
+  </StackList>
 );
 
 const ModelContentSobreMi = ({ items = [] }) => {
@@ -48,27 +66,18 @@ const ModelContentSobreMi = ({ items = [] }) => {
     filteredItems.length > 0 ? filteredItems : items.slice(0, 1);
 
   return (
-    <Fragment>
-      {location.pathname === "/sobre-mi/aptitudes" ? (
-        <ComentMultiple>
-          Capacidad de análisis tanto inferencial como creativo, juicio crítico
-          para la solución de problemas, aprendizaje rápido, actitud positiva y
-          proactividad
-        </ComentMultiple>
-      ) : null}
-      {itemsToRender.map((item) => (
-        <ItemSection key={item.itemName} id={removeAccents(item.itemName)}>
-          <h2>_{item.itemName}</h2>
-          {(Array.isArray(item.contentItem) ? item.contentItem : []).map((e) =>
-            e.titulo ? (
-              <Entry key={e.titulo} {...e} />
-            ) : (
-              <ComentMultiple key={e.cuerpo}>{e.cuerpo}</ComentMultiple>
-            )
+    <>
+      {itemsToRender.map(({ itemName, contentItem }) => (
+        <ItemSection key={itemName} id={removeAccents(itemName)}>
+          <h2>_{itemName}</h2>
+          {contentItem[0].categoria ? (
+            <Stack grupos={contentItem} />
+          ) : (
+            contentItem.map((e) => <Entry key={e.titulo} {...e} />)
           )}
         </ItemSection>
       ))}
-    </Fragment>
+    </>
   );
 };
 
