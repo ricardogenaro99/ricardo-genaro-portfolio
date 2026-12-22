@@ -24,7 +24,6 @@ export const ICONS_TECH = [
     label: "React",
     active: true,
     visible: true,
-    bgColor: "#86E1F9",
     logo: "react",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -36,7 +35,6 @@ export const ICONS_TECH = [
     label: "Angular",
     active: true,
     visible: false,
-    bgColor: "#B9213A",
     logo: "angular",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -48,7 +46,6 @@ export const ICONS_TECH = [
     label: "HTML",
     active: true,
     visible: false,
-    bgColor: "#E44D25",
     logo: "html",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -60,7 +57,6 @@ export const ICONS_TECH = [
     label: "CSS",
     active: true,
     visible: false,
-    bgColor: "#369AD6",
     logo: "css",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -72,7 +68,6 @@ export const ICONS_TECH = [
     label: "Vue",
     active: true,
     visible: false,
-    bgColor: "#00C180",
     logo: "vue",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -84,7 +79,6 @@ export const ICONS_TECH = [
     label: "Amazon Web Services",
     active: true,
     visible: true,
-    bgColor: "#FF9900",
     logo: "aws",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -96,7 +90,6 @@ export const ICONS_TECH = [
     label: "Node JS",
     active: true,
     visible: true,
-    bgColor: "#303030",
     logo: "node",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -108,7 +101,6 @@ export const ICONS_TECH = [
     label: "Spring Boot",
     active: true,
     visible: true,
-    bgColor: "#6DB33F",
     logo: "springBoot",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -120,7 +112,6 @@ export const ICONS_TECH = [
     label: "Astro",
     active: true,
     visible: true,
-    bgColor: "#FF5D01",
     logo: "astro",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -132,7 +123,6 @@ export const ICONS_TECH = [
     label: "Obsidian",
     active: true,
     visible: true,
-    bgColor: "#7C3AED",
     logo: "obsidian",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -144,7 +134,6 @@ export const ICONS_TECH = [
     label: "Hono v4",
     active: true,
     visible: false,
-    bgColor: "#E36002",
     logo: "hono",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -156,7 +145,6 @@ export const ICONS_TECH = [
     label: "PostgreSQL (Neon)",
     active: true,
     visible: false,
-    bgColor: "#336791",
     logo: "postgresql",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -168,7 +156,6 @@ export const ICONS_TECH = [
     label: "Turborepo",
     active: true,
     visible: false,
-    bgColor: "#EF4444",
     logo: "turborepo",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -180,7 +167,6 @@ export const ICONS_TECH = [
     label: "Vercel",
     active: true,
     visible: false,
-    bgColor: "#111827",
     logo: "vercel",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -192,7 +178,6 @@ export const ICONS_TECH = [
     label: "TypeScript",
     active: true,
     visible: false,
-    bgColor: "#3178C6",
     logo: "typescript",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -204,7 +189,6 @@ export const ICONS_TECH = [
     label: "Tailwind CSS",
     active: true,
     visible: false,
-    bgColor: "#06B6D4",
     logo: "tailwind",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -216,7 +200,6 @@ export const ICONS_TECH = [
     label: "Zod",
     active: true,
     visible: false,
-    bgColor: "#3E67B1",
     logo: "zod",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -289,12 +272,12 @@ export const PROJECTS = [
       //   prod: true,
       // },
       {
-        alias: "ver-workfast-postulate",
+        alias: "ver-postulante",
         linkProject: "https://workfast-postulate.vercel.app/",
         prod: true,
       },
       {
-        alias: "ver-workfast-recruiter",
+        alias: "ver-reclutador",
         linkProject: "https://workfast-recruiter.vercel.app/",
         prod: true,
       },

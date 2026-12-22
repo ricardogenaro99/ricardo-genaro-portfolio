@@ -10,23 +10,24 @@ const renderProyectos = () =>
     </MemoryRouter>
   );
 
+// jsdom aplica los estilos de escritorio, donde la fila superior de filtros está
+// oculta y por tanto no se encuentra por rol ni por nombre accesible
+const getQuickBar = () =>
+  document.querySelector('[aria-label="Filtros rápidos por tecnología"]');
+
 describe("Proyectos page", () => {
   afterEach(() => {
     document.body.style.overflow = "";
     vi.restoreAllMocks();
   });
 
-  test("solo los proyectos destacados cargan su imagen de inmediato", () => {
+  test("solo los proyectos destacados muestran captura, y la cargan de inmediato", () => {
     const { container } = renderProyectos();
 
     const images = [...container.querySelectorAll("img")];
     expect(images.map((image) => image.getAttribute("loading"))).toEqual([
       "eager",
       "eager",
-      "lazy",
-      "lazy",
-      "lazy",
-      "lazy",
     ]);
   });
 
@@ -71,63 +72,131 @@ describe("Proyectos page", () => {
     expect(screen.queryByText(/~\/projects\//i)).toBeNull();
     expect(container.querySelector(".icons-tag")).toBeNull();
 
-    // Indicador limpio de destacado y tech pills sin cajas anidadas
-    expect(screen.getAllByText("Destacado")).toHaveLength(2);
-    expect(screen.getByText("Hono v4")).toBeInTheDocument();
-    expect(screen.getByText("PostgreSQL (Neon)")).toBeInTheDocument();
-    expect(screen.getByText("Turborepo")).toBeInTheDocument();
-    expect(screen.getByText("+1")).toBeInTheDocument();
+    // Sin etiqueta "Destacado" y con todas las tecnologías como texto
+    expect(screen.queryByText("Destacado")).toBeNull();
+    expect(
+      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Vercel")
+    ).toBeInTheDocument();
 
     // Sin scrollbars internos en las tarjetas de proyecto
-    const descriptions = container.querySelectorAll("article p");
-    expect(descriptions.length).toBe(6);
-    descriptions.forEach((paragraph) => {
-      const overflowY = window.getComputedStyle(paragraph).overflowY;
-      expect(overflowY).not.toBe("auto");
-      expect(overflowY).not.toBe("scroll");
+    const paragraphs = container.querySelectorAll("article p");
+    expect(paragraphs.length).toBeGreaterThanOrEqual(6);
+    paragraphs.forEach((paragraph) => {
+      const style = window.getComputedStyle(paragraph);
+      expect(["auto", "scroll", "hidden"]).not.toContain(style.overflowY);
+      expect(["", "none"]).toContain(style.webkitLineClamp || "");
     });
 
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  test("muestra todos los enlaces de demo de Workfast en la tarjeta", () => {
+  test.each([
+    ["_genaro_space", [["ver-sitio", "https://genaro-space.vercel.app/"]]],
+    ["_quena", [["ver-proyecto", "https://quena-pe.vercel.app"]]],
+    [
+      "_workfast",
+      [
+        ["ver-postulante", "https://workfast-postulate.vercel.app/"],
+        ["ver-reclutador", "https://workfast-recruiter.vercel.app/"],
+      ],
+    ],
+    [
+      "_todo-app",
+      [
+        [
+          "ver-proyecto",
+          "https://todo-app-challenge-ricardogenaro.vercel.app/",
+        ],
+      ],
+    ],
+    [
+      "_challenge-cart",
+      [
+        [
+          "ver-repo-frontend",
+          "https://github.com/ricardogenaro99/cart-challenge-frontend",
+        ],
+        [
+          "ver-repo-backend",
+          "https://github.com/ricardogenaro99/cart-challenge-backend",
+        ],
+      ],
+    ],
+    ["_inicip", []],
+  ])("%s conserva todas sus acciones en la lista", (name, expectedLinks) => {
     renderProyectos();
 
-    const workfastCard = screen
-      .getByRole("heading", { name: "_workfast" })
-      .closest("article");
+    const row = within(
+      screen.getByRole("heading", { name }).closest("article")
+    );
+    expect(
+      row.getByRole("button", { name: `Ver detalles de ${name}` })
+    ).toHaveTextContent("Ver detalles");
+    expect(
+      row
+        .queryAllByRole("link")
+        .map((link) => [link.textContent, link.getAttribute("href")])
+    ).toEqual(expectedLinks);
+  });
 
-    expect(
-      within(workfastCard).getByRole("link", {
-        name: /ver-workfast-postulate/i,
-      })
-    ).toHaveAttribute("href", "https://workfast-postulate.vercel.app/");
-    expect(
-      within(workfastCard).getByRole("link", {
-        name: /ver-workfast-recruiter/i,
-      })
-    ).toHaveAttribute("href", "https://workfast-recruiter.vercel.app/");
+  test("cada acción tiene un nombre accesible distinto", () => {
+    renderProyectos();
+
+    const names = [
+      ...document.querySelectorAll("article button, article a"),
+    ].map((action) => action.getAttribute("aria-label"));
+    expect(names).toHaveLength(13);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  test("la demo no disponible de _inicip se anuncia como tal y no es interactiva, en la lista y en el detalle", () => {
+    renderProyectos();
+
+    const label = "ver-proyecto (no disponible)";
+    const row = screen
+      .getByRole("heading", { name: "_inicip" })
+      .closest("article");
+    expect(within(row).getByText(label).closest("a, button")).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Ver detalles de _inicip" })
+    );
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByText(label).closest("a, button")).toBeNull();
+    expect(dialog.queryByRole("link")).toBeNull();
+  });
+
+  test("en escritorio la fila superior de filtros queda fuera del árbol accesible y el panel lateral no", () => {
+    renderProyectos();
+
+    expect(getQuickBar()).toHaveAttribute("role", "group");
+    expect(getQuickBar()).not.toBeVisible();
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(screen.getAllByRole("checkbox")).toHaveLength(5);
   });
 
   test("los filtros arrancan sin selección, muestran solo lo elegido y se sincronizan con el panel lateral", () => {
     const { container } = renderProyectos();
 
-    const quickScope = within(
-      screen.getByRole("group", { name: /filtros rápidos por tecnología/i })
-    );
+    const quickScope = within(getQuickBar());
     const getFilterCheckbox = (id) => document.getElementById(id);
     const getQuickChip = (label) =>
-      quickScope.getByRole("button", { name: label });
+      quickScope.getByText(label, { selector: "button" });
     const getProjects = () =>
       [...container.querySelectorAll("article h3")].map(
         (heading) => heading.textContent
       );
+    // En escritorio solo es accesible el del panel lateral
     const queryReset = () =>
-      screen.queryByRole("button", { name: /restablecer todos/i });
+      screen.queryByRole("button", { name: "Restablecer" });
+    const queryQuickReset = () => quickScope.queryByText("Restablecer");
 
     // Entrada: ninguno seleccionado y los 6 proyectos visibles
     quickScope
-      .getAllByRole("button")
+      .getAllByRole("button", { hidden: true })
       .forEach((chip) => expect(chip).toHaveAttribute("aria-pressed", "false"));
     screen
       .getAllByRole("checkbox")
@@ -135,8 +204,9 @@ describe("Proyectos page", () => {
     expect(getProjects()).toHaveLength(6);
     expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
+    expect(queryQuickReset()).toBeNull();
 
-    // Uno: solo los proyectos que usan esa tecnología, en spotlight si es único
+    // Uno: solo los proyectos que usan esa tecnología
     fireEvent.click(getQuickChip("Spring Boot"));
     expect(getQuickChip("Spring Boot")).toHaveAttribute("aria-pressed", "true");
     expect(getFilterCheckbox("springBoot")).toBeChecked();
@@ -150,9 +220,6 @@ describe("Proyectos page", () => {
     expect(
       screen.getByRole("heading", { name: "// proyecto" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_challenge-cart" }).closest("article")
-    ).toHaveAttribute("data-layout", "spotlight");
 
     // Varios suman (OR), también desde el panel lateral
     fireEvent.click(getFilterCheckbox("node"));
@@ -160,6 +227,7 @@ describe("Proyectos page", () => {
     expect(getProjects()).toEqual(["_workfast", "_challenge-cart"]);
     expect(screen.getByText("2 proyectos filtrados")).toBeInTheDocument();
     expect(queryReset()).toBeInTheDocument();
+    expect(queryQuickReset()).toBeInTheDocument();
 
     // Quitarlos todos a mano vuelve a mostrar los 6
     fireEvent.click(getFilterCheckbox("springBoot"));
@@ -168,9 +236,14 @@ describe("Proyectos page", () => {
     expect(getProjects()).toHaveLength(6);
     expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
+    expect(queryQuickReset()).toBeNull();
     expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
 
-    // Restablecer limpia la selección en ambos controles
+    // Restablecer limpia la selección en ambos controles, desde cualquiera
+    fireEvent.click(getQuickChip("Astro"));
+    fireEvent.click(queryQuickReset());
+    expect(getFilterCheckbox("astro")).not.toBeChecked();
+    expect(getProjects()).toHaveLength(6);
     fireEvent.click(getQuickChip("React"));
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(queryReset());
@@ -183,6 +256,7 @@ describe("Proyectos page", () => {
     expect(getProjects()).toHaveLength(6);
     expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
+    expect(queryQuickReset()).toBeNull();
     expect(
       screen.getByRole("heading", { name: "// proyectos destacados" })
     ).toBeInTheDocument();
@@ -190,14 +264,12 @@ describe("Proyectos page", () => {
 
   test("no ofrece AWS y cada filtro ofrecido devuelve al menos un proyecto", () => {
     const { container } = renderProyectos();
-    const quickScope = within(
-      screen.getByRole("group", { name: /filtros rápidos por tecnología/i })
-    );
+    const quickScope = within(getQuickBar());
 
-    expect(quickScope.queryByRole("button", { name: "AWS" })).toBeNull();
+    expect(quickScope.queryByText("AWS")).toBeNull();
     expect(document.getElementById("aws")).toBeNull();
 
-    const chips = quickScope.getAllByRole("button");
+    const chips = quickScope.getAllByRole("button", { hidden: true });
     expect(chips.length).toBeGreaterThan(0);
 
     chips.forEach((chip) => {
@@ -211,7 +283,7 @@ describe("Proyectos page", () => {
     });
   });
 
-  test("abre ProjectDetailModal al hacer clic en Ver detalles con arquitectura, todas las tecnologías y todos los enlaces", () => {
+  test("abre ProjectDetailModal al hacer clic en Ver detalles con sus datos, todas las tecnologías y todos los enlaces", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderProyectos();
 
@@ -231,11 +303,10 @@ describe("Proyectos page", () => {
       modalScope.getByText("~/proyectos/_genaro_space")
     ).toBeInTheDocument();
     expect(
-      modalScope.getByRole("heading", { name: "// detalles & arquitectura" })
+      modalScope.getByRole("img", { name: "_genaro_space" })
     ).toBeInTheDocument();
-    expect(modalScope.getByText("rol")).toBeInTheDocument();
-    expect(modalScope.getByText("tipo")).toBeInTheDocument();
-    expect(modalScope.getByText("categoria")).toBeInTheDocument();
+    expect(modalScope.getByText("rol:")).toBeInTheDocument();
+    expect(modalScope.getByText("tipo:")).toBeInTheDocument();
     expect(
       modalScope.getByText("Creator & Software Architect")
     ).toBeInTheDocument();
@@ -248,9 +319,10 @@ describe("Proyectos page", () => {
     expect(
       modalScope.getByText(/Jardín digital multimedia y cuaderno editorial/i)
     ).toBeInTheDocument();
-    // En el modal aparecen todas las tecnologías sin truncar (incluyendo Vercel)
-    expect(modalScope.getByText("Vercel")).toBeInTheDocument();
-    expect(modalScope.getByText("Zod")).toBeInTheDocument();
+    // En el modal aparecen todas las tecnologías sin truncar
+    expect(modalScope.getByText("tecnologías:").nextSibling).toHaveTextContent(
+      "Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Vercel"
+    );
     expect(
       modalScope.getByRole("link", { name: /ver-sitio/i })
     ).toHaveAttribute("href", "https://genaro-space.vercel.app/");
@@ -265,10 +337,10 @@ describe("Proyectos page", () => {
     fireEvent.click(detailsButtons[2]);
     const workfastDialog = within(screen.getByRole("dialog"));
     expect(
-      workfastDialog.getByRole("link", { name: /ver-workfast-postulate/i })
+      workfastDialog.getByRole("link", { name: /ver-postulante/i })
     ).toBeInTheDocument();
     expect(
-      workfastDialog.getByRole("link", { name: /ver-workfast-recruiter/i })
+      workfastDialog.getByRole("link", { name: /ver-reclutador/i })
     ).toBeInTheDocument();
 
     // _challenge-cart enlaza sus dos repositorios públicos
@@ -334,7 +406,7 @@ describe("Proyectos page", () => {
   test("cierra ProjectDetailModal con Escape, botón cerrar y clic fuera, restaurando scroll del body", () => {
     renderProyectos();
 
-    // Abrir haciendo clic en el cuerpo de la card (_quena)
+    // Abrir haciendo clic en el cuerpo de la fila (_quena)
     fireEvent.click(screen.getByRole("heading", { name: "_quena" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
