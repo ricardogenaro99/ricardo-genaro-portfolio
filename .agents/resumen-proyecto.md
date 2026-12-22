@@ -25,10 +25,9 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
    * Archivo `SobreMi.md` — Presentación profesional completa con texto en bloque de comentario de código.
    * Directorio `formacion-experiencia/`:
      * `experiencia_laboral.md` — Historial laboral detallado por empresa.
-     * `formación_academica.md` — Formación universitaria y certificaciones.
+     * `formación_académica.md` — Formación universitaria y certificaciones.
    * Directorio `aptitudes/`:
-     * `creativo.md` — Aptitudes creativas e innovación.
-     * `analítico.md` — Capacidades analíticas y resolución de problemas.
+     * `stack.md` — Tecnologías por categoría (backend, AWS, datos, procesos y calidad, frontend).
    * **Comportamiento:** Al seleccionar un archivo en el explorador lateral, la barra de pestañas activa la pestaña correspondiente y el editor muestra **únicamente el contenido de ese archivo aislado**. Los directorios se representan con iconos de carpeta y los archivos con icono de Markdown (`.md`).
 
 3. **Proyectos Explorer (`/proyectos`):**
@@ -78,7 +77,7 @@ El proyecto sigue una arquitectura modular en el frontend:
   * `ContentGridTemplate` — Grid flexible de columnas para layouts de dos paneles (Contacto).
 
 ### Patrones de Navegación
-* **Hash-based routing:** Las sub-secciones de `Sobre Mí` usan hash anchors (`/sobre-mi/aptitudes#creativo`) para navegar a secciones específicas dentro de la misma vista.
+* **Hash-based routing:** Las sub-secciones de `Sobre Mí` usan hash anchors (`/sobre-mi/aptitudes#stack`) para navegar a secciones específicas dentro de la misma vista.
 * **Aislamiento de contenido por hash:** `ModelContentSobreMi` filtra el array de items según el `location.hash` activo, renderizando únicamente el item correspondiente al archivo seleccionado.
 * **Scroll reset por pathname:** Un `useEffect` vinculado a `location.pathname` restablece `scrollTop = 0` al cambiar de sección principal, sin afectar la navegación por hash.
 * **Concordancia sidebar-tabs 1-a-1:** Cada item del explorador lateral tiene su pestaña individual en `EditorTabBar`. Al seleccionar un item, su pestaña se activa por coincidencia de `pathname + hash`.
