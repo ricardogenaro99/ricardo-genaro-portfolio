@@ -21,24 +21,22 @@ export const pathNameLink = [
             entidad: "RIMAC SEGUROS Y REASEGUROS",
             periodo: "Enero 2025 - Presente",
             logros: [
-              "Lidero equipos de ingeniería backend responsables de construir y mantener plataformas empresariales de alta disponibilidad.",
-              "Defino la arquitectura técnica y guío la implementación de soluciones basadas en microservicios y AWS CDK (EKS, Step Functions).",
-              "Gestión y definición de actividades: Responsable de la definición de tareas y requerimientos técnicos, asegurando el aterrizaje funcional de las necesidades de negocio.",
-              "Documentación y Estimación: Elaboro documentación técnica detallada y realizo la estimación de tiempos de desarrollo, optimizando los recursos para cumplir con el time-to-market.",
-              "Defino estándares de desarrollo, buenas prácticas y lineamientos de arquitectura, integrando estrategias de resiliencia (Circuit Breaker, Fallbacks).",
-              "Coordino múltiples frentes de desarrollo asegurando el cumplimiento de entregables y la máxima calidad técnica.",
-              "Participo en la toma de decisiones críticas y apoyo la optimización de procesos mediante herramientas BPM (Camunda) y el uso de IA para optimizar desarrollos manuales.",
+              "Lidero equipos backend que construyen y mantienen plataformas de alta disponibilidad.",
+              "Defino la arquitectura de los microservicios con AWS CDK, EKS y Step Functions.",
+              "Convierto necesidades de negocio en tareas técnicas documentadas y estimadas, y coordino varios frentes.",
+              "Defino los estándares de desarrollo y los patrones de resiliencia: Circuit Breaker y Fallbacks.",
+              "Apoyo la optimización de procesos con Camunda y uso IA para reducir desarrollo manual.",
             ],
           },
           {
             titulo: "ANALISTA TÉCNICO BACKEND SSR",
             entidad: "INDRA",
+            cliente: "Rimac Seguros",
             periodo: "Julio 2023 - Diciembre 2024",
             logros: [
-              "Desarrollo de servicios backend utilizando Node.js, TypeScript y AWS (APIGW, EventBridge, SQS).",
-              "Diseño de APIs e integración de múltiples servicios cloud y herramientas de seguridad (Cognito).",
-              "Trabajo con bases de datos relacionales (RDS) y NoSQL (DynamoDB, Redis) para garantizar rendimiento.",
-              "Participación en equipos ágiles Scrum gestionando tareas mediante Jira.",
+              "Desarrollé servicios con Node.js, TypeScript, API Gateway, EventBridge y SQS.",
+              "Diseñé APIs e integré servicios de AWS, con Cognito para la seguridad.",
+              "Trabajé con RDS, DynamoDB y Redis.",
             ],
           },
           {
@@ -46,32 +44,40 @@ export const pathNameLink = [
             entidad: "CHAZKI",
             periodo: "Mayo 2022 - Julio 2023",
             logros: [
-              "Coordinación técnica del equipo de soporte y asignación de tareas (1 año liderando el frente operativo).",
-              "Análisis y resolución de incidentes en plataformas operativas, implementando monitoreo proactivo.",
-              "Desarrollo de herramientas de automatización para mejorar tiempos de resolución.",
-              "Uso de tecnologías como React, Node.js, PostgreSQL, MongoDB y Google Cloud.",
+              "Coordiné al equipo de soporte durante un año.",
+              "Resolví incidentes en plataformas operativas e implementé monitoreo proactivo.",
+              "Creé herramientas para resolver incidentes más rápido, con React, Node.js, PostgreSQL, MongoDB y Google Cloud.",
             ],
           },
           {
             titulo: "ANALISTA PROGRAMADOR FULL STACK",
             entidad: "ODYBANK",
+            cliente: "Unibanca",
             periodo: "Octubre 2021 - Marzo 2022",
             logros: [
-              "Desarrollo de aplicaciones para el sector financiero y pasarelas de pago (Cliente: UNIBANCA).",
-              "Gestión de lógica compleja en transacciones, abonos y seguimiento de demoras operativas.",
-              "Trabajo con Java Spring Boot, Angular y bases de datos SQL para optimizar flujos de negocio.",
+              "Desarrollé aplicaciones financieras y pasarelas de pago con Java Spring Boot, Angular y SQL.",
+              "Implementé la lógica de transacciones, abonos y seguimiento de demoras.",
             ],
           },
         ],
       },
       {
-        itemName: "formación_academica",
+        itemName: "formación_académica",
         contentItem: [
           {
             titulo: "INGENIERÍA DE SISTEMAS",
             entidad: "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS",
-            cuerpo:
-              "Bachiller en Ingeniería de Sistemas por la Universidad Nacional Mayor de San Marcos (UNMSM). Egresado de la carrera con conocimientos sólidos en gestión, diseño y desarrollo de sistemas de información.",
+            periodo: "2018 - 2023",
+            cuerpo: "Bachiller en Ingeniería de Sistemas.",
+          },
+          {
+            titulo: "CERTIFICACIONES",
+            logros: [
+              "Camunda 7 Platform for Developers",
+              "Scrum Fundamentals",
+              "Programming with JavaScript",
+              "Introduction to Front-End Development",
+            ],
           },
         ],
       },
@@ -82,22 +88,29 @@ export const pathNameLink = [
     color: "var(--accent-color-green)",
     items: [
       {
-        itemName: "creativo",
+        itemName: "stack",
         contentItem: [
           {
-            titulo: "",
-            cuerpo:
-              "Al ser curioso, encontrar el por qué de algo con soluciones que suelen salir de lo común es parte de mis pasiones.",
+            categoria: "Backend",
+            valores: "Node.js, TypeScript, Java (Spring Boot)",
           },
-        ],
-      },
-      {
-        itemName: "analítico",
-        contentItem: [
           {
-            titulo: "",
-            cuerpo:
-              "Evaluar cada opción o posible solución a algún problema, para así poder elegir la más óptima.",
+            categoria: "AWS",
+            valores:
+              "CDK, EKS, Lambda, API Gateway, Step Functions, EventBridge, SQS, Cognito",
+          },
+          {
+            categoria: "Datos",
+            valores: "RDS, PostgreSQL, DynamoDB, MongoDB, Redis",
+          },
+          {
+            categoria: "Procesos y calidad",
+            valores:
+              "Camunda 7, pruebas unitarias, de integración y E2E, Docker, CI/CD",
+          },
+          {
+            categoria: "Frontend",
+            valores: "React, Angular",
           },
         ],
       },

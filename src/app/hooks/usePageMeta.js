@@ -25,9 +25,9 @@ export const PAGES_META = [
   },
   {
     path: "/sobre-mi/aptitudes",
-    title: "Aptitudes | Ricardo Genaro",
+    title: "Stack | Ricardo Genaro",
     description:
-      "Aptitudes de Ricardo Genaro: análisis inferencial y creativo, juicio crítico para la solución de problemas, aprendizaje rápido y actitud proactiva.",
+      "Tecnologías de Ricardo Genaro: Node.js, TypeScript, Java, AWS, Camunda 7 y bases de datos relacionales y NoSQL.",
   },
   {
     path: "/proyectos",
