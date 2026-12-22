@@ -105,7 +105,7 @@ const CardProyecto = memo(
             <ImageWithSkeleton
               src={project.linkImage || inProcessImage}
               alt={project.alt || project.name}
-              loading="eager"
+              loading={featured ? "eager" : "lazy"}
             />
           </CardMedia>
 

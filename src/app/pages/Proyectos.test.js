@@ -15,6 +15,20 @@ describe("Proyectos page", () => {
     vi.restoreAllMocks();
   });
 
+  test("solo los proyectos destacados cargan su imagen de inmediato", () => {
+    const { container } = renderProyectos();
+
+    const images = [...container.querySelectorAll("img")];
+    expect(images.map((image) => image.getAttribute("loading"))).toEqual([
+      "eager",
+      "eager",
+      "lazy",
+      "lazy",
+      "lazy",
+      "lazy",
+    ]);
+  });
+
   test("renderiza workspace editorial, proyectos sin chrome falso ni scrollbars internos", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const { container } = renderProyectos();
@@ -36,7 +50,7 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: "_genaro_space" }).getAttribute("src")
-    ).toContain("genaro-space-home.png");
+    ).toContain("genaro-space-home.webp");
     expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "_workfast" })

@@ -1,5 +1,5 @@
 import React from "react";
-import avatar from "app/assets/avatar-profile.png";
+import avatar from "app/assets/avatar-profile.webp";
 import { CardAvatar } from "app/components/hola";
 import { HolaContainer } from "app/components/hola/styles/StyledComponents";
 import { Coment, ImageWithSkeleton } from "app/shared/components";
