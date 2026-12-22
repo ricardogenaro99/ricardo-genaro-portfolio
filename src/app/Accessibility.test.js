@@ -73,7 +73,7 @@ describe("Accesibilidad global", () => {
       );
     });
     expect(
-      screen.getByText(/Soy un apasionado Líder Técnico/).closest("[aria-hidden]")
+      screen.getByText(/Lidero equipos backend y diseño microservicios/).closest("[aria-hidden]")
     ).toBeNull();
   });
 

@@ -307,17 +307,11 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
     expect(modalScope.getByText("rol:")).toBeInTheDocument();
     expect(modalScope.getByText("tipo:")).toBeInTheDocument();
+    expect(modalScope.getByText("Diseño y desarrollo")).toBeInTheDocument();
+    expect(modalScope.getByText("Cuaderno digital")).toBeInTheDocument();
+    expect(modalScope.queryByText("categoria:")).toBeNull();
     expect(
-      modalScope.getByText("Creator & Software Architect")
-    ).toBeInTheDocument();
-    expect(
-      modalScope.getByText("Publicación Editorial & Digital Garden")
-    ).toBeInTheDocument();
-    expect(
-      modalScope.getAllByText("Personal Publishing & AI Engineering").length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      modalScope.getByText(/Jardín digital multimedia y cuaderno editorial/i)
+      modalScope.getByText(/Mi cuaderno de ensayos, libros, cine y fotos/)
     ).toBeInTheDocument();
     // En el modal aparecen todas las tecnologías sin truncar
     expect(modalScope.getByText("tecnologías:").nextSibling).toHaveTextContent(
