@@ -12,16 +12,18 @@ const Footer = () => {
             href="https://www.linkedin.com/in/ricardogenaro/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
-            <RiLinkedinFill />
+            <RiLinkedinFill aria-hidden="true" />
           </a>
 
           <a
             href="https://www.instagram.com/ricardogenaro99/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Instagram"
           >
-            <RiInstagramFill />
+            <RiInstagramFill aria-hidden="true" />
           </a>
         </section>
         <section className="github-footer">
@@ -29,9 +31,10 @@ const Footer = () => {
             href="https://github.com/ricardogenaro99"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub @ricardogenaro99"
           >
             <span>@ricardogenaro99</span>
-            <RiGithubFill />
+            <RiGithubFill aria-hidden="true" />
           </a>
         </section>
       </div>

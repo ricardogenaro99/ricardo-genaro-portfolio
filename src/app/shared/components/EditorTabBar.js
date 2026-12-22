@@ -78,25 +78,29 @@ const getFileIcon = (name) => {
 };
 
 const EditorTabBar = ({ tabs = [] }) => {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
+
+  // Sin hash, o con uno desconocido, se muestra la primera pestaña de la ruta
+  const cleanLocation = pathname.replace(/\/$/, "");
+  const routeTabs = tabs.filter(
+    (tab) => tab.path.replace(/\/$/, "") === cleanLocation
+  );
+  const activeTab =
+    routeTabs.find((tab) => tab.hash === hash) || routeTabs[0];
 
   return (
     <TabBarContainer>
       {tabs.map((tab, i) => {
-        // Strip trailing slash for consistency
-        const cleanPath = tab.path.replace(/\/$/, "");
-        const cleanLocation = location.pathname.replace(/\/$/, "");
-        
-        let isActive = cleanLocation === cleanPath;
-        if (isActive && tab.hash) {
-          const currentHash = location.hash || "#index";
-          isActive = currentHash === tab.hash;
-        }
-
+        const isActive = tab === activeTab;
         const destination = tab.hash ? `${tab.path}${tab.hash}` : tab.path;
 
         return (
-          <TabItem key={i} to={destination} $active={isActive}>
+          <TabItem
+            key={i}
+            to={destination}
+            $active={isActive}
+            aria-current={isActive ? "page" : undefined}
+          >
             <span className="file-icon">{getFileIcon(tab.name)}</span>
             <span>{tab.name}</span>
             <span className="close-icon">

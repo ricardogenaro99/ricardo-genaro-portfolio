@@ -1,5 +1,5 @@
 import { LabelTextAreaInputContainer } from "../styles/StyledComponents";
-import LabelErrorContainer from "./LabelErrorContainer";
+import LabelErrorContainer, { getErrorId } from "./LabelErrorContainer";
 
 export const LabelInput = ({
   name,
@@ -22,6 +22,7 @@ export const LabelInput = ({
         onChange={onChange}
         onBlur={onBlur}
         aria-invalid={Boolean(errorInput)}
+        aria-describedby={errorInput ? getErrorId(id) : undefined}
         autoComplete="off"
       />
     </LabelTextAreaInputContainer>
@@ -48,6 +49,7 @@ export const LabelTextArea = ({
         onChange={onChange}
         onBlur={onBlur}
         aria-invalid={Boolean(errorInput)}
+        aria-describedby={errorInput ? getErrorId(id) : undefined}
         rows={rows}
         autoComplete="off"
       ></textarea>

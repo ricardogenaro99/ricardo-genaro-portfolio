@@ -2,9 +2,11 @@ import { Nav, NavLinkStyle } from "../styles/StyledComponents";
 import NavLinkComponent from "./NavLinkComponent";
 import { URL_GENARO_SPACE } from "app/shared/utils/globalConsts";
 
+export const NAV_ID = "menu-principal";
+
 const Navbar = ({ watchMenu, clickItemMenu }) => {
   return (
-    <Nav $watchMenu={watchMenu}>
+    <Nav id={NAV_ID} $watchMenu={watchMenu}>
       <section>
         <NavLinkComponent clickItemMenu={clickItemMenu} name="_hola" />
         <NavLinkComponent

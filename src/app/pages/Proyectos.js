@@ -197,7 +197,7 @@ const Proyectos = () => {
                       $color={
                         filter.active
                           ? getReadableTechAccent(filter)
-                          : "#607b96"
+                          : "var(--secondary-color-gray)"
                       }
                       aria-hidden="true"
                     >

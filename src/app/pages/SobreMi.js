@@ -43,14 +43,32 @@ const SobreMi = () => {
             <Enumeracion>
               <Routes>
                 <Route path="/">
-                  <Route index element={<SobreMiIndex />} />
+                  <Route
+                    index
+                    element={
+                      <>
+                        <h1 className="sr-only">Sobre mí</h1>
+                        <SobreMiIndex />
+                      </>
+                    }
+                  />
                   <Route
                     path="/aptitudes"
-                    element={<SobreMiAptitudes />}
+                    element={
+                      <>
+                        <h1 className="sr-only">Aptitudes</h1>
+                        <SobreMiAptitudes />
+                      </>
+                    }
                   />
                   <Route
                     path="/formacion-experiencia"
-                    element={<SobreMiFormacionExperiencia />}
+                    element={
+                      <>
+                        <h1 className="sr-only">Formación y experiencia</h1>
+                        <SobreMiFormacionExperiencia />
+                      </>
+                    }
                   />
                 </Route>
                 <Route

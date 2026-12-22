@@ -1,5 +1,32 @@
-import styled from "styled-components";
+import { Link } from "react-router-dom";
+import styled, { css } from "styled-components";
+import { ButtonGrayContainer } from "app/shared/components";
 import { device } from "../../../shared/styles/Breakpoints";
+
+export const CtaLink = styled(ButtonGrayContainer).attrs({ as: Link })`
+  min-height: 44px;
+
+  ${(props) =>
+    props.$primary
+      ? css`
+          background: var(--accent-color-orange);
+          color: var(--primary-color-blue);
+
+          &:not(.disabled):hover {
+            background: var(--accent-color-cream);
+          }
+        `
+      : ""}
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:not(.disabled):hover,
+    &:not(.disabled):active {
+      transform: none;
+    }
+  }
+`;
 
 export const HolaContainer = styled.div`
   display: flex;
@@ -23,6 +50,12 @@ export const HolaContainer = styled.div`
     div {
       display: grid;
       gap: 0.43em;
+
+      &.section-left-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
 
       &.section-left-intro {
         h1 {

@@ -1,7 +1,7 @@
 import React from "react";
-import avatar from "app/assets/avatar-profile.png";
+import avatar from "app/assets/avatar-profile.webp";
 import { CardAvatar } from "app/components/hola";
-import { HolaContainer } from "app/components/hola/styles/StyledComponents";
+import { CtaLink, HolaContainer } from "app/components/hola/styles/StyledComponents";
 import { Coment, ImageWithSkeleton } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
 import { URL_GENARO_SPACE, URL_GITHUB } from "app/shared/utils/globalConsts";
@@ -16,6 +16,12 @@ const Hola = () => {
           <span>Hola a todos, soy</span>
           <h1>Ricardo Genaro</h1>
           <h2> {">"} Tech Lead Backend Developer Specialist</h2>
+        </div>
+        <div className="section-left-actions">
+          <CtaLink to="/proyectos" $primary>
+            ver-proyectos
+          </CtaLink>
+          <CtaLink to="/contactame">contáctame</CtaLink>
         </div>
         <div className="section-left-code">
           <Coment>

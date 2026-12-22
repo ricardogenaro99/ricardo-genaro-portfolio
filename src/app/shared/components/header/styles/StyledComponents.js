@@ -21,6 +21,10 @@ export const HeaderContainer = styled.div`
       align-items: center;
       padding: 0 25px;
       outline: var(--outline);
+
+      .name-text {
+        font-weight: bold;
+      }
     }
 
     * {
@@ -35,19 +39,26 @@ export const HeaderContainer = styled.div`
 `;
 
 export const sizeButtonMenu = "30px";
+const touchSizeButtonMenu = "44px";
 
 export const ButtonMenu = styled.button`
   display: none;
 
   @media ${device.tabletM} {
     background: transparent;
-    width: ${sizeButtonMenu};
-    height: ${sizeButtonMenu};
+    flex-shrink: 0;
+    width: ${touchSizeButtonMenu};
+    height: ${touchSizeButtonMenu};
+    /* Compensa el área táctil para que el icono no se desplace */
+    margin-right: calc((${sizeButtonMenu} - ${touchSizeButtonMenu}) / 2);
     display: flex;
     justify-content: center;
     align-items: center;
     * {
       color: var(--secondary-color-gray);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent-color-orange);
     }
     &:hover {
       background: var(--primary-color-blue-active);
