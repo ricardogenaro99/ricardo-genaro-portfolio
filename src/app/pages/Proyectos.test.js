@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import Proyectos from "./Proyectos";
 
@@ -304,6 +305,47 @@ describe("Proyectos page", () => {
       "https://github.com/ricardogenaro99/cart-challenge-backend"
     );
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  test("ProjectDetailModal retiene el foco con Tab y Shift+Tab y lo devuelve al cerrar", () => {
+    renderProyectos();
+
+    const detailsButton = screen.getAllByRole("button", {
+      name: /ver detalles/i,
+    })[2];
+    detailsButton.focus();
+    fireEvent.click(detailsButton);
+
+    const dialog = screen.getByRole("dialog");
+    const first = within(dialog).getByRole("button", {
+      name: /cerrar detalles del proyecto/i,
+    });
+    const links = within(dialog).getAllByRole("link");
+    const last = links[links.length - 1];
+
+    // Desde el propio contenedor, en ambos sentidos
+    expect(dialog).toHaveFocus();
+    userEvent.tab({ shift: true });
+    expect(last).toHaveFocus();
+    dialog.focus();
+    userEvent.tab();
+    expect(first).toHaveFocus();
+
+    // En los extremos cicla
+    userEvent.tab({ shift: true });
+    expect(last).toHaveFocus();
+    userEvent.tab();
+    expect(first).toHaveFocus();
+
+    // Una vuelta completa nunca sale del diálogo
+    for (let i = 0; i < 10; i++) {
+      userEvent.tab();
+      expect(dialog).toContainElement(document.activeElement);
+    }
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(detailsButton).toHaveFocus();
   });
 
   test("cierra ProjectDetailModal con Escape, botón cerrar y clic fuera, restaurando scroll del body", () => {

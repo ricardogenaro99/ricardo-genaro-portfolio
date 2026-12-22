@@ -887,6 +887,12 @@ export const ModalScrollBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color-orange);
+    outline-offset: -2px;
+  }
 
   @media ${device.mobileL} {
     padding: 16px;

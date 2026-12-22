@@ -33,6 +33,28 @@ import {
   ModalTopBar,
 } from "../styles/StyledComponents";
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex="0"]';
+
+// Mantiene el foco dentro del diálogo al recorrerlo con Tab y Shift+Tab
+const trapFocus = (event, dialog) => {
+  if (!dialog) return;
+
+  const focusable = [...dialog.querySelectorAll(FOCUSABLE_SELECTOR)];
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
+  const isOutside = active === dialog || !dialog.contains(active);
+
+  if (event.shiftKey && (isOutside || active === first)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (isOutside || active === last)) {
+    event.preventDefault();
+    first.focus();
+  }
+};
+
 const ProjectDetailModal = ({ project, onClose }) => {
   const dialogRef = useRef(null);
 
@@ -52,6 +74,8 @@ const ProjectDetailModal = ({ project, onClose }) => {
         if (onClose) {
           onClose();
         }
+      } else if (event.key === "Tab") {
+        trapFocus(event, dialogRef.current);
       }
     };
 
@@ -103,7 +127,11 @@ const ProjectDetailModal = ({ project, onClose }) => {
           </ModalCloseButton>
         </ModalTopBar>
 
-        <ModalScrollBody>
+        <ModalScrollBody
+          role="group"
+          aria-labelledby="project-detail-modal-title"
+          tabIndex={0}
+        >
           <ModalMediaFrame>
             <ImageWithSkeleton
               src={project.linkImage || inProcessImage}
