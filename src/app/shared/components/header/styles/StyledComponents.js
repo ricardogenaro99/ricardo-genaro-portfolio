@@ -23,7 +23,7 @@ export const HeaderContainer = styled.div`
       outline: var(--outline);
 
       .name-text {
-        font-weight: bold;
+        font-weight: 600;
       }
     }
 
@@ -136,7 +136,6 @@ export const NavLinkStyle = styled(NavLink)`
     box-shadow: inset 0 -2px 0 var(--accent-color-orange);
     background: var(--primary-color-blue-active);
     color: var(--secondary-color-white);
-    text-shadow: 0 0 8px rgba(254, 165, 95, 0.2);
   }
 
   @media ${device.tabletM} {
@@ -147,7 +146,6 @@ export const NavLinkStyle = styled(NavLink)`
       box-shadow: inset 2px 0 0 var(--accent-color-orange);
       background: var(--primary-color-blue-active);
       color: var(--secondary-color-white);
-      text-shadow: 0 0 8px rgba(254, 165, 95, 0.2);
     }
   }
 `;

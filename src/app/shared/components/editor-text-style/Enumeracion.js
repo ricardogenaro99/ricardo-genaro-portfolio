@@ -51,7 +51,7 @@ export const Enumeracion = ({ children }) => {
   return (
     <ComentMultipleStyle>
       <div className="content">
-        <div className="section-numbers">
+        <div className="section-numbers" aria-hidden="true">
           <div>{insertarNumeros()}</div>
         </div>
         <div className="text">{children}</div>

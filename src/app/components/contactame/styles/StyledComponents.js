@@ -19,7 +19,7 @@ export const LabelTextAreaInputContainer = styled.div`
 
   .error-msg {
     color: var(--accent-color-error);
-    font-size: 0.76em;
+    font-size: var(--size-caption);
     line-height: 1.2em;
     font-weight: 500;
     animation: ${fadeInError} 0.3s ease-out;
@@ -27,7 +27,7 @@ export const LabelTextAreaInputContainer = styled.div`
 
   input,
   textarea {
-    border: 1px solid var(--lines-color);
+    border: 1px solid #567290;
     width: 100%;
     background: rgba(1, 17, 31, 0.5);
     outline: none;
@@ -39,21 +39,42 @@ export const LabelTextAreaInputContainer = styled.div`
     transition: border-color 0.25s ease, background-color 0.25s ease,
       box-shadow 0.25s ease;
 
-    &[aria-invalid="true"] {
-      border-color: var(--accent-color-error);
-    }
-
     &:hover {
       background: var(--primary-color-blue-active);
-      border-color: rgba(77, 91, 206, 0.4);
+      border-color: var(--secondary-color-gray-hover-item);
     }
 
     &:focus {
       background: var(--primary-color-blue-active);
-      border-color: var(--gradients-color-purple);
-      box-shadow: 0 0 12px rgba(77, 91, 206, 0.25);
+      border-color: var(--accent-color-orange);
+      box-shadow: 0 0 0 1px var(--accent-color-orange);
       color: var(--secondary-color-white);
     }
+
+    /* Evita el fondo claro que pone el navegador al autocompletar */
+    &:-webkit-autofill {
+      -webkit-text-fill-color: var(--secondary-color-white);
+      box-shadow: inset 0 0 0 100px var(--primary-color-blue);
+    }
+
+    &:-webkit-autofill:focus {
+      box-shadow: 0 0 0 1px var(--accent-color-orange),
+        inset 0 0 0 100px var(--primary-color-blue);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--accent-color-error);
+    }
+  }
+`;
+
+export const CharacterCount = styled.span`
+  justify-self: end;
+  color: var(--secondary-color-gray);
+
+  && {
+    font-size: var(--size-caption);
+    line-height: 1.2em;
   }
 `;
 
@@ -71,7 +92,7 @@ export const SubmitErrorBanner = styled.div`
   color: var(--accent-color-error);
   border-radius: 8px;
   padding: 12px 16px;
-  font-size: 0.85em;
+  font-size: var(--size-code);
   line-height: 1.4;
   font-weight: 500;
   animation: ${fadeInError} 0.25s ease-out;
@@ -96,8 +117,8 @@ export const MensajeEnviadoContainer = styled.div`
     flex-wrap: wrap;
 
     span {
-      font-size: 1.8em;
-      font-weight: 450;
+      font-size: var(--size-subheadline);
+      font-weight: 400;
       color: var(--secondary-color-white);
     }
 

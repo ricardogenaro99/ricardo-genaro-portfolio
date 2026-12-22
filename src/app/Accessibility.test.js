@@ -57,20 +57,57 @@ describe("Accesibilidad global", () => {
     expect(headings[0]).toHaveTextContent(name);
   });
 
+  test("los números de línea y delimitadores de comentario son decorativos", () => {
+    const { container } = renderRoute("/sobre-mi");
+
+    [
+      ".section-numbers",
+      ".section-asterisco",
+      ".init-comment",
+      ".last-comment",
+    ].forEach((selector) => {
+      const elements = container.querySelectorAll(selector);
+      expect(elements.length).toBeGreaterThan(0);
+      elements.forEach((element) =>
+        expect(element).toHaveAttribute("aria-hidden", "true")
+      );
+    });
+    expect(
+      screen.getByText(/Lidero equipos backend y diseño microservicios/).closest("[aria-hidden]")
+    ).toBeNull();
+  });
+
+  test("la vista de código de Contáctame no se expone y el formulario sí", () => {
+    renderRoute("/contactame");
+
+    expect(
+      screen.getByText("addEventListener", { exact: false }).closest("[aria-hidden]")
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(
+      screen.getByLabelText(/_mensaje:/i).closest("[aria-hidden]")
+    ).toBeNull();
+  });
+
   test("los errores del formulario se asocian a su campo", () => {
     renderRoute("/contactame");
 
     const fields = [/_nombre:/i, /_email:/i, /_mensaje:/i].map((label) =>
       screen.getByLabelText(label)
     );
-    fields.forEach((field) =>
-      expect(field).not.toHaveAttribute("aria-describedby")
-    );
+    const [nombre, email, mensaje] = fields;
+    expect(nombre).not.toHaveAttribute("aria-describedby");
+    expect(email).not.toHaveAttribute("aria-describedby");
+    // El mensaje siempre se describe con su contador
+    const countId = mensaje.getAttribute("aria-describedby");
+    expect(document.getElementById(countId)).toHaveTextContent("0/2000");
 
     fireEvent.click(screen.getByRole("button", { name: "enviar-mensaje" }));
 
-    const errorIds = fields.map((field) =>
-      field.getAttribute("aria-describedby")
+    expect(mensaje.getAttribute("aria-describedby").split(" ")).toContain(
+      countId
+    );
+    const errorIds = fields.map(
+      (field) => field.getAttribute("aria-describedby").split(" ")[0]
     );
     expect(new Set(errorIds).size).toBe(3);
     errorIds.forEach((id) =>

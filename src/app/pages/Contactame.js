@@ -118,7 +118,8 @@ const Contactame = () => {
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>
           <WorkStationSectionTemplate ref={scrollRef2}>
-            <ContainerCenterTemplate>
+            {/* Duplicado decorativo del formulario */}
+            <ContainerCenterTemplate aria-hidden="true">
               <ValuesContactame form={form} />
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>

@@ -6,7 +6,10 @@ import {
   CAMPO_MAX_CARACTERES,
   CAMPO_REQUERIDO,
 } from "app/shared/validators/Messages";
-import { validationsForm } from "app/shared/validators/ValidationsForm";
+import {
+  MENSAJE_MAX_CARACTERES,
+  validationsForm,
+} from "app/shared/validators/ValidationsForm";
 import Contactame from "./Contactame";
 
 const renderContactame = () =>
@@ -40,7 +43,7 @@ describe("Contactame page", () => {
     const originalForm = {
       nombre: "123",
       email: "correo-invalido",
-      mensaje: "a".repeat(256),
+      mensaje: "a".repeat(MENSAJE_MAX_CARACTERES + 1),
     };
     const frozenSnapshot = { ...originalForm };
     const unitErrors = validationsForm(originalForm);
@@ -49,7 +52,7 @@ describe("Contactame page", () => {
     expect(unitErrors).toEqual({
       nombre: CAMPO_LETRAS_ESPACIOS,
       email: CAMPO_EMAIL,
-      mensaje: CAMPO_MAX_CARACTERES("Mensaje", 255),
+      mensaje: CAMPO_MAX_CARACTERES("Mensaje", 2000),
     });
 
     renderContactame();
@@ -85,14 +88,53 @@ describe("Contactame page", () => {
       target: { name: "email", value: "correo-malo" },
     });
     fireEvent.change(screen.getByLabelText(/_mensaje:/i), {
-      target: { name: "mensaje", value: "x".repeat(260) },
+      target: { name: "mensaje", value: "x".repeat(MENSAJE_MAX_CARACTERES + 1) },
     });
 
     expect(screen.getByText(CAMPO_LETRAS_ESPACIOS)).toBeInTheDocument();
     expect(screen.getByText(CAMPO_EMAIL)).toBeInTheDocument();
     expect(
-      screen.getByText(CAMPO_MAX_CARACTERES("Mensaje", 255))
+      screen.getByText(CAMPO_MAX_CARACTERES("Mensaje", 2000))
     ).toBeInTheDocument();
+  });
+
+  test("el contador del mensaje acompaña al límite de 2000 sin anunciarse en cada tecla", () => {
+    renderContactame();
+    const mensaje = screen.getByLabelText(/_mensaje:/i);
+
+    expect(screen.getByText("0/2000")).toBeInTheDocument();
+
+    fireEvent.change(mensaje, {
+      target: { name: "mensaje", value: "a".repeat(2000) },
+    });
+    fireEvent.blur(mensaje);
+    const count = screen.getByText("2000/2000");
+    expect(mensaje).toHaveAttribute("aria-invalid", "false");
+    expect(mensaje).toHaveAttribute("aria-describedby", count.id);
+    expect(count.closest("[aria-live], [role='status'], [role='alert']")).toBeNull();
+
+    fireEvent.change(mensaje, {
+      target: { name: "mensaje", value: "a".repeat(2001) },
+    });
+    expect(screen.getByText("2001/2000")).toBe(count);
+    expect(mensaje).toHaveAttribute("aria-invalid", "true");
+    expect(mensaje.getAttribute("aria-describedby").split(" ")).toEqual([
+      screen.getByRole("alert").id,
+      count.id,
+    ]);
+  });
+
+  test("nombre y email permiten el autocompletado del navegador", () => {
+    renderContactame();
+
+    expect(screen.getByLabelText(/_nombre:/i)).toHaveAttribute(
+      "autocomplete",
+      "name"
+    );
+    expect(screen.getByLabelText(/_email:/i)).toHaveAttribute(
+      "autocomplete",
+      "email"
+    );
   });
 
   test("acepta email moderno con '+' y dígitos en dominio (dev+2026@mail2.empresa.pe) y realiza un único fetch al enviar", async () => {

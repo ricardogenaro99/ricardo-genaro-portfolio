@@ -51,7 +51,7 @@ El portafolio está construido con una estética **inmersiva de IDE / editor de 
 - **Aislamiento de Contenido por Archivo** — Cada archivo del explorador muestra contenido completamente aislado e independiente al ser seleccionado, simulando abrir un archivo individual.
 - **Scroll Reset por Ruta** — Al navegar entre secciones, el contenido del editor vuelve automáticamente al tope.
 - **Responsividad Móvil** — En pantallas ≤ 830px, la barra de pestañas se oculta automáticamente para liberar espacio vertical. El layout cambia a flujo vertical para una navegación móvil nativa y cómoda.
-- **Filtros Activos por Defecto** — En la sección de Proyectos, todos los filtros de tecnología se inicializan como activos, mostrando el portafolio completo al entrar.
+- **Filtros por Selección** — En la sección de Proyectos se entra sin filtros y con todos los proyectos a la vista; al pulsar una tecnología se muestran solo los proyectos que la usan.
 
 ---
 

@@ -7,7 +7,8 @@ import {
 
 const regexNombre = /^[A-Za-zÑñÁáÉéÍíÓóÚúÜü\s]+$/;
 const regexEmail = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
-const regexMensaje = /^[\s\S]{1,255}$/;
+
+export const MENSAJE_MAX_CARACTERES = 2000;
 
 const validarNombre = (value = "") => {
   const normalizedValue = String(value ?? "").trim();
@@ -30,11 +31,11 @@ const validarEmail = (value = "") => {
 };
 
 const validarMensaje = (value = "") => {
-  const normalizedValue = String(value ?? "").trim();
-  if (!normalizedValue) {
+  const text = String(value ?? "");
+  if (!text.trim()) {
     return CAMPO_REQUERIDO;
-  } else if (!regexMensaje.test(normalizedValue)) {
-    return CAMPO_MAX_CARACTERES("Mensaje", 255);
+  } else if (text.length > MENSAJE_MAX_CARACTERES) {
+    return CAMPO_MAX_CARACTERES("Mensaje", MENSAJE_MAX_CARACTERES);
   }
   return null;
 };
