@@ -312,7 +312,7 @@ export const FlowSteps = styled.ol`
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
-    border-top: 1px solid var(--lines-color);
+    border-top: 1px solid var(--secondary-color-gray);
     /* El borde no debe desplazar las líneas */
     margin-top: -1px;
   }
