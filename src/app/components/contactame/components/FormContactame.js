@@ -1,4 +1,5 @@
 import { ButtonGray } from "app/shared/components";
+import { MENSAJE_MAX_CARACTERES } from "app/shared/validators/ValidationsForm";
 import {
   FormContactameContainer,
   SubmitErrorBanner,
@@ -17,6 +18,7 @@ const FormContactame = ({
     <FormContactameContainer onSubmit={onSubmit} noValidate>
       <LabelInput
         name="nombre"
+        autoComplete="name"
         form={form}
         errors={errors}
         onChange={onChange}
@@ -25,6 +27,7 @@ const FormContactame = ({
       <LabelInput
         type="email"
         name="email"
+        autoComplete="email"
         form={form}
         errors={errors}
         onChange={onChange}
@@ -37,6 +40,7 @@ const FormContactame = ({
         onChange={onChange}
         onBlur={onBlur}
         rows={5}
+        maxCharacters={MENSAJE_MAX_CARACTERES}
       />
       {submitError ? (
         <SubmitErrorBanner role="alert">{submitError}</SubmitErrorBanner>

@@ -94,14 +94,20 @@ describe("Accesibilidad global", () => {
     const fields = [/_nombre:/i, /_email:/i, /_mensaje:/i].map((label) =>
       screen.getByLabelText(label)
     );
-    fields.forEach((field) =>
-      expect(field).not.toHaveAttribute("aria-describedby")
-    );
+    const [nombre, email, mensaje] = fields;
+    expect(nombre).not.toHaveAttribute("aria-describedby");
+    expect(email).not.toHaveAttribute("aria-describedby");
+    // El mensaje siempre se describe con su contador
+    const countId = mensaje.getAttribute("aria-describedby");
+    expect(document.getElementById(countId)).toHaveTextContent("0/2000");
 
     fireEvent.click(screen.getByRole("button", { name: "enviar-mensaje" }));
 
-    const errorIds = fields.map((field) =>
-      field.getAttribute("aria-describedby")
+    expect(mensaje.getAttribute("aria-describedby").split(" ")).toContain(
+      countId
+    );
+    const errorIds = fields.map(
+      (field) => field.getAttribute("aria-describedby").split(" ")[0]
     );
     expect(new Set(errorIds).size).toBe(3);
     errorIds.forEach((id) =>

@@ -1,4 +1,7 @@
-import { LabelTextAreaInputContainer } from "../styles/StyledComponents";
+import {
+  CharacterCount,
+  LabelTextAreaInputContainer,
+} from "../styles/StyledComponents";
 import LabelErrorContainer, { getErrorId } from "./LabelErrorContainer";
 
 export const LabelInput = ({
@@ -8,6 +11,7 @@ export const LabelInput = ({
   errors,
   onChange,
   onBlur,
+  autoComplete,
 }) => {
   const id = `input${name}`;
   const errorInput = errors?.[name];
@@ -23,7 +27,7 @@ export const LabelInput = ({
         onBlur={onBlur}
         aria-invalid={Boolean(errorInput)}
         aria-describedby={errorInput ? getErrorId(id) : undefined}
-        autoComplete="off"
+        autoComplete={autoComplete}
       />
     </LabelTextAreaInputContainer>
   );
@@ -36,23 +40,31 @@ export const LabelTextArea = ({
   onChange,
   onBlur,
   rows,
+  maxCharacters,
 }) => {
   const id = `textarea${name}`;
+  const countId = `${id}-count`;
   const errorInput = errors?.[name];
+  const value = form?.[name] ?? "";
   return (
     <LabelTextAreaInputContainer>
       <LabelErrorContainer id={id} label={name} error={errorInput} />
       <textarea
         name={name}
         id={id}
-        value={form?.[name] ?? ""}
+        value={value}
         onChange={onChange}
         onBlur={onBlur}
         aria-invalid={Boolean(errorInput)}
-        aria-describedby={errorInput ? getErrorId(id) : undefined}
+        aria-describedby={
+          errorInput ? `${getErrorId(id)} ${countId}` : countId
+        }
         rows={rows}
         autoComplete="off"
       ></textarea>
+      <CharacterCount id={countId}>
+        {value.length}/{maxCharacters}
+      </CharacterCount>
     </LabelTextAreaInputContainer>
   );
 };
