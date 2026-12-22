@@ -125,7 +125,7 @@ grid-template-columns: 1fr;
 
 Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 
-- **Props:** `tabs: Array<{ name: string, path: string, hash?: string }>`
+- **Props:** `tabs: Array<{ name: string, path: string, hash?: string, closeTo?: string }>`. Con `closeTo`, la pestaña lleva una "×" que navega a esa ruta (solo Proyectos).
 - **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` **y** (si existe `tab.hash`) `location.hash === tab.hash`.
 - **Navegación:** Al hacer clic, navega a `tab.path + tab.hash` (o solo `tab.path` si no hay hash).
 - **Iconos de archivo:** Se asignan según la extensión del nombre del archivo:
