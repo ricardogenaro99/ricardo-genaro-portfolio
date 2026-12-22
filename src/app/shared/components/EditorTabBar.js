@@ -2,7 +2,6 @@ import React from "react";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 import { SiMarkdown, SiJson, SiJavascript } from "react-icons/si";
-import { RiCloseLine } from "react-icons/ri";
 
 const TabBarContainer = styled.div`
   display: flex;
@@ -49,25 +48,6 @@ const TabItem = styled(Link)`
     display: flex;
     align-items: center;
   }
-
-  .close-icon {
-    margin-left: 10px;
-    font-size: 14px;
-    opacity: ${(props) => (props.$active ? 1 : 0)};
-    transition: opacity 0.15s ease;
-    display: flex;
-    align-items: center;
-    border-radius: 4px;
-    padding: 1px;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-  }
-
-  &:hover .close-icon {
-    opacity: 1;
-  }
 `;
 
 const getFileIcon = (name) => {
@@ -103,9 +83,6 @@ const EditorTabBar = ({ tabs = [] }) => {
           >
             <span className="file-icon">{getFileIcon(tab.name)}</span>
             <span>{tab.name}</span>
-            <span className="close-icon">
-              <RiCloseLine />
-            </span>
           </TabItem>
         );
       })}
