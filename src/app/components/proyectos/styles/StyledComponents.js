@@ -401,8 +401,8 @@ export const ModalScrollBody = styled.div`
 `;
 
 export const ModalMedia = styled.div`
-  aspect-ratio: 16 / 10;
-  max-height: 340px;
+  /* Altura definida: con aspect-ratio + max-height, Safari desborda la imagen (height: 100%). */
+  height: min(340px, 52vw);
   width: 100%;
   margin-bottom: 24px;
 `;
