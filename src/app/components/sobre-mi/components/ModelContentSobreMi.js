@@ -2,7 +2,27 @@ import { Fragment } from "react";
 import { useLocation } from "react-router-dom";
 import { ComentMultiple } from "app/shared/components";
 import { removeAccents } from "app/shared/utils/globalFuntions";
-import { ContainerItemSectionPage } from "../styles/StyledComponents";
+import { ContainerItemSectionPage, ExperienceEntry } from "../styles/StyledComponents";
+
+const ExperienceItem = ({ cargo, empresa, periodo, logros }) => (
+  <ExperienceEntry>
+    <h3>
+      <span className="prefix" aria-hidden="true">
+        {"// "}
+      </span>
+      {cargo}
+    </h3>
+    <p>
+      <span className="company">{empresa}</span>{" "}
+      <span className="period">{periodo}</span>
+    </p>
+    <ul>
+      {logros.map((logro) => (
+        <li key={logro}>{logro}</li>
+      ))}
+    </ul>
+  </ExperienceEntry>
+);
 
 const ModelContentSobreMi = ({ items = [] }) => {
   const location = useLocation();
@@ -36,14 +56,18 @@ const ModelContentSobreMi = ({ items = [] }) => {
           >
             &nbsp;
             <br />
-            <h3 className="itemName">_{item.itemName}</h3>
+            <h2 className="itemName">_{item.itemName}</h2>
             {(Array.isArray(item.contentItem) ? item.contentItem : []).map(
               (e, j) => (
-                <Fragment key={e.titulo || j}>
+                <Fragment key={e.cargo || e.titulo || j}>
                   &nbsp;
                   <br />
-                  {e.titulo ? <h4>{`// ${e.titulo}`}</h4> : null}
-                  <ComentMultiple>{e.cuerpo}</ComentMultiple>
+                  {e.titulo ? <h3>{`// ${e.titulo}`}</h3> : null}
+                  {e.logros ? (
+                    <ExperienceItem {...e} />
+                  ) : (
+                    <ComentMultiple>{e.cuerpo}</ComentMultiple>
+                  )}
                 </Fragment>
               )
             )}

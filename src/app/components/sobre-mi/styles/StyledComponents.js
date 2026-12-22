@@ -95,3 +95,46 @@ export const ContainerItemSectionPage = styled.div`
     font-size: 1.05em;
   }
 `;
+
+export const ExperienceEntry = styled.div`
+  h3 {
+    color: var(--secondary-color-white);
+    font-weight: 600;
+  }
+
+  .prefix,
+  .period {
+    color: var(--secondary-color-gray);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  .company {
+    color: var(--accent-color-orange);
+    font-weight: 500;
+  }
+
+  /* Guía de indentación, como en el editor */
+  ul {
+    margin-left: 8px;
+    padding-left: 28px;
+    border-left: 1px solid var(--lines-color);
+    list-style: disc;
+    color: #c8d6e5;
+  }
+
+  li::marker {
+    color: var(--secondary-color-gray);
+  }
+
+  @media ${device.mobileL} {
+    ul {
+      margin-left: 0;
+      padding-left: 20px;
+    }
+  }
+`;
