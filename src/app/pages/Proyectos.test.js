@@ -109,98 +109,82 @@ describe("Proyectos page", () => {
     ).toHaveAttribute("href", "https://workfast-recruiter.vercel.app/");
   });
 
-  test("barra de filtros rápidos sincronizada actualiza contador, adapta layout a 1 resultado spotlight y Restablecer todos restaura", () => {
-    renderProyectos();
+  test("los filtros arrancan sin selección, muestran solo lo elegido y se sincronizan con el panel lateral", () => {
+    const { container } = renderProyectos();
 
-    const quickFiltersGroup = screen.getByRole("group", {
-      name: /filtros rápidos por tecnología/i,
-    });
-    const quickScope = within(quickFiltersGroup);
-
+    const quickScope = within(
+      screen.getByRole("group", { name: /filtros rápidos por tecnología/i })
+    );
     const getFilterCheckbox = (id) => document.getElementById(id);
     const getQuickChip = (label) =>
       quickScope.getByRole("button", { name: label });
+    const getProjects = () =>
+      [...container.querySelectorAll("article h3")].map(
+        (heading) => heading.textContent
+      );
+    const queryReset = () =>
+      screen.queryByRole("button", { name: /restablecer todos/i });
 
-    expect(
-      screen.queryByRole("button", { name: /restablecer todos/i })
-    ).toBeNull();
+    // Entrada: ninguno seleccionado y los 6 proyectos visibles
+    quickScope
+      .getAllByRole("button")
+      .forEach((chip) => expect(chip).toHaveAttribute("aria-pressed", "false"));
+    screen
+      .getAllByRole("checkbox")
+      .forEach((checkbox) => expect(checkbox).not.toBeChecked());
+    expect(getProjects()).toHaveLength(6);
+    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(queryReset()).toBeNull();
 
-    ["React", "Node JS", "Spring Boot", "Astro", "Obsidian"].forEach(
-      (label) => {
-        expect(getQuickChip(label)).toHaveAttribute("aria-pressed", "true");
-      }
-    );
-
-    // Desactivamos chips dejando solo Spring Boot -> 1 resultado en spotlight
-    fireEvent.click(getQuickChip("React"));
-    fireEvent.click(getQuickChip("Node JS"));
-    fireEvent.click(getQuickChip("Astro"));
-    fireEvent.click(getQuickChip("Obsidian"));
-
-    expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
-    expect(getFilterCheckbox("react")).not.toBeChecked();
+    // Uno: solo los proyectos que usan esa tecnología, en spotlight si es único
+    fireEvent.click(getQuickChip("Spring Boot"));
     expect(getQuickChip("Spring Boot")).toHaveAttribute("aria-pressed", "true");
     expect(getFilterCheckbox("springBoot")).toBeChecked();
-
+    expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
+    expect(getFilterCheckbox("react")).not.toBeChecked();
+    expect(getProjects()).toEqual(["_challenge-cart"]);
     expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /restablecer todos/i })
-    ).toBeInTheDocument();
-
     expect(
       screen.queryByRole("heading", { name: "// proyectos destacados" })
     ).toBeNull();
     expect(
       screen.getByRole("heading", { name: "// proyecto" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "_challenge-cart" }).closest("article")
+    ).toHaveAttribute("data-layout", "spotlight");
 
-    const spotlightCard = screen
-      .getByRole("heading", { name: "_challenge-cart" })
-      .closest("article");
-    expect(spotlightCard).toHaveAttribute("data-layout", "spotlight");
-    expect(screen.queryByRole("heading", { name: "_quena" })).toBeNull();
-    expect(
-      screen.queryByRole("heading", { name: "_genaro_space" })
-    ).toBeNull();
-
-    // Restablecer todos vuelve a mostrar los 6 proyectos y sincroniza chips + sidebar
-    fireEvent.click(
-      screen.getByRole("button", { name: /restablecer todos/i })
-    );
-    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /restablecer todos/i })
-    ).toBeNull();
-    expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "true");
-    expect(getFilterCheckbox("react")).toBeChecked();
-    expect(
-      screen.getByRole("heading", { name: "// proyectos destacados" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_genaro_space" })
-    ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
-
-    // También sincroniza desde checkboxes del sidebar al desactivar todos los filtros
-    fireEvent.click(getFilterCheckbox("react"));
+    // Varios suman (OR), también desde el panel lateral
     fireEvent.click(getFilterCheckbox("node"));
+    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
+    expect(getProjects()).toEqual(["_workfast", "_challenge-cart"]);
+    expect(screen.getByText("2 proyectos filtrados")).toBeInTheDocument();
+    expect(queryReset()).toBeInTheDocument();
+
+    // Quitarlos todos a mano vuelve a mostrar los 6
     fireEvent.click(getFilterCheckbox("springBoot"));
-    fireEvent.click(getFilterCheckbox("astro"));
-    fireEvent.click(getFilterCheckbox("obsidian"));
-
+    expect(getProjects()).toEqual(["_workfast"]);
+    fireEvent.click(getQuickChip("Node JS"));
+    expect(getProjects()).toHaveLength(6);
     expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /restablecer todos/i })
-    ).toBeInTheDocument();
-
-    // Sin filtros activos se muestran todos los proyectos, no el estado vacío
+    expect(queryReset()).toBeNull();
     expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
 
-    // Activamos solo Node JS desde el sidebar: muestra únicamente su proyecto
-    fireEvent.click(getFilterCheckbox("node"));
-    expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
+    // Restablecer limpia la selección en ambos controles
+    fireEvent.click(getQuickChip("React"));
+    fireEvent.click(getQuickChip("Astro"));
+    fireEvent.click(queryReset());
+    ["React", "Astro"].forEach((label) =>
+      expect(getQuickChip(label)).toHaveAttribute("aria-pressed", "false")
+    );
+    ["react", "astro"].forEach((id) =>
+      expect(getFilterCheckbox(id)).not.toBeChecked()
+    );
+    expect(getProjects()).toHaveLength(6);
+    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(queryReset()).toBeNull();
     expect(
-      screen.getByRole("heading", { name: "_workfast" })
+      screen.getByRole("heading", { name: "// proyectos destacados" })
     ).toBeInTheDocument();
   });
 
@@ -215,7 +199,6 @@ describe("Proyectos page", () => {
 
     const chips = quickScope.getAllByRole("button");
     expect(chips.length).toBeGreaterThan(0);
-    chips.forEach((chip) => fireEvent.click(chip));
 
     chips.forEach((chip) => {
       // Deja activo solo este filtro y luego lo desactiva

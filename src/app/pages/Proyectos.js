@@ -53,7 +53,7 @@ const Proyectos = () => {
   const [filters, setFilters] = useState(() =>
     AVAILABLE_FILTERS.map((e) => ({
       ...e,
-      active: true,
+      active: false,
     }))
   );
   const [selectedProject, setSelectedProject] = useState(null);
@@ -78,7 +78,7 @@ const Proyectos = () => {
   const handleResetFilters = useCallback(() => {
     setFilters((prevFilters) =>
       prevFilters.map((element) =>
-        element.active ? element : { ...element, active: true }
+        element.active ? { ...element, active: false } : element
       )
     );
   }, []);
@@ -91,12 +91,7 @@ const Proyectos = () => {
     setSelectedProject(null);
   }, []);
 
-  const activeFiltersCount = useMemo(
-    () => filters.filter((filter) => filter.active).length,
-    [filters]
-  );
-
-  const hasInactiveFilters = activeFiltersCount < filters.length;
+  const hasActiveFilters = filters.some((filter) => filter.active);
 
   const filteredProjects = useMemo(() => {
     const activeFilterNames = new Set(
@@ -127,13 +122,13 @@ const Proyectos = () => {
   }, [filteredProjects]);
 
   const projectCountLabel = useMemo(() => {
-    if (!hasInactiveFilters || activeFiltersCount === 0) {
+    if (!hasActiveFilters) {
       return `${filteredProjects.length} de ${PROJECTS.length} proyectos`;
     }
     return `${filteredProjects.length} ${
       filteredProjects.length === 1 ? "proyecto filtrado" : "proyectos filtrados"
     }`;
-  }, [activeFiltersCount, filteredProjects.length, hasInactiveFilters]);
+  }, [filteredProjects.length, hasActiveFilters]);
 
   const sectionsExplorer = useMemo(
     () => [
@@ -194,11 +189,7 @@ const Proyectos = () => {
                     onClick={() => toggleFilter(filter.id)}
                   >
                     <TechChipIcon
-                      $color={
-                        filter.active
-                          ? getReadableTechAccent(filter)
-                          : "var(--secondary-color-gray)"
-                      }
+                      $color={getReadableTechAccent(filter)}
                       aria-hidden="true"
                     >
                       <TechIcon name={filter.logo} size={14} />
@@ -209,7 +200,7 @@ const Proyectos = () => {
                   </QuickFilterChip>
                 ))}
 
-                {hasInactiveFilters ? (
+                {hasActiveFilters ? (
                   <ResetFiltersButton type="button" onClick={handleResetFilters}>
                     Restablecer todos
                   </ResetFiltersButton>

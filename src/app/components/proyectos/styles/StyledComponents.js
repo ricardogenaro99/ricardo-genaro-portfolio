@@ -169,16 +169,15 @@ export const QuickFilterChip = styled.button`
   cursor: pointer;
   white-space: nowrap;
   background: ${(props) =>
-    props.$active ? "rgba(130, 170, 255, 0.12)" : "rgba(6, 28, 48, 0.5)"};
-  color: ${(props) => (props.$active ? "#e5e9f0" : "#8da0b3")};
+    props.$active ? "rgba(130, 170, 255, 0.24)" : "rgba(6, 28, 48, 0.5)"};
+  color: ${(props) => (props.$active ? "#ffffff" : "#c8d6e5")};
   border: 1px solid
-    ${(props) =>
-      props.$active
-        ? "rgba(130, 170, 255, 0.28)"
-        : "rgba(130, 170, 255, 0.1)"};
-  opacity: ${(props) => (props.$active ? 1 : 0.72)};
+    ${(props) => (props.$active ? "#82aaff" : "rgba(130, 170, 255, 0.28)")};
+  /* Engrosa el borde del seleccionado sin mover los demás chips */
+  box-shadow: ${(props) =>
+    props.$active ? "inset 0 0 0 1px #82aaff" : "none"};
   transition: background-color 180ms ease, border-color 180ms ease,
-    color 180ms ease, opacity 180ms ease, transform 100ms ease-out;
+    color 180ms ease, box-shadow 180ms ease, transform 100ms ease-out;
   &&,
   && * {
     font-size: 0.8rem;
@@ -187,10 +186,13 @@ export const QuickFilterChip = styled.button`
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background: rgba(130, 170, 255, 0.18);
-      border-color: rgba(130, 170, 255, 0.42);
-      color: #e5e9f0;
-      opacity: 1;
+      background: ${(props) =>
+        props.$active
+          ? "rgba(130, 170, 255, 0.32)"
+          : "rgba(130, 170, 255, 0.12)"};
+      border-color: ${(props) =>
+        props.$active ? "#82aaff" : "rgba(130, 170, 255, 0.5)"};
+      color: #ffffff;
     }
   }
 
@@ -206,7 +208,7 @@ export const QuickFilterChip = styled.button`
 
   @media (prefers-reduced-motion: reduce) {
     transition: background-color 180ms ease, border-color 180ms ease,
-      color 180ms ease, opacity 180ms ease;
+      color 180ms ease, box-shadow 180ms ease;
     &:active {
       transform: none;
     }
