@@ -22,10 +22,12 @@ describe("EditorTabBar", () => {
     ["/sobre-mi/formacion-experiencia#desconocido", "experiencia_laboral.md"],
     [
       "/sobre-mi/formacion-experiencia#formacion_academica",
-      "formación_academica.md",
+      "formación_académica.md",
     ],
-    ["/sobre-mi/aptitudes", "creativo.md"],
-    ["/sobre-mi/aptitudes#analitico", "analítico.md"],
+    ["/sobre-mi/aptitudes", "stack.md"],
+    ["/sobre-mi/aptitudes#stack", "stack.md"],
+    ["/sobre-mi/aptitudes#creativo", "stack.md"],
+    ["/sobre-mi/aptitudes#analitico", "stack.md"],
   ])("%s activa solo %s", (route, tab) => {
     expect(getActiveTabs(route)).toEqual([tab]);
   });

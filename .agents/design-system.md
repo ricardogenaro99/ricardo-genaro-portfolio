@@ -140,9 +140,8 @@ Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 const sobreMiTabs = [
   { name: "SobreMi.md", path: "/sobre-mi", hash: "#index" },
   { name: "experiencia_laboral.md", path: "/sobre-mi/formacion-experiencia", hash: "#experiencia_laboral" },
-  { name: "formación_academica.md", path: "/sobre-mi/formacion-experiencia", hash: "#formacion_academica" },
-  { name: "creativo.md", path: "/sobre-mi/aptitudes", hash: "#creativo" },
-  { name: "analítico.md", path: "/sobre-mi/aptitudes", hash: "#analitico" },
+  { name: "formación_académica.md", path: "/sobre-mi/formacion-experiencia", hash: "#formacion_academica" },
+  { name: "stack.md", path: "/sobre-mi/aptitudes", hash: "#stack" },
 ];
 <EditorTabBar tabs={sobreMiTabs} />
 ```

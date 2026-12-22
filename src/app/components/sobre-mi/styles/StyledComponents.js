@@ -60,10 +60,6 @@ export const ItemSection = styled.section`
   display: grid;
   row-gap: var(--line-height-work-station);
 
-  div + & {
-    margin-top: var(--line-height-work-station);
-  }
-
   > h2 {
     color: var(--secondary-color-white);
     font-size: var(--size-title);
@@ -76,6 +72,7 @@ export const SectionEntry = styled.div`
   }
 
   .prefix,
+  .client,
   .period {
     color: var(--secondary-color-gray);
   }
@@ -116,6 +113,29 @@ export const SectionEntry = styled.div`
     ul {
       margin-left: 0;
       padding-left: 20px;
+    }
+  }
+`;
+
+export const StackList = styled.dl`
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--line-height-work-station);
+
+  dt {
+    color: var(--secondary-color-gray);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--secondary-color-silver);
+  }
+
+  @media ${device.mobileL} {
+    display: block;
+
+    dd + dt {
+      margin-top: var(--line-height-work-station);
     }
   }
 `;

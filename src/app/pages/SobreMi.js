@@ -18,9 +18,8 @@ import Error404 from "./Error404";
 const sobreMiTabs = [
   { name: "SobreMi.md", path: "/sobre-mi", hash: "#index" },
   { name: "experiencia_laboral.md", path: "/sobre-mi/formacion-experiencia", hash: "#experiencia_laboral" },
-  { name: "formación_academica.md", path: "/sobre-mi/formacion-experiencia", hash: "#formacion_academica" },
-  { name: "creativo.md", path: "/sobre-mi/aptitudes", hash: "#creativo" },
-  { name: "analítico.md", path: "/sobre-mi/aptitudes", hash: "#analitico" },
+  { name: "formación_académica.md", path: "/sobre-mi/formacion-experiencia", hash: "#formacion_academica" },
+  { name: "stack.md", path: "/sobre-mi/aptitudes", hash: "#stack" },
 ];
 
 const SobreMi = () => {
@@ -56,7 +55,7 @@ const SobreMi = () => {
                     path="/aptitudes"
                     element={
                       <>
-                        <h1 className="sr-only">Aptitudes</h1>
+                        <h1 className="sr-only">Stack</h1>
                         <SobreMiAptitudes />
                       </>
                     }

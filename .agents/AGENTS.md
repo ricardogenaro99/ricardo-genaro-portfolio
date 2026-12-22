@@ -84,7 +84,7 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 * **Scroll Reset Pattern:** Usar `useRef` + `useEffect` vinculado a `location.pathname` (nunca a `location.hash`) para resetear el scroll al tope al cambiar de sección principal.
 
-* **Hash Navigation:** La concordancia entre el sidebar de `Sobre Mí` y las pestañas del editor se mantiene mediante rutas absolutas con hash (`/sobre-mi/aptitudes#creativo`). Los items del sidebar muestran la extensión `.md` para concordar con los nombres de las pestañas.
+* **Hash Navigation:** La concordancia entre el sidebar de `Sobre Mí` y las pestañas del editor se mantiene mediante rutas absolutas con hash (`/sobre-mi/aptitudes#stack`). Los items del sidebar muestran la extensión `.md` para concordar con los nombres de las pestañas.
 
 * **Estado Inicial Correcto:** Inicializar el estado de React con el valor correcto desde el principio. No usar `useEffect` como parche para corregir un estado inicial incorrecto.
 
