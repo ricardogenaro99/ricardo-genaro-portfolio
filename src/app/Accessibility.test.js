@@ -57,6 +57,37 @@ describe("Accesibilidad global", () => {
     expect(headings[0]).toHaveTextContent(name);
   });
 
+  test("los números de línea y delimitadores de comentario son decorativos", () => {
+    const { container } = renderRoute("/sobre-mi");
+
+    [
+      ".section-numbers",
+      ".section-asterisco",
+      ".init-comment",
+      ".last-comment",
+    ].forEach((selector) => {
+      const elements = container.querySelectorAll(selector);
+      expect(elements.length).toBeGreaterThan(0);
+      elements.forEach((element) =>
+        expect(element).toHaveAttribute("aria-hidden", "true")
+      );
+    });
+    expect(
+      screen.getByText(/Soy un apasionado Líder Técnico/).closest("[aria-hidden]")
+    ).toBeNull();
+  });
+
+  test("la vista de código de Contáctame no se expone y el formulario sí", () => {
+    renderRoute("/contactame");
+
+    expect(
+      screen.getByText("addEventListener", { exact: false }).closest("[aria-hidden]")
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(
+      screen.getByLabelText(/_mensaje:/i).closest("[aria-hidden]")
+    ).toBeNull();
+  });
+
   test("los errores del formulario se asocian a su campo", () => {
     renderRoute("/contactame");
 

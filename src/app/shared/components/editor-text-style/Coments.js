@@ -51,14 +51,14 @@ export const ComentMultiple = ({ children }) => {
 
   return (
     <ComentMultipleStyle>
-      <span className="init-comment">{"/**"}</span>
+      <span className="init-comment" aria-hidden="true">{"/**"}</span>
       <div className="content">
-        <div className="section-asterisco">
+        <div className="section-asterisco" aria-hidden="true">
           <div>{insertarAsterisco()}</div>
         </div>
         <div className="text">{children}</div>
       </div>
-      <span className="last-comment">{"**/"}</span>
+      <span className="last-comment" aria-hidden="true">{"**/"}</span>
     </ComentMultipleStyle>
   );
 };
