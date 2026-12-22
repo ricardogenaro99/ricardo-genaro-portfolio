@@ -29,6 +29,7 @@ export const ComentMultipleStyle = styled.div`
       }
     }
     .text {
+      color: var(--secondary-color-silver);
       white-space: pre-wrap;
     }
   }

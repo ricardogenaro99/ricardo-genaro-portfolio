@@ -17,8 +17,8 @@ export const pathNameLink = [
         itemName: "experiencia_laboral",
         contentItem: [
           {
-            cargo: "TECH LEAD BACKEND DEVELOPER SPECIALIST",
-            empresa: "RIMAC SEGUROS Y REASEGUROS",
+            titulo: "TECH LEAD BACKEND DEVELOPER SPECIALIST",
+            entidad: "RIMAC SEGUROS Y REASEGUROS",
             periodo: "Enero 2025 - Presente",
             logros: [
               "Lidero equipos de ingeniería backend responsables de construir y mantener plataformas empresariales de alta disponibilidad.",
@@ -31,8 +31,8 @@ export const pathNameLink = [
             ],
           },
           {
-            cargo: "ANALISTA TÉCNICO BACKEND SSR",
-            empresa: "INDRA",
+            titulo: "ANALISTA TÉCNICO BACKEND SSR",
+            entidad: "INDRA",
             periodo: "Julio 2023 - Diciembre 2024",
             logros: [
               "Desarrollo de servicios backend utilizando Node.js, TypeScript y AWS (APIGW, EventBridge, SQS).",
@@ -42,8 +42,8 @@ export const pathNameLink = [
             ],
           },
           {
-            cargo: "ANALISTA DE INCIDENTES / FULLSTACK DEVELOPER",
-            empresa: "CHAZKI",
+            titulo: "ANALISTA DE INCIDENTES / FULLSTACK DEVELOPER",
+            entidad: "CHAZKI",
             periodo: "Mayo 2022 - Julio 2023",
             logros: [
               "Coordinación técnica del equipo de soporte y asignación de tareas (1 año liderando el frente operativo).",
@@ -53,8 +53,8 @@ export const pathNameLink = [
             ],
           },
           {
-            cargo: "ANALISTA PROGRAMADOR FULL STACK",
-            empresa: "ODYBANK",
+            titulo: "ANALISTA PROGRAMADOR FULL STACK",
+            entidad: "ODYBANK",
             periodo: "Octubre 2021 - Marzo 2022",
             logros: [
               "Desarrollo de aplicaciones para el sector financiero y pasarelas de pago (Cliente: UNIBANCA).",
@@ -68,8 +68,8 @@ export const pathNameLink = [
         itemName: "formación_academica",
         contentItem: [
           {
-            titulo:
-              "INGENIERÍA DE SISTEMAS - UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS",
+            titulo: "INGENIERÍA DE SISTEMAS",
+            entidad: "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS",
             cuerpo:
               "Bachiller en Ingeniería de Sistemas por la Universidad Nacional Mayor de San Marcos (UNMSM). Egresado de la carrera con conocimientos sólidos en gestión, diseño y desarrollo de sistemas de información.",
           },

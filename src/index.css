@@ -58,8 +58,6 @@
   --height-main: calc(100vh - var(--height-header) - var(--height-footer));
 
   --line-height-work-station: 28px;
-
-  --border-radius-card: 12px;
 }
 
 body {

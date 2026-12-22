@@ -38,6 +38,41 @@ describe("Sobre mí", () => {
     expect(indra.getByText("Julio 2023 - Diciembre 2024")).toBeInTheDocument();
   });
 
+  test("la formación usa la misma estructura que la experiencia", () => {
+    renderSobreMi("/sobre-mi/formacion-experiencia#formacion_academica");
+
+    const degree = screen.getByRole("heading", { level: 3 });
+    expect(degree.lastChild.textContent).toBe("INGENIERÍA DE SISTEMAS");
+    expect(
+      within(degree.parentElement).getByText(
+        "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS"
+      )
+    ).toHaveClass("entity");
+  });
+
+  test.each([
+    "/sobre-mi",
+    "/sobre-mi/formacion-experiencia#experiencia_laboral",
+    "/sobre-mi/formacion-experiencia#formacion_academica",
+    "/sobre-mi/aptitudes#creativo",
+    "/sobre-mi/aptitudes#analitico",
+  ])("%s muestra el contenido sin recuadro", (route) => {
+    renderSobreMi(route);
+
+    const content = screen.getByRole("heading", { level: 1 }).parentElement;
+    [content, ...content.querySelectorAll("section, div")].forEach(
+      (element) => {
+        const style = window.getComputedStyle(element);
+        expect(style.boxShadow).toMatch(/^$|none$/);
+        expect(["", "0px", "0"]).toContain(style.borderRadius);
+        expect(["", "none"]).toContain(style.borderTopStyle);
+        expect(["", "transparent", "rgba(0, 0, 0, 0)"]).toContain(
+          style.backgroundColor
+        );
+      }
+    );
+  });
+
   test.each([
     ["/sobre-mi/formacion-experiencia", [1, 2, 3, 3, 3, 3]],
     ["/sobre-mi/formacion-experiencia#formacion_academica", [1, 2, 3]],
@@ -46,7 +81,9 @@ describe("Sobre mí", () => {
     renderSobreMi(route);
 
     expect(
-      screen.getAllByRole("heading").map((heading) => Number(heading.tagName[1]))
+      screen
+        .getAllByRole("heading")
+        .map((heading) => Number(heading.tagName[1]))
     ).toEqual(levels);
   });
 });
