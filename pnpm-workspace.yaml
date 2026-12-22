@@ -1,0 +1,11 @@
+# pnpm 9 exige `packages`; Vercel puede arrancar con esa versión.
+packages:
+  - .
+
+# Dependencias autorizadas a ejecutar scripts de instalación.
+allowBuilds:
+  esbuild: true
+
+# La versión la fija `packageManager`; sin esto pnpm 12 añade al lockfile
+# un segundo documento YAML que pnpm 9 no sabe leer.
+pmOnFail: ignore

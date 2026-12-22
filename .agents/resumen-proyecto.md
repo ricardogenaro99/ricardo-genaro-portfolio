@@ -101,8 +101,8 @@ El proyecto sigue una arquitectura modular en el frontend:
 * `web-vitals`: Herramienta para medición de Core Web Vitals en producción.
 
 ### Configuración y Despliegue
-* **Comando de Desarrollo:** `npm run start`
-* **Comando de Producción:** `npm run build` (genera bundle estático optimizado en `build/`)
+* **Comando de Desarrollo:** `pnpm run start`
+* **Comando de Producción:** `pnpm run build` (genera bundle estático optimizado en `build/`)
 * **Hosting:** Despliegue estático continuo en Vercel.
 
 ---
