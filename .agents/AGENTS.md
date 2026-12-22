@@ -88,7 +88,7 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 * **Estado Inicial Correcto:** Inicializar el estado de React con el valor correcto desde el principio. No usar `useEffect` como parche para corregir un estado inicial incorrecto.
 
-* **Filtros de Proyectos:** Los filtros de tecnología se inicializan con `active: true` para que todos los proyectos se listen al entrar a `/proyectos`. Al desactivar todos los filtros, se muestran todos los proyectos.
+* **Filtros de Proyectos:** Los filtros de tecnología se inicializan sin selección (`active: false`) y se listan todos los proyectos. Al pulsar uno o varios, se muestran los proyectos que usan alguna de esas tecnologías.
 
 ### 3. Patrones de React a Aplicar
 

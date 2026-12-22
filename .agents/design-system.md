@@ -238,4 +238,4 @@ Antes de entregar cualquier código de UI, verificar:
 - [ ] Scroll reset funciona al cambiar de sección (no de hash)
 - [ ] Concordancia de nombres entre sidebar y pestañas (extensión `.md`, `.json`, `.js`)
 - [ ] `ModelContentSobreMi` filtra por hash activo correctamente
-- [ ] Filtros de proyectos inicializados como `active: true`
+- [ ] Filtros de proyectos inicializados sin selección (`active: false`)
