@@ -1,8 +1,11 @@
 import { Route, Routes } from "react-router-dom";
+import { usePageMeta } from "app/hooks/usePageMeta";
 import { Contactame, Error404, Hola, Proyectos, SobreMi } from "../../../pages";
 import { MainContainer } from "../styles/StyledComponents";
 
 const Main = () => {
+  usePageMeta();
+
   return (
     <MainContainer>
       <Routes>

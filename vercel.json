@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/sobre-mi", "destination": "/index.html" },
+    {
+      "source": "/sobre-mi/formacion-experiencia",
+      "destination": "/index.html"
+    },
+    { "source": "/sobre-mi/aptitudes", "destination": "/index.html" },
+    { "source": "/proyectos", "destination": "/index.html" },
+    { "source": "/contactame", "destination": "/index.html" }
+  ]
+}
