@@ -11,10 +11,10 @@
   /* --primary-color-blue-active: #011221; */
   --primary-color-blue-active: #01111ff3;
 
-  --secondary-color-gray: #607b96;
+  --secondary-color-gray: #7089a5;
   --secondary-color-gray-hover-item: #8da0b3;
   --secondary-color-green: #3c9d93;
-  --secondary-color-purple: #5b69d6;
+  --secondary-color-purple: #7582e8;
   --secondary-color-white: #e5e9f0;
   --secondary-color-yellow: #ffd900;
 
@@ -102,6 +102,19 @@ button {
 .disabled {
   opacity: 0.5;
   cursor: initial !important;
+}
+
+/* Oculto visualmente, disponible para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 ul {

@@ -1,0 +1,80 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import App from "../App";
+
+const renderRoute = (route) => {
+  window.history.pushState({}, "", route);
+  return render(<App />);
+};
+
+describe("Accesibilidad global", () => {
+  afterEach(() => {
+    window.history.pushState({}, "", "/");
+  });
+
+  test("el botón de menú anuncia su estado y controla la navegación", () => {
+    renderRoute("/");
+
+    // En escritorio el botón está oculto por CSS, por eso no se busca por rol
+    const button = screen.getByLabelText("Abrir menú");
+    expect(button).toHaveAttribute("type", "button");
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(
+      document.getElementById(button.getAttribute("aria-controls")).tagName
+    ).toBe("NAV");
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-label", "Cerrar menú");
+    expect(button).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(screen.getByText("_proyectos"));
+    expect(button).toHaveAttribute("aria-label", "Abrir menú");
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("los enlaces sociales del pie tienen nombre accesible", () => {
+    renderRoute("/");
+
+    ["LinkedIn", "Instagram", "GitHub @ricardogenaro99"].forEach((name) => {
+      const link = screen.getByRole("link", { name });
+      expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    });
+  });
+
+  test.each([
+    ["/", "Ricardo Genaro"],
+    ["/sobre-mi", "Sobre mí"],
+    ["/sobre-mi/formacion-experiencia", "Formación y experiencia"],
+    ["/sobre-mi/aptitudes", "Aptitudes"],
+    ["/sobre-mi/no-existe", "Seleccione un archivo."],
+    ["/proyectos", "Proyectos"],
+    ["/contactame", "Contáctame"],
+    ["/no-existe", "Error 404, página no encontrada"],
+  ])("%s tiene un único h1", (route, name) => {
+    renderRoute(route);
+
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(name);
+  });
+
+  test("los errores del formulario se asocian a su campo", () => {
+    renderRoute("/contactame");
+
+    const fields = [/_nombre:/i, /_email:/i, /_mensaje:/i].map((label) =>
+      screen.getByLabelText(label)
+    );
+    fields.forEach((field) =>
+      expect(field).not.toHaveAttribute("aria-describedby")
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "enviar-mensaje" }));
+
+    const errorIds = fields.map((field) =>
+      field.getAttribute("aria-describedby")
+    );
+    expect(new Set(errorIds).size).toBe(3);
+    errorIds.forEach((id) =>
+      expect(document.getElementById(id)).toHaveAttribute("role", "alert")
+    );
+  });
+});

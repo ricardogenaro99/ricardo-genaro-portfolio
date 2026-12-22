@@ -447,7 +447,7 @@ export const CardMetaFeatured = styled.span`
 `;
 
 export const CardMetaSeparator = styled.span`
-  color: #607b96;
+  color: var(--secondary-color-gray);
 `;
 
 export const CardTitle = styled.h3`
