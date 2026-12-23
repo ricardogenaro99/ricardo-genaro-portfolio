@@ -1,5 +1,5 @@
 import React from "react";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 import { SiMarkdown, SiJson, SiJavascript } from "react-icons/si";
 
@@ -24,17 +24,13 @@ const TabBarContainer = styled.div`
   }
 `;
 
-const TabItem = styled(Link)`
+const tabFrame = css`
   display: flex;
   align-items: center;
-  padding: 0 16px;
   height: 100%;
   border-right: 1px solid var(--lines-color);
   background: ${(props) => (props.$active ? "var(--primary-color-blue-active)" : "transparent")};
   color: ${(props) => (props.$active ? "var(--secondary-color-white)" : "var(--secondary-color-gray)")};
-  font-family: "Fira Code", monospace;
-  font-size: 12px;
-  text-decoration: none;
   border-bottom: 1px solid ${(props) => (props.$active ? "var(--accent-color-orange)" : "transparent")};
   transition: background 0.15s ease, color 0.15s ease;
 
@@ -42,11 +38,58 @@ const TabItem = styled(Link)`
     background: var(--primary-color-blue-active);
     color: var(--secondary-color-white);
   }
+`;
+
+const tabLabel = css`
+  padding: 0 16px;
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+  text-decoration: none;
 
   .file-icon {
     margin-right: 8px;
     display: flex;
     align-items: center;
+  }
+`;
+
+const TabItem = styled(Link)`
+  ${tabFrame}
+  ${tabLabel}
+`;
+
+/* Pestaña que se puede cerrar: el marco abarca el enlace y la × */
+const ClosableTab = styled.div`
+  ${tabFrame}
+`;
+
+const ClosableTabLink = styled(Link)`
+  ${tabLabel}
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-right: 4px;
+  color: inherit;
+`;
+
+const CloseLink = styled(Link)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 100%;
+  margin-right: 4px;
+  color: var(--secondary-color-gray);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--secondary-color-white);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color-orange);
+    outline-offset: -2px;
   }
 `;
 
@@ -74,15 +117,31 @@ const EditorTabBar = ({ tabs = [] }) => {
         const isActive = tab === activeTab;
         const destination = tab.hash ? `${tab.path}${tab.hash}` : tab.path;
 
-        return (
+        const current = isActive ? "page" : undefined;
+        const label = (
+          <>
+            <span className="file-icon">{getFileIcon(tab.name)}</span>
+            <span>{tab.name}</span>
+          </>
+        );
+
+        return tab.closeTo ? (
+          <ClosableTab key={i} $active={isActive}>
+            <ClosableTabLink to={destination} aria-current={current}>
+              {label}
+            </ClosableTabLink>
+            <CloseLink to={tab.closeTo} aria-label={`Cerrar ${tab.name}`}>
+              ×
+            </CloseLink>
+          </ClosableTab>
+        ) : (
           <TabItem
             key={i}
             to={destination}
             $active={isActive}
-            aria-current={isActive ? "page" : undefined}
+            aria-current={current}
           >
-            <span className="file-icon">{getFileIcon(tab.name)}</span>
-            <span>{tab.name}</span>
+            {label}
           </TabItem>
         );
       })}

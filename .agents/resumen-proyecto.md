@@ -8,7 +8,7 @@ Este análisis se realizó mediante una inspección a fondo de la estructura loc
 ---
 
 ## Resumen Ejecutivo
-El proyecto `ricardo-genaro-portfolio` es la aplicación web personal de Ricardo Genaro (Líder Técnico y Especialista en Desarrollo Backend). Funciona como su portafolio profesional interactivo, diseñado bajo una estética **inmersiva de IDE / editor de código** (Dark Mode OLED), simulando la experiencia de VS Code con fuentes monoespaciadas (`Fira Code`), barra de pestañas de archivos, explorador de directorios lateral y numeración de líneas de código. El sitio sirve para presentar su perfil, experiencia laboral, habilidades técnicas, proyectos desarrollados y canales de contacto a reclutadores y stakeholders del sector de software.
+El proyecto `ricardo-genaro-portfolio` es la aplicación web personal de Ricardo Genaro (Tech Lead Backend). Funciona como su portafolio profesional interactivo, diseñado bajo una estética **inmersiva de IDE / editor de código** (Dark Mode OLED), simulando la experiencia de VS Code con fuentes monoespaciadas (`Fira Code`), barra de pestañas de archivos, explorador de directorios lateral y numeración de líneas de código. El sitio sirve para presentar su perfil, experiencia laboral, habilidades técnicas, proyectos desarrollados y canales de contacto a reclutadores y stakeholders del sector de software.
 
 ---
 
@@ -18,7 +18,7 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
 
 1. **Página de Inicio (Hero - `/`):**
    * Saludo de bienvenida con estilo de consola animada.
-   * Declaración de su rol principal (*Tech Lead Backend Developer Specialist*).
+   * Declaración de su rol principal (*Tech Lead Backend*).
    * Enlace directo a su perfil de GitHub y acceso a su portafolio.
 
 2. **Sobre Mí (`/sobre-mi`):**
@@ -34,7 +34,7 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
    * Buscador interactivo con filtros de tecnologías (solo se ofrecen los que usa al menos un proyecto).
    * **Se entra sin filtros seleccionados**, con todos los proyectos a la vista; pulsar una tecnología muestra solo los que la usan.
    * Al activar/desactivar filtros, la galería se recalcula en tiempo real.
-   * Lista abierta con números de línea (`CardProyecto`): los destacados con captura y el resto en filas de texto. El detalle muestra rol, tipo y tecnologías.
+   * Lista abierta con números de línea (`CardProyecto`): los destacados con captura y el resto en filas de texto. Cada proyecto se abre como archivo en `/proyectos/<slug>` (`ProjectFile`), con resumen, recorrido, decisiones, tecnologías y captura.
    * Iconos de tecnología renderizados con el componente centralizado `TechIcon`, mapeando strings a SVG de `react-icons`.
    * Enlaces directos a demos en producción y repositorios.
 
@@ -122,7 +122,9 @@ src/
 │   │   │       └── SobreMiFormacionExperiencia.js
 │   │   ├── proyectos/
 │   │   │   └── components/
-│   │   │       ├── CardProyecto.js          # Tarjeta de proyecto (React.memo)
+│   │   │       ├── CardProyecto.js          # Fila de proyecto (React.memo)
+│   │   │       ├── ProjectFile.js           # Archivo de un proyecto (/proyectos/<slug>)
+│   │   │       ├── ProjectFilesTree.js      # Árbol de archivos en el panel lateral
 │   │   │       └── ItemCheckSpanDefault.js  # Filtro de tecnología en sidebar
 │   │   └── contactame/
 │   ├── hooks/                # useForm, usePageMeta

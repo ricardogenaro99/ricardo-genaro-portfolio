@@ -1,3 +1,4 @@
+import { RiExternalLinkFill } from "react-icons/ri";
 import { Nav, NavLinkStyle } from "../styles/StyledComponents";
 import NavLinkComponent from "./NavLinkComponent";
 import { URL_GENARO_SPACE } from "app/shared/utils/globalConsts";
@@ -19,22 +20,24 @@ const Navbar = ({ watchMenu, clickItemMenu }) => {
           path="/proyectos"
           name="_proyectos"
         />
+        <NavLinkComponent
+          clickItemMenu={clickItemMenu}
+          path="/contactame"
+          name="_contactame"
+        />
+      </section>
+      <section>
         <NavLinkStyle
           as="a"
           href={URL_GENARO_SPACE}
           target="_blank"
           rel="noopener noreferrer"
           onClick={clickItemMenu}
+          aria-label="_blog (se abre en una pestaña nueva)"
         >
           _blog
+          <RiExternalLinkFill size={15} aria-hidden="true" />
         </NavLinkStyle>
-      </section>
-      <section>
-        <NavLinkComponent
-          clickItemMenu={clickItemMenu}
-          path="/contactame"
-          name="_contactame"
-        />
       </section>
     </Nav>
   );

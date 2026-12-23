@@ -125,7 +125,7 @@ grid-template-columns: 1fr;
 
 Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 
-- **Props:** `tabs: Array<{ name: string, path: string, hash?: string }>`
+- **Props:** `tabs: Array<{ name: string, path: string, hash?: string, closeTo?: string }>`. Con `closeTo`, la pestaña lleva una "×" que navega a esa ruta (solo Proyectos).
 - **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` **y** (si existe `tab.hash`) `location.hash === tab.hash`.
 - **Navegación:** Al hacer clic, navega a `tab.path + tab.hash` (o solo `tab.path` si no hay hash).
 - **Iconos de archivo:** Se asignan según la extensión del nombre del archivo:
@@ -180,14 +180,28 @@ Renderizador dinámico de contenido para las sub-secciones de Sobre Mí.
 
 Fila de proyecto (en `React.memo`). Los destacados muestran captura a un lado; el resto, solo texto. Las tecnologías van como texto y las acciones como enlaces subrayados.
 
+"Ver detalles" y el clic en la fila abren el archivo del proyecto (`/proyectos/<slug>`).
+
 Los filtros están en el panel lateral en escritorio y en la fila superior por debajo de `830px`, nunca en ambos a la vez.
+
+### ProjectFile (`src/app/components/proyectos/components/ProjectFile.js`)
+
+Detalle de un proyecto como archivo `.md` del editor, con dirección propia y pestaña junto a `proyectos.json`. No hay modal.
+
+- **Orden:** nombre, tipo · rol · año, resumen, recorrido, decisiones, tecnologías, enlaces, captura completa (si el proyecto tiene pantalla) y navegación al siguiente.
+- **Recorrido (`flow`):** pasos con línea superior gris y flecha naranja; se apila en `≤ laptopS`. Es el único momento visual del archivo, junto con la captura.
+- **Sin relleno:** si un proyecto no tiene `flow` ni `decisions`, esas secciones no aparecen.
+- **Contenido:** solo datos comprobados en el código del proyecto. El detalle debe añadir algo que la lista no dice.
+- **Barra lateral:** `ProjectFilesTree` sustituye a los filtros mientras hay un archivo abierto.
+
+> Al añadir un proyecto hay que actualizar `PROJECTS`, `vercel.json` y `public/sitemap.xml`; un test comprueba que coincidan.
 
 ---
 
 ## Patrones de Scroll
 
 ### Scroll Reset por Ruta
-Todas las páginas principales (`SobreMi`, `Proyectos`, `Contactame`) implementan este patrón:
+`SobreMi` y `Contactame` implementan este patrón:
 ```jsx
 const scrollRef = useRef(null);
 useEffect(() => {
@@ -197,6 +211,8 @@ useEffect(() => {
 }, [location.pathname]); // Solo pathname, nunca hash
 ```
 > **Crítico:** La dependencia es `location.pathname`, **no** `location.hash`. Esto permite que la navegación por hash (anchors) funcione sin resetear el scroll.
+
+`Proyectos` abre cada archivo arriba y, al volver, devuelve la lista a su posición, con sus filtros y el foco en el proyecto de origen.
 
 ---
 

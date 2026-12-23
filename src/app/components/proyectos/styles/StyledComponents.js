@@ -1,25 +1,5 @@
-import styled, { css, keyframes } from "styled-components";
+import styled, { css } from "styled-components";
 import { device } from "app/shared/styles/Breakpoints";
-
-const modalFadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
-
-const modalSlideUp = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-`;
 
 /* La página se compone sobre la cuadrícula de líneas del editor: los altos y
    separaciones son múltiplos de una línea para cuadrar con la numeración */
@@ -37,8 +17,11 @@ export const WorkspaceHeader = styled.header`
   column-gap: 16px;
 `;
 
+/* Recibe el foco por código al navegar, nunca con Tab: no necesita anillo */
 export const WorkspaceTitle = styled.h1`
   color: var(--secondary-color-white);
+  overflow-wrap: anywhere;
+  outline: none;
 
   && {
     font-size: var(--size-subheadline);
@@ -298,145 +281,143 @@ export const SectionExplorerProyectos = styled.div`
   }
 `;
 
-/* Modal de Detalles del Proyecto */
-export const ModalBackdrop = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(1, 8, 14, 0.88);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overscroll-behavior: contain;
-  animation: ${modalFadeIn} 0.18s ease-out;
-
-  @media ${device.mobileL} {
-    padding: 12px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+/* Archivo de un proyecto */
+export const ProjectFileContainer = styled.article`
+  max-width: 800px;
 `;
 
-export const ModalDialog = styled.div`
-  width: 100%;
-  max-width: 780px;
-  max-height: 90vh;
-  max-height: 90dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--lines-color);
-  background: var(--primary-color-blue);
-  animation: ${modalSlideUp} 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+export const FileSummary = styled(ProjectDescription)`
+  margin-top: ${line(1)};
 `;
 
-export const ModalTopBar = styled.div`
-  height: 44px;
-  padding-left: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--lines-color);
-  flex-shrink: 0;
-
-  @media ${device.mobileL} {
-    padding-left: 16px;
-  }
+export const FileSection = styled.section`
+  margin-top: ${line(1)};
 `;
 
-export const ModalPath = styled.span`
-  font-size: var(--size-code);
-  color: var(--secondary-color-gray);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`;
+const flowGap = "40px";
 
-export const ModalCloseButton = styled.button`
-  width: 44px;
-  height: 100%;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: var(--secondary-color-gray);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: var(--secondary-color-white);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-color-orange);
-    outline-offset: -2px;
-  }
-`;
-
-export const ModalScrollBody = styled.div`
-  padding: 24px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  outline: none;
-  line-height: var(--line-height-work-station);
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-color-orange);
-    outline-offset: -2px;
-  }
-
-  @media ${device.mobileL} {
-    padding: 16px;
-  }
-`;
-
-export const ModalMedia = styled.div`
-  /* Altura definida: con aspect-ratio + max-height, Safari desborda la imagen (height: 100%). */
-  height: min(340px, 52vw);
-  width: 100%;
-  margin-bottom: 24px;
-`;
-
-export const ModalTitle = styled.h2`
-  color: var(--secondary-color-white);
-  font-size: var(--size-title);
-  overflow-wrap: anywhere;
-`;
-
-export const ModalDescription = styled.p`
-  color: var(--secondary-color-silver);
-`;
-
-export const ModalData = styled.dl`
+/* Las filas compartidas mantienen los detalles a la misma altura aunque un
+   nombre ocupe dos líneas */
+export const FlowSteps = styled.ol`
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 16px;
-  margin: 24px 0 12px;
-  font-size: var(--size-code);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: ${flowGap};
+  margin-top: ${line(1)};
+  list-style: none;
 
-  dt {
+  li {
+    position: relative;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    border-top: 1px solid var(--secondary-color-gray);
+    /* El borde no debe desplazar las líneas */
+    margin-top: -1px;
+  }
+
+  strong {
+    color: var(--secondary-color-white);
+    font-weight: 600;
+  }
+
+  li > span {
     color: var(--secondary-color-gray);
+    font-size: var(--size-code);
   }
 
-  dd {
-    color: var(--secondary-color-silver);
-  }
+  /* Con el panel lateral abierto no caben cuatro pasos en fila */
+  @media ${device.laptopS} {
+    display: block;
 
-  @media ${device.mobileL} {
-    grid-template-columns: minmax(0, 1fr);
-
-    dd {
-      margin-bottom: 8px;
+    li {
+      display: block;
     }
+
+    strong,
+    li > span {
+      display: block;
+    }
+  }
+`;
+
+export const FlowArrow = styled.span`
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: ${flowGap};
+  text-align: center;
+
+  &&& {
+    color: var(--accent-color-orange);
+    font-size: var(--size-body);
+  }
+
+  &::before {
+    content: "→";
+  }
+
+  @media ${device.laptopS} {
+    position: static;
+    width: auto;
+    text-align: left;
+
+    &::before {
+      content: "↓";
+    }
+  }
+`;
+
+export const Decision = styled.p`
+  color: var(--secondary-color-silver);
+
+  & + & {
+    margin-top: ${line(1)};
+  }
+
+  strong {
+    color: var(--secondary-color-white);
+    font-weight: 600;
+  }
+`;
+
+export const ProjectScreenshot = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: ${line(1)};
+  border: 1px solid var(--lines-color);
+`;
+
+export const FileFooter = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 24px;
+  margin-top: ${line(1)};
+
+  /* El subrayado continúa bajo el espacio que separa la flecha */
+  a {
+    white-space: pre;
+  }
+
+  a > span {
+    font-size: inherit;
+  }
+`;
+
+/* Sustituye a la barra de pestañas donde esta se oculta */
+export const BackLink = styled(ProjectAction)`
+  display: none;
+
+  @media ${device.tabletM} {
+    display: inline-flex;
+    min-height: ${line(2)};
+    white-space: pre;
+  }
+
+  > span {
+    font-size: inherit;
   }
 `;

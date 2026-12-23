@@ -1,15 +1,16 @@
 import { useEffect } from "react";
 import { matchPath, useLocation } from "react-router-dom";
+import { PROJECTS } from "app/shared/utils/globalConsts";
 
 export const SITE_URL = "https://ricardo-genaro-portfolio.vercel.app";
 
-// Al añadir una ruta aquí, actualizar también vercel.json y public/sitemap.xml
+// Al añadir una ruta aquí o un proyecto a PROJECTS, actualizar también vercel.json y public/sitemap.xml
 export const PAGES_META = [
   {
     path: "/",
-    title: "Ricardo Genaro | Tech Lead Backend Developer Specialist",
+    title: "Ricardo Genaro | Tech Lead Backend",
     description:
-      "Portafolio profesional de Genaro Choquehuanca Palli (Ricardo Genaro), Tech Lead Backend Developer Specialist. Experiencia en arquitecturas de microservicios, AWS CDK, Node.js, Spring Boot y resiliencia.",
+      "Portafolio profesional de Genaro Choquehuanca Palli (Ricardo Genaro), Tech Lead Backend. Experiencia en arquitecturas de microservicios, AWS CDK, Node.js, Spring Boot y resiliencia.",
   },
   {
     path: "/sobre-mi",
@@ -35,11 +36,16 @@ export const PAGES_META = [
     description:
       "Proyectos de Ricardo Genaro: _genaro_space, _quena, _workfast y más, con su rol, arquitectura, tecnologías y enlaces a las demos.",
   },
+  ...PROJECTS.map(({ name, slug, summary }) => ({
+    path: `/proyectos/${slug}`,
+    title: `${name} | Proyectos de Ricardo Genaro`,
+    description: summary,
+  })),
   {
     path: "/contactame",
     title: "Contáctame | Ricardo Genaro",
     description:
-      "Contacta con Ricardo Genaro, Tech Lead Backend Developer Specialist, mediante el formulario, por correo, WhatsApp, LinkedIn o Instagram.",
+      "Contacta con Ricardo Genaro, Tech Lead Backend, mediante el formulario, por correo, WhatsApp, LinkedIn o Instagram.",
   },
 ];
 

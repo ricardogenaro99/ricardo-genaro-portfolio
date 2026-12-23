@@ -31,6 +31,25 @@ describe("Accesibilidad global", () => {
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("la navegación agrupa las secciones propias y deja el blog, externo, al final", () => {
+    renderRoute("/");
+
+    const nav = document.getElementById("menu-principal");
+    expect(
+      [...nav.children].map((section) =>
+        [...section.querySelectorAll("a")].map((link) => link.textContent)
+      )
+    ).toEqual([["_hola", "_sobre_mi", "_proyectos", "_contactame"], ["_blog"]]);
+
+    const blog = screen.getByRole("link", {
+      name: "_blog (se abre en una pestaña nueva)",
+    });
+    expect(blog).toHaveAttribute("href", "https://genaro-space.vercel.app/");
+    expect(blog).toHaveAttribute("target", "_blank");
+    expect(blog).toHaveAttribute("rel", "noopener noreferrer");
+    expect(blog.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
+
   test("los enlaces sociales del pie tienen nombre accesible", () => {
     renderRoute("/");
 
@@ -47,6 +66,8 @@ describe("Accesibilidad global", () => {
     ["/sobre-mi/aptitudes", "Stack"],
     ["/sobre-mi/no-existe", "Seleccione un archivo."],
     ["/proyectos", "Proyectos"],
+    ["/proyectos/quena", "_quena"],
+    ["/proyectos/no-existe", "Error 404, página no encontrada"],
     ["/contactame", "Contáctame"],
     ["/no-existe", "Error 404, página no encontrada"],
   ])("%s tiene un único h1", (route, name) => {

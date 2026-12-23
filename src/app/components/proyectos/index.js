@@ -1,6 +1,7 @@
 import CardProyecto from "./components/CardProyecto";
 import ItemCheckSpanDefault from "./components/ItemCheckSpanDefault";
-import ProjectDetailModal from "./components/ProjectDetailModal";
+import ProjectFile from "./components/ProjectFile";
+import ProjectFilesTree from "./components/ProjectFilesTree";
 import {
   ContainerProyectos,
   EmptyProjectsState,
@@ -22,7 +23,8 @@ export {
   EmptyProjectsState,
   FiltersPanel,
   ItemCheckSpanDefault,
-  ProjectDetailModal,
+  ProjectFile,
+  ProjectFilesTree,
   ProjectsSection,
   QuickFilterButton,
   QuickFiltersBar,

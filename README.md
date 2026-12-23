@@ -1,6 +1,6 @@
 # [Ricardo Genaro - Portafolio Profesional](https://ricardo-genaro-portfolio.vercel.app/)
 
-¡Hola! Bienvenido(a) a mi portafolio profesional. Soy **Líder Técnico y Especialista en Desarrollo Backend** con más de 5 años de experiencia diseñando e implementando soluciones altamente escalables, robustas y de alta disponibilidad para sectores de alta exigencia como Seguros y Banca/Fintech.
+¡Hola! Bienvenido(a) a mi portafolio profesional. Soy **Tech Lead Backend** con más de 5 años de experiencia diseñando e implementando soluciones altamente escalables, robustas y de alta disponibilidad para sectores de alta exigencia como Seguros y Banca/Fintech.
 
 ![Logo/Avatar](public/avatar192.png)
 
@@ -10,7 +10,7 @@
 
 Soy Bachiller en **Ingeniería de Sistemas** por la **Universidad Nacional Mayor de San Marcos (UNMSM)**. Me especializo en el diseño de arquitecturas de microservicios, infraestructura como código (IaC), resiliencia de sistemas distribuídos, y automatización de procesos de negocio (BPM).
 
-Actualmente me desempeño como **Tech Lead Backend Developer Specialist** en **Rimac Seguros y Reaseguros**, guiando equipos de desarrollo en la adopción de buenas prácticas de ingeniería de software, resiliencia (Circuit Breaker, Fallbacks), metodologías ágiles (Scrum) y optimizaciones de entrega con herramientas de Inteligencia Artificial.
+Actualmente me desempeño como **Tech Lead Backend** en **Rimac Seguros y Reaseguros**, guiando equipos de desarrollo en la adopción de buenas prácticas de ingeniería de software, resiliencia (Circuit Breaker, Fallbacks), metodologías ágiles (Scrum) y optimizaciones de entrega con herramientas de Inteligencia Artificial.
 
 ---
 
@@ -29,7 +29,7 @@ Actualmente me desempeño como **Tech Lead Backend Developer Specialist** en **R
 
 ## 💼 Experiencia Destacada
 
-1. **Rimac Seguros y Reaseguros** (Ene 2025 - Presente) | _Tech Lead Backend Developer Specialist_
+1. **Rimac Seguros y Reaseguros** (Ene 2025 - Presente) | _Tech Lead Backend_
    - Definición de arquitectura técnica y microservicios con AWS CDK (EKS, Step Functions).
    - Automatización y optimización de flujos con Camunda.
    - Liderazgo técnico, estimación y planificación ágil del time-to-market.

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { act, render } from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router-dom";
+import { PROJECTS } from "app/shared/utils/globalConsts";
 import { PAGES_META, SITE_URL, usePageMeta } from "./usePageMeta";
 
 let navigate;
@@ -55,7 +56,7 @@ describe("usePageMeta", () => {
     expect(getCanonical()).toBe(`${SITE_URL}/sobre-mi`);
   });
 
-  test.each(["/no-existe", "/sobre-mi/no-existe"])(
+  test.each(["/no-existe", "/sobre-mi/no-existe", "/proyectos/no-existe"])(
     "%s aplica noindex y lo retira al salir",
     (route) => {
       renderAt(route);
@@ -73,6 +74,27 @@ describe("usePageMeta", () => {
       ).toHaveLength(1);
     }
   );
+
+  test("cada proyecto tiene su propia ruta, título y descripción", () => {
+    expect(
+      PAGES_META.filter(({ path }) => path.startsWith("/proyectos/"))
+    ).toEqual(
+      PROJECTS.map(({ name, slug, summary }) => ({
+        path: `/proyectos/${slug}`,
+        title: `${name} | Proyectos de Ricardo Genaro`,
+        description: summary,
+      }))
+    );
+    expect(PROJECTS.map(({ slug }) => slug)).toEqual([
+      "kinpet",
+      "quena",
+      "genaro-space",
+      "aws-cdk-nestjs",
+      "scaffolder",
+      "workfast",
+      "inicip",
+    ]);
+  });
 
   test("vercel.json y sitemap.xml cubren exactamente las rutas conocidas", () => {
     const paths = PAGES_META.map(({ path }) => path);

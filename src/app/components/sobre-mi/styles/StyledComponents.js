@@ -47,6 +47,9 @@ export const SectionExplorerSobreMi = styled.div`
         color: var(--secondary-color-gray-hover-item);
       }
     }
+    a[aria-current="page"] {
+      color: var(--secondary-color-white);
+    }
   }
 `;
 
