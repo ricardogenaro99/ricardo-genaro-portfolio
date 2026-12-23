@@ -78,12 +78,14 @@ const ProjectFile = ({ project, titleRef }) => {
         </ProjectActions>
       </FileSection>
 
-      <ProjectScreenshot
-        src={project.linkImage}
-        alt={alt}
-        width={image.width}
-        height={image.height}
-      />
+      {project.linkImage ? (
+        <ProjectScreenshot
+          src={project.linkImage}
+          alt={alt}
+          width={image.width}
+          height={image.height}
+        />
+      ) : null}
 
       <FileFooter aria-label="Navegación entre proyectos">
         <ProjectAction as={Link} to="/proyectos">

@@ -1,6 +1,5 @@
 import { memo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { inProcessImage } from "app/assets/proyectos";
 import { ImageWithSkeleton } from "app/shared/components";
 import { getProjectPath, getTechNames } from "../util";
 import {
@@ -16,7 +15,7 @@ import {
 } from "../styles/StyledComponents";
 import ProjectLinks from "./ProjectLinks";
 
-const CardProyecto = memo(({ project, featured = false }) => {
+const CardProyecto = memo(({ project, featured, imageLoading }) => {
   const navigate = useNavigate();
   const path = getProjectPath(project);
 
@@ -46,12 +45,12 @@ const CardProyecto = memo(({ project, featured = false }) => {
 
   return (
     <ProjectRow onClick={handleRowClick}>
-      {featured ? (
+      {featured && project.linkImage ? (
         <ProjectMedia>
           <ImageWithSkeleton
-            src={project.linkImage || inProcessImage}
+            src={project.linkImage}
             alt={project.alt || project.name}
-            loading="eager"
+            loading={imageLoading}
           />
         </ProjectMedia>
       ) : null}

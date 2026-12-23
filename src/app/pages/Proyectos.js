@@ -44,6 +44,9 @@ const SHORT_FILTER_LABELS = {
   aws: "AWS",
 };
 
+// Destacados cuya captura entra en la primera pantalla de escritorio
+const FIRST_SCREEN_PROJECTS = 2;
+
 // Solo se ofrecen filtros que devuelven al menos un proyecto
 const AVAILABLE_FILTERS = ICONS_TECH.filter(
   (tech) =>
@@ -279,11 +282,14 @@ const Proyectos = () => {
                   {featuredProjects.length > 0 ? (
                     <ProjectsSection>
                       <SectionHeading>{featuredHeading}</SectionHeading>
-                      {featuredProjects.map((project) => (
+                      {featuredProjects.map((project, i) => (
                         <CardProyecto
                           key={project.id}
                           project={project}
                           featured
+                          imageLoading={
+                            i < FIRST_SCREEN_PROJECTS ? "eager" : "lazy"
+                          }
                         />
                       ))}
                     </ProjectsSection>

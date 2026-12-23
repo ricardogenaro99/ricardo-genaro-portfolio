@@ -50,13 +50,19 @@ describe("Proyectos page", () => {
     vi.restoreAllMocks();
   });
 
-  test("solo los proyectos destacados muestran captura, y la cargan de inmediato", () => {
+  test("solo los proyectos destacados muestran captura, y solo cargan de inmediato las de la primera pantalla", () => {
     const { container } = renderProyectos();
 
     const images = [...container.querySelectorAll("img")];
-    expect(images.map((image) => image.getAttribute("loading"))).toEqual([
-      "eager",
-      "eager",
+    expect(
+      images.map((image) => [
+        image.closest("article").querySelector("h3").textContent,
+        image.getAttribute("loading"),
+      ])
+    ).toEqual([
+      ["_kinpet", "eager"],
+      ["_quena", "eager"],
+      ["_genaro_space", "lazy"],
     ]);
   });
 
@@ -67,7 +73,7 @@ describe("Proyectos page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Proyectos" })
     ).toBeInTheDocument();
-    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
+    expect(screen.getByText("7 de 7 proyectos")).toBeInTheDocument();
 
     expect(
       screen.getByRole("heading", { name: "// proyectos destacados" })
@@ -77,23 +83,23 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("heading", { name: "_genaro_space" })
-    ).toBeInTheDocument();
+      [...container.querySelectorAll("article h3")].map(
+        (heading) => heading.textContent
+      )
+    ).toEqual([
+      "_kinpet",
+      "_quena",
+      "_genaro_space",
+      "_aws-cdk-nestjs",
+      "_scaffolder",
+      "_workfast",
+      "_inicip",
+    ]);
     expect(
       screen
         .getByRole("img", { name: /^Portada de genaro-space/ })
         .getAttribute("src")
     ).toContain("genaro-space-home.webp");
-    expect(screen.getByRole("heading", { name: "_quena" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_workfast" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_todo-app" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "_inicip" })
-    ).toBeInTheDocument();
 
     // Sin badges/chrome falso tipo macOS o overlay viejo
     expect(screen.queryByText("FEATURED")).toBeNull();
@@ -103,15 +109,39 @@ describe("Proyectos page", () => {
     // Sin etiqueta "Destacado" y con todas las tecnologías como texto
     expect(screen.queryByText("Destacado")).toBeNull();
     expect(
-      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Vercel")
-    ).toBeInTheDocument();
+      PROJECTS.map(({ name }) => {
+        const row = screen.getByRole("heading", { name }).closest("article");
+        const tech = [...row.querySelectorAll("p")].pop();
+        return [name, tech.textContent];
+      })
+    ).toEqual([
+      [
+        "_kinpet",
+        "Next.js, React, TypeScript, PostgreSQL (Neon), Prisma, Tailwind CSS, Playwright, Vercel",
+      ],
+      [
+        "_quena",
+        "React, Node JS, TypeScript, Hono v4, PostgreSQL (Neon), Prisma, Zod, Turborepo, Playwright, Vercel",
+      ],
+      [
+        "_genaro_space",
+        "Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Pagefind, Vercel",
+      ],
+      [
+        "_aws-cdk-nestjs",
+        "Amazon Web Services, AWS CDK, NestJS, TypeScript, Node JS, DynamoDB",
+      ],
+      ["_scaffolder", "Node JS, TypeScript, Commander, Zod, Vitest"],
+      [
+        "_workfast",
+        "React, Node JS, Express, MongoDB, Firebase, Stripe, Material UI",
+      ],
+      ["_inicip", "React, WordPress (API REST), styled-components"],
+    ]);
 
     // Sin scrollbars internos en las tarjetas de proyecto
     const paragraphs = container.querySelectorAll("article p");
-    expect(paragraphs.length).toBeGreaterThanOrEqual(5);
+    expect(paragraphs.length).toBeGreaterThanOrEqual(7);
     paragraphs.forEach((paragraph) => {
       const style = window.getComputedStyle(paragraph);
       expect(["auto", "scroll", "hidden"]).not.toContain(style.overflowY);
@@ -127,17 +157,29 @@ describe("Proyectos page", () => {
     [
       "_workfast",
       [
+        ["ver-landing", "https://workfast-landing.vercel.app/"],
         ["ver-postulante", "https://workfast-postulate.vercel.app/"],
         ["ver-reclutador", "https://workfast-recruiter.vercel.app/"],
       ],
     ],
+    ["_kinpet", [["ver-sitio", "https://kinpet.vercel.app"]]],
     [
-      "_todo-app",
+      "_aws-cdk-nestjs",
       [
         [
-          "ver-proyecto",
-          "https://todo-app-challenge-ricardogenaro.vercel.app/",
+          "ver-repo",
+          "https://github.com/ricardogenaro99/aws-cdk-nestjs-archetype-template",
         ],
+      ],
+    ],
+    [
+      "_scaffolder",
+      [
+        [
+          "ver-npm",
+          "https://www.npmjs.com/package/@ricardogenaro99/scaffolder",
+        ],
+        ["ver-repo", "https://github.com/ricardogenaro99/cli-scaffolder"],
       ],
     ],
     ["_inicip", []],
@@ -162,7 +204,7 @@ describe("Proyectos page", () => {
     const names = [
       ...document.querySelectorAll("article button, article a"),
     ].map((action) => action.getAttribute("aria-label"));
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(16);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -187,7 +229,7 @@ describe("Proyectos page", () => {
     expect(getQuickBar()).toHaveAttribute("role", "group");
     expect(getQuickBar()).not.toBeVisible();
     expect(screen.queryByRole("group")).toBeNull();
-    expect(screen.getAllByRole("checkbox")).toHaveLength(4);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(5);
   });
 
   test("los filtros arrancan sin selección, muestran solo lo elegido y se sincronizan con el panel lateral", () => {
@@ -206,29 +248,27 @@ describe("Proyectos page", () => {
       screen.queryByRole("button", { name: "Restablecer" });
     const queryQuickReset = () => quickScope.queryByText("Restablecer");
 
-    // Entrada: ninguno seleccionado y los 5 proyectos visibles
+    // Entrada: ninguno seleccionado y los 7 proyectos visibles
     quickScope
       .getAllByRole("button", { hidden: true })
       .forEach((chip) => expect(chip).toHaveAttribute("aria-pressed", "false"));
     screen
       .getAllByRole("checkbox")
       .forEach((checkbox) => expect(checkbox).not.toBeChecked());
-    expect(getProjects()).toHaveLength(5);
-    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
+    expect(getProjects()).toHaveLength(7);
+    expect(screen.getByText("7 de 7 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
 
     // Uno: solo los proyectos que usan esa tecnología
-    fireEvent.click(getQuickChip("Node JS"));
-    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
-    expect(getFilterCheckbox("node")).toBeChecked();
+    fireEvent.click(getQuickChip("AWS"));
+    expect(getQuickChip("AWS")).toHaveAttribute("aria-pressed", "true");
+    expect(getFilterCheckbox("aws")).toBeChecked();
     expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
     expect(getFilterCheckbox("react")).not.toBeChecked();
-    expect(getProjects()).toEqual(["_workfast"]);
+    expect(getProjects()).toEqual(["_aws-cdk-nestjs"]);
     expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "// proyectos destacados" })
-    ).toBeNull();
+    expect(screen.queryByRole("heading", { name: /destacado/ })).toBeNull();
     expect(
       screen.getByRole("heading", { name: "// proyecto" })
     ).toBeInTheDocument();
@@ -236,17 +276,20 @@ describe("Proyectos page", () => {
     // Varios suman (OR), también desde el panel lateral
     fireEvent.click(getFilterCheckbox("astro"));
     expect(getQuickChip("Astro")).toHaveAttribute("aria-pressed", "true");
-    expect(getProjects()).toEqual(["_genaro_space", "_workfast"]);
+    expect(getProjects()).toEqual(["_genaro_space", "_aws-cdk-nestjs"]);
     expect(screen.getByText("2 proyectos filtrados")).toBeInTheDocument();
     expect(queryReset()).toBeInTheDocument();
     expect(queryQuickReset()).toBeInTheDocument();
 
-    // Quitarlos todos a mano vuelve a mostrar los 5
-    fireEvent.click(getFilterCheckbox("astro"));
-    expect(getProjects()).toEqual(["_workfast"]);
-    fireEvent.click(getQuickChip("Node JS"));
-    expect(getProjects()).toHaveLength(5);
-    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
+    // Quitarlos todos a mano vuelve a mostrar los 7
+    fireEvent.click(getFilterCheckbox("aws"));
+    expect(getProjects()).toEqual(["_genaro_space"]);
+    expect(
+      screen.getByRole("heading", { name: "// proyecto destacado" })
+    ).toBeInTheDocument();
+    fireEvent.click(getQuickChip("Astro"));
+    expect(getProjects()).toHaveLength(7);
+    expect(screen.getByText("7 de 7 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
     expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
@@ -255,7 +298,7 @@ describe("Proyectos page", () => {
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(queryQuickReset());
     expect(getFilterCheckbox("astro")).not.toBeChecked();
-    expect(getProjects()).toHaveLength(5);
+    expect(getProjects()).toHaveLength(7);
     fireEvent.click(getQuickChip("React"));
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(queryReset());
@@ -265,8 +308,8 @@ describe("Proyectos page", () => {
     ["react", "astro"].forEach((id) =>
       expect(getFilterCheckbox(id)).not.toBeChecked()
     );
-    expect(getProjects()).toHaveLength(5);
-    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
+    expect(getProjects()).toHaveLength(7);
+    expect(screen.getByText("7 de 7 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
     expect(
@@ -274,25 +317,39 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
   });
 
-  test("no ofrece AWS y cada filtro ofrecido devuelve al menos un proyecto", () => {
+  test("ofrece solo los filtros previstos y cada uno devuelve sus proyectos", () => {
     const { container } = renderProyectos();
-    const quickScope = within(getQuickBar());
+    const chips = within(getQuickBar()).getAllByRole("button", {
+      hidden: true,
+    });
 
-    expect(quickScope.queryByText("AWS")).toBeNull();
-    expect(document.getElementById("aws")).toBeNull();
-
-    const chips = quickScope.getAllByRole("button", { hidden: true });
-    expect(chips.length).toBeGreaterThan(0);
-
-    chips.forEach((chip) => {
+    const results = chips.map((chip) => {
       // Deja activo solo este filtro y luego lo desactiva
       fireEvent.click(chip);
       expect(chip).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByText(/proyectos? filtrados?$/)).toBeInTheDocument();
-      expect(container.querySelectorAll("article").length).toBeGreaterThan(0);
-      expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
+      const names = [...container.querySelectorAll("article h3")].map(
+        (heading) => heading.textContent
+      );
       fireEvent.click(chip);
+      return [chip.textContent, names];
     });
+
+    expect(results).toEqual([
+      ["React", ["_kinpet", "_quena", "_workfast", "_inicip"]],
+      ["Node JS", ["_quena", "_aws-cdk-nestjs", "_scaffolder", "_workfast"]],
+      [
+        "TypeScript",
+        [
+          "_kinpet",
+          "_quena",
+          "_genaro_space",
+          "_aws-cdk-nestjs",
+          "_scaffolder",
+        ],
+      ],
+      ["AWS", ["_aws-cdk-nestjs"]],
+      ["Astro", ["_genaro_space"]],
+    ]);
   });
 
   test("el enlace y la fila abren el archivo del proyecto; el texto seleccionado y los demás enlaces no", () => {
@@ -358,7 +415,9 @@ describe("Proyectos page", () => {
       "Sin sobreventa. Cada compra bloquea el evento mientras revisa el aforo."
     );
     expect(
-      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
+      screen.getByText(
+        "React, Node JS, TypeScript, Hono v4, PostgreSQL (Neon), Prisma, Zod, Turborepo, Playwright, Vercel"
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "ver-proyecto de _quena" })
@@ -369,12 +428,30 @@ describe("Proyectos page", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  test("un proyecto sin recorrido ni decisiones omite esas secciones", () => {
-    renderProyectos("/proyectos/todo-app");
+  test("un proyecto sin decisiones omite esa sección", () => {
+    renderProyectos("/proyectos/inicip");
 
-    expect(getHeadings()).toEqual(["_todo-app", "// tecnologías"]);
-    expect(document.querySelector("ol")).toBeNull();
+    expect(getHeadings()).toEqual([
+      "_inicip",
+      "// cómo llega una publicación al portal",
+      "// tecnologías",
+    ]);
   });
+
+  test.each(["aws-cdk-nestjs", "scaffolder"])(
+    "%s no tiene captura y pasa de los enlaces al pie, sin hueco",
+    (slug) => {
+      renderProyectos(`/proyectos/${slug}`);
+
+      expect(document.querySelector("article img")).toBeNull();
+      const footer = screen.getByRole("navigation", {
+        name: "Navegación entre proyectos",
+      });
+      expect(
+        within(footer.previousSibling).getByText("ver-repo")
+      ).toBeInTheDocument();
+    }
+  );
 
   test.each(PROJECTS)(
     "$name tiene un único h1, encabezados sin saltos y sus pestañas",
@@ -443,7 +520,7 @@ describe("Proyectos page", () => {
   });
 
   test("siguiente recorre todos los proyectos en orden y vuelve al primero", () => {
-    renderProyectos("/proyectos/genaro-space");
+    renderProyectos("/proyectos/kinpet");
 
     [...PROJECTS.slice(1), PROJECTS[0]].forEach(({ name, slug }) => {
       fireEvent.click(
@@ -510,7 +587,7 @@ describe("Proyectos page", () => {
     ["genaro-space", "genaro-space-home"],
     ["quena", "quena"],
     ["workfast", "workfast"],
-    ["todo-app", "todo"],
+    ["kinpet", "kinpet"],
     ["inicip", "inicip"],
   ])("%s declara las dimensiones reales de su captura", (slug, file) => {
     const { image } = PROJECTS.find((project) => project.slug === slug);
