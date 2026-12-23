@@ -8,6 +8,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { PROJECTS } from "app/shared/utils/globalConsts";
+import ProjectLinks from "app/components/proyectos/components/ProjectLinks";
 import Proyectos from "./Proyectos";
 
 let navigate;
@@ -182,7 +183,7 @@ describe("Proyectos page", () => {
         ["ver-repo", "https://github.com/ricardogenaro99/cli-scaffolder"],
       ],
     ],
-    ["_inicip", []],
+    ["_inicip", [["ver-proyecto", "https://freelance-inicip.vercel.app"]]],
   ])("%s conserva todas sus acciones en la lista", (name, expectedLinks) => {
     renderProyectos();
 
@@ -204,23 +205,34 @@ describe("Proyectos page", () => {
     const names = [
       ...document.querySelectorAll("article button, article a"),
     ].map((action) => action.getAttribute("aria-label"));
-    expect(names).toHaveLength(16);
+    expect(names).toHaveLength(17);
     expect(new Set(names).size).toBe(names.length);
   });
 
-  test("la demo no disponible de _inicip se anuncia como tal y no es interactiva, en la lista y en el detalle", () => {
-    renderProyectos();
+  test("un enlace sin publicar se anuncia como no disponible y no es interactivo", () => {
+    render(
+      <ProjectLinks
+        project={{
+          name: "_prueba",
+          projects: [{ linkProject: "https://ejemplo.test", prod: false }],
+        }}
+      />
+    );
 
-    const label = "ver-proyecto (no disponible)";
-    const row = screen
-      .getByRole("heading", { name: "_inicip" })
-      .closest("article");
-    expect(within(row).getByText(label).closest("a, button")).toBeNull();
+    expect(
+      screen.getByText("ver-proyecto (no disponible)").closest("a, button")
+    ).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+  });
 
-    fireEvent.click(getDetailsLink("_inicip"));
-    expect(getTitle()).toHaveTextContent("_inicip");
-    expect(screen.getByText(label).closest("a, button")).toBeNull();
-    expect(document.querySelector('a[target="_blank"]')).toBeNull();
+  test("_inicip enlaza a su sitio publicado también desde su archivo", () => {
+    renderProyectos("/proyectos/inicip");
+
+    const link = screen.getByRole("link", { name: "ver-proyecto de _inicip" });
+    expect(link).toHaveAttribute("href", "https://freelance-inicip.vercel.app");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.queryByText(/no disponible/)).toBeNull();
   });
 
   test("en escritorio la fila superior de filtros queda fuera del árbol accesible y el panel lateral no", () => {
