@@ -103,11 +103,27 @@ describe("Proyectos page", () => {
     // Sin etiqueta "Destacado" y con todas las tecnologías como texto
     expect(screen.queryByText("Destacado")).toBeNull();
     expect(
-      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Vercel")
-    ).toBeInTheDocument();
+      PROJECTS.map(({ name }) => {
+        const row = screen.getByRole("heading", { name }).closest("article");
+        const tech = [...row.querySelectorAll("p")].pop();
+        return [name, tech.textContent];
+      })
+    ).toEqual([
+      [
+        "_genaro_space",
+        "Astro, Obsidian, TypeScript, Tailwind CSS, Zod, Pagefind, Vercel",
+      ],
+      [
+        "_quena",
+        "React, Node JS, TypeScript, Hono v4, PostgreSQL (Neon), Prisma, Zod, Turborepo, Playwright, Vercel",
+      ],
+      [
+        "_workfast",
+        "React, Node JS, Express, MongoDB, Firebase, Stripe, Material UI",
+      ],
+      ["_todo-app", "React, styled-components"],
+      ["_inicip", "React, WordPress (API REST), styled-components"],
+    ]);
 
     // Sin scrollbars internos en las tarjetas de proyecto
     const paragraphs = container.querySelectorAll("article p");
@@ -127,6 +143,7 @@ describe("Proyectos page", () => {
     [
       "_workfast",
       [
+        ["ver-landing", "https://workfast-landing.vercel.app/"],
         ["ver-postulante", "https://workfast-postulate.vercel.app/"],
         ["ver-reclutador", "https://workfast-recruiter.vercel.app/"],
       ],
@@ -162,7 +179,7 @@ describe("Proyectos page", () => {
     const names = [
       ...document.querySelectorAll("article button, article a"),
     ].map((action) => action.getAttribute("aria-label"));
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(11);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -219,31 +236,31 @@ describe("Proyectos page", () => {
     expect(queryQuickReset()).toBeNull();
 
     // Uno: solo los proyectos que usan esa tecnología
-    fireEvent.click(getQuickChip("Node JS"));
-    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
-    expect(getFilterCheckbox("node")).toBeChecked();
+    fireEvent.click(getQuickChip("Astro"));
+    expect(getQuickChip("Astro")).toHaveAttribute("aria-pressed", "true");
+    expect(getFilterCheckbox("astro")).toBeChecked();
     expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
     expect(getFilterCheckbox("react")).not.toBeChecked();
-    expect(getProjects()).toEqual(["_workfast"]);
+    expect(getProjects()).toEqual(["_genaro_space"]);
     expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "// proyectos destacados" })
-    ).toBeNull();
-    expect(
-      screen.getByRole("heading", { name: "// proyecto" })
+      screen.getByRole("heading", { name: "// proyecto destacado" })
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "// más proyectos" })
+    ).toBeNull();
 
     // Varios suman (OR), también desde el panel lateral
-    fireEvent.click(getFilterCheckbox("astro"));
-    expect(getQuickChip("Astro")).toHaveAttribute("aria-pressed", "true");
-    expect(getProjects()).toEqual(["_genaro_space", "_workfast"]);
-    expect(screen.getByText("2 proyectos filtrados")).toBeInTheDocument();
+    fireEvent.click(getFilterCheckbox("node"));
+    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
+    expect(getProjects()).toEqual(["_genaro_space", "_quena", "_workfast"]);
+    expect(screen.getByText("3 proyectos filtrados")).toBeInTheDocument();
     expect(queryReset()).toBeInTheDocument();
     expect(queryQuickReset()).toBeInTheDocument();
 
     // Quitarlos todos a mano vuelve a mostrar los 5
     fireEvent.click(getFilterCheckbox("astro"));
-    expect(getProjects()).toEqual(["_workfast"]);
+    expect(getProjects()).toEqual(["_quena", "_workfast"]);
     fireEvent.click(getQuickChip("Node JS"));
     expect(getProjects()).toHaveLength(5);
     expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
@@ -274,25 +291,29 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
   });
 
-  test("no ofrece AWS y cada filtro ofrecido devuelve al menos un proyecto", () => {
+  test("ofrece solo los filtros previstos y cada uno devuelve sus proyectos", () => {
     const { container } = renderProyectos();
-    const quickScope = within(getQuickBar());
+    const chips = within(getQuickBar()).getAllByRole("button", {
+      hidden: true,
+    });
 
-    expect(quickScope.queryByText("AWS")).toBeNull();
-    expect(document.getElementById("aws")).toBeNull();
-
-    const chips = quickScope.getAllByRole("button", { hidden: true });
-    expect(chips.length).toBeGreaterThan(0);
-
-    chips.forEach((chip) => {
+    const results = chips.map((chip) => {
       // Deja activo solo este filtro y luego lo desactiva
       fireEvent.click(chip);
       expect(chip).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByText(/proyectos? filtrados?$/)).toBeInTheDocument();
-      expect(container.querySelectorAll("article").length).toBeGreaterThan(0);
-      expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
+      const names = [...container.querySelectorAll("article h3")].map(
+        (heading) => heading.textContent
+      );
       fireEvent.click(chip);
+      return [chip.textContent, names];
     });
+
+    expect(results).toEqual([
+      ["React", ["_quena", "_workfast", "_todo-app", "_inicip"]],
+      ["Node JS", ["_quena", "_workfast"]],
+      ["TypeScript", ["_genaro_space", "_quena"]],
+      ["Astro", ["_genaro_space"]],
+    ]);
   });
 
   test("el enlace y la fila abren el archivo del proyecto; el texto seleccionado y los demás enlaces no", () => {
@@ -358,7 +379,9 @@ describe("Proyectos page", () => {
       "Sin sobreventa. Cada compra bloquea el evento mientras revisa el aforo."
     );
     expect(
-      screen.getByText("React, Hono v4, PostgreSQL (Neon), Turborepo, Vercel")
+      screen.getByText(
+        "React, Node JS, TypeScript, Hono v4, PostgreSQL (Neon), Prisma, Zod, Turborepo, Playwright, Vercel"
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "ver-proyecto de _quena" })

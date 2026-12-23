@@ -96,6 +96,17 @@ export const ICONS_TECH = [
     },
   },
   {
+    name: "typescript",
+    label: "TypeScript",
+    active: true,
+    visible: true,
+    logo: "typescript",
+    propsStyleLogo: {
+      size: sizeIconTech,
+      color: "#FFFFFF",
+    },
+  },
+  {
     name: "astro",
     label: "Astro",
     active: true,
@@ -110,7 +121,7 @@ export const ICONS_TECH = [
     name: "obsidian",
     label: "Obsidian",
     active: true,
-    visible: true,
+    visible: false,
     logo: "obsidian",
     propsStyleLogo: {
       size: sizeIconTech,
@@ -162,17 +173,6 @@ export const ICONS_TECH = [
     },
   },
   {
-    name: "typescript",
-    label: "TypeScript",
-    active: true,
-    visible: false,
-    logo: "typescript",
-    propsStyleLogo: {
-      size: sizeIconTech,
-      color: "#FFFFFF",
-    },
-  },
-  {
     name: "tailwind",
     label: "Tailwind CSS",
     active: true,
@@ -194,6 +194,17 @@ export const ICONS_TECH = [
       color: "#FFFFFF",
     },
   },
+  // Solo se muestran como texto: no necesitan icono
+  { name: "pagefind", label: "Pagefind", visible: false },
+  { name: "prisma", label: "Prisma", visible: false },
+  { name: "playwright", label: "Playwright", visible: false },
+  { name: "express", label: "Express", visible: false },
+  { name: "mongodb", label: "MongoDB", visible: false },
+  { name: "firebase", label: "Firebase", visible: false },
+  { name: "stripe", label: "Stripe", visible: false },
+  { name: "mui", label: "Material UI", visible: false },
+  { name: "styledComponents", label: "styled-components", visible: false },
+  { name: "wordpress", label: "WordPress (API REST)", visible: false },
 ].map(addId);
 
 export const ICONS_TECH_MAP = ICONS_TECH.reduce((acc, tech) => {
@@ -209,14 +220,22 @@ export const PROJECTS = [
     linkImage: genaroSpaceImage,
     image: { width: 1097, height: 768 },
     alt: "Portada de genaro-space con el último ensayo publicado",
-    tags: ["astro", "obsidian", "typescript", "tailwind", "zod", "vercel"],
+    tags: [
+      "astro",
+      "obsidian",
+      "typescript",
+      "tailwind",
+      "zod",
+      "pagefind",
+      "vercel",
+    ],
     year: "2026",
     metadata: {
       rol: "Diseño y desarrollo",
       tipo: "Cuaderno digital",
     },
     description:
-      "Mi cuaderno de ensayos, libros, cine y fotos. Escribo en Obsidian y se publica como sitio estático. Hecho con Astro 7, Zod, Pagefind y Sharp.",
+      "Mi cuaderno de ensayos, libros, cine y fotos. Escribo en Obsidian y se publica como sitio estático. Hecho con Astro 7, Zod y Pagefind.",
     projects: [
       {
         alias: "ver-sitio",
@@ -252,6 +271,10 @@ export const PROJECTS = [
         title: "Búsqueda sin servidor.",
         text: "Pagefind genera el índice al compilar y se consulta desde el navegador.",
       },
+      {
+        title: "Una imagen para cada nota.",
+        text: "Al compilar se genera la imagen que se ve al compartir el enlace.",
+      },
     ],
   },
   {
@@ -261,7 +284,18 @@ export const PROJECTS = [
     linkImage: quenaImage,
     image: { width: 1280, height: 1560 },
     alt: "Portada de Quena, con la opción de organizar un evento y los eventos destacados",
-    tags: ["react", "hono", "postgresql", "turborepo", "vercel"],
+    tags: [
+      "react",
+      "node",
+      "typescript",
+      "hono",
+      "postgresql",
+      "prisma",
+      "zod",
+      "turborepo",
+      "playwright",
+      "vercel",
+    ],
     year: "2023 - 2026",
     metadata: {
       rol: "Diseño y desarrollo full stack",
@@ -299,6 +333,10 @@ export const PROJECTS = [
         title: "Una entrada, un ingreso.",
         text: "Si se escanea dos veces, la segunda se rechaza.",
       },
+      {
+        title: "Recorridos probados de punta a punta.",
+        text: "Playwright cubre desde la compra hasta el escaneo del QR en la puerta.",
+      },
     ],
   },
   {
@@ -307,7 +345,7 @@ export const PROJECTS = [
     linkImage: workfast,
     image: { width: 1679, height: 898 },
     alt: "Portada de Workfast",
-    tags: ["react", "node"],
+    tags: ["react", "node", "express", "mongodb", "firebase", "stripe", "mui"],
     year: "2022",
     metadata: {
       rol: "Desarrollo full stack",
@@ -315,11 +353,11 @@ export const PROJECTS = [
     },
     description: "Aplicación MERN con API REST para la búsqueda de empleos.",
     projects: [
-      // {
-      //   alias: "ver-workfast-landing",
-      //   linkProject: "https://workfast-landing.vercel.app/",
-      //   prod: true,
-      // },
+      {
+        alias: "ver-landing",
+        linkProject: "https://workfast-landing.vercel.app/",
+        prod: true,
+      },
       {
         alias: "ver-postulante",
         linkProject: "https://workfast-postulate.vercel.app/",
@@ -351,8 +389,8 @@ export const PROJECTS = [
         text: "La API valida el token de Firebase antes de responder.",
       },
       {
-        title: "Suscripción de pago.",
-        text: "El plan premium se cobra con Stripe.",
+        title: "Plan premium.",
+        text: "Se activa con un pago mediante Stripe.",
       },
     ],
   },
@@ -362,7 +400,7 @@ export const PROJECTS = [
     linkImage: todoImage,
     image: { width: 858, height: 416 },
     alt: "Lista de tareas de todo-app",
-    tags: ["react"],
+    tags: ["react", "styledComponents"],
     year: "2022",
     metadata: {
       rol: "Desarrollo frontend",
@@ -384,7 +422,7 @@ export const PROJECTS = [
     linkImage: inicipImage,
     image: { width: 1657, height: 855 },
     alt: "Portada del portal del INICIP",
-    tags: ["react"],
+    tags: ["react", "wordpress", "styledComponents"],
     year: "2022 - 2023",
     metadata: {
       rol: "Desarrollo frontend",
@@ -399,7 +437,15 @@ export const PROJECTS = [
       },
     ],
     summary:
-      "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP.",
+      "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP. El contenido se edita en WordPress.",
+    flow: {
+      title: "cómo llega una publicación al portal",
+      steps: [
+        { name: "WordPress", detail: "edición del contenido" },
+        { name: "API REST", detail: "entradas y archivos" },
+        { name: "Portal", detail: "React 18" },
+      ],
+    },
   },
 ].map(addId);
 
