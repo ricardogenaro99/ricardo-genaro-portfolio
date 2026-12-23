@@ -223,7 +223,7 @@ export const PROJECTS = [
     slug: "kinpet",
     featured: true,
     linkImage: kinpetImage,
-    image: { width: 1280, height: 800 },
+    image: { width: 1440, height: 954 },
     alt: "Portada de Kinpet, con un perro y el aviso de que su placa fue escaneada",
     tags: [
       "next",
