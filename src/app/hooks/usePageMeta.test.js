@@ -86,10 +86,12 @@ describe("usePageMeta", () => {
       }))
     );
     expect(PROJECTS.map(({ slug }) => slug)).toEqual([
-      "genaro-space",
+      "kinpet",
       "quena",
+      "genaro-space",
+      "aws-cdk-nestjs",
+      "scaffolder",
       "workfast",
-      "todo-app",
       "inicip",
     ]);
   });

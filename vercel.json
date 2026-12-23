@@ -12,10 +12,12 @@
     },
     { "source": "/sobre-mi/aptitudes", "destination": "/index.html" },
     { "source": "/proyectos", "destination": "/index.html" },
-    { "source": "/proyectos/genaro-space", "destination": "/index.html" },
+    { "source": "/proyectos/kinpet", "destination": "/index.html" },
     { "source": "/proyectos/quena", "destination": "/index.html" },
+    { "source": "/proyectos/genaro-space", "destination": "/index.html" },
+    { "source": "/proyectos/aws-cdk-nestjs", "destination": "/index.html" },
+    { "source": "/proyectos/scaffolder", "destination": "/index.html" },
     { "source": "/proyectos/workfast", "destination": "/index.html" },
-    { "source": "/proyectos/todo-app", "destination": "/index.html" },
     { "source": "/proyectos/inicip", "destination": "/index.html" },
     { "source": "/contactame", "destination": "/index.html" }
   ]
