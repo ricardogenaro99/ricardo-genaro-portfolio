@@ -9,7 +9,7 @@ Este documento contiene las directrices, perfil e historial profesional de Ricar
 ## 👤 Perfil Profesional
 
 - **Nombre:** Genaro Choquehuanca Palli (conocido profesionalmente como Ricardo Genaro)
-- **Rol Actual:** Tech Lead Backend Developer Specialist en **Rimac Seguros y Reaseguros** (desde enero de 2025).
+- **Rol Actual:** Tech Lead Backend en **Rimac Seguros y Reaseguros** (desde enero de 2025).
 - **Experiencia:** +5 años en desarrollo de software, con 3 años liderando equipos técnicos y de soporte.
 - **Educación:** Bachiller en Ingeniería de Sistemas por la Universidad Nacional Mayor de San Marcos (UNMSM).
 - **Contacto:** genaro.choquehuanca.palli@gmail.com | +51933124563
@@ -31,7 +31,7 @@ Este documento contiene las directrices, perfil e historial profesional de Ricar
 
 ## 💼 Trayectoria Laboral
 
-1. **Rimac Seguros y Reaseguros** (Ene 2025 - Presente) | _Tech Lead Backend Developer Specialist_
+1. **Rimac Seguros y Reaseguros** (Ene 2025 - Presente) | _Tech Lead Backend_
    - Liderazgo de equipos backend para plataformas empresariales de alta disponibilidad.
    - Definición de arquitectura técnica y microservicios con AWS CDK (EKS, Step Functions).
    - Gestión y definición de actividades de negocio a requerimientos técnicos.
