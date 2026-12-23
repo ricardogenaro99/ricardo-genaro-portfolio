@@ -188,7 +188,7 @@ Los filtros están en el panel lateral en escritorio y en la fila superior por d
 
 Detalle de un proyecto como archivo `.md` del editor, con dirección propia y pestaña junto a `proyectos.json`. No hay modal.
 
-- **Orden:** nombre, tipo · rol · año, resumen, recorrido, decisiones, tecnologías, enlaces, captura completa y navegación al siguiente.
+- **Orden:** nombre, tipo · rol · año, resumen, recorrido, decisiones, tecnologías, enlaces, captura completa (si el proyecto tiene pantalla) y navegación al siguiente.
 - **Recorrido (`flow`):** pasos con línea superior gris y flecha naranja; se apila en `≤ laptopS`. Es el único momento visual del archivo, junto con la captura.
 - **Sin relleno:** si un proyecto no tiene `flow` ni `decisions`, esas secciones no aparecen.
 - **Contenido:** solo datos comprobados en el código del proyecto. El detalle debe añadir algo que la lista no dice.
