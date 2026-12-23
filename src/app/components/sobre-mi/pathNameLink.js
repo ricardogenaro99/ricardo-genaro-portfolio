@@ -17,15 +17,15 @@ export const pathNameLink = [
         itemName: "experiencia_laboral",
         contentItem: [
           {
-            titulo: "TECH LEAD BACKEND DEVELOPER SPECIALIST",
+            titulo: "TECH LEAD BACKEND",
             entidad: "RIMAC SEGUROS Y REASEGUROS",
             periodo: "Enero 2025 - Presente",
             logros: [
-              "Lidero equipos backend que construyen y mantienen plataformas de alta disponibilidad.",
-              "Defino la arquitectura de los microservicios con AWS CDK, EKS y Step Functions.",
+              "Lidero equipos backend que construyen y mantienen microservicios en AWS.",
+              "Diseño la arquitectura con AWS CDK, EKS y Step Functions.",
+              "Establezco los estándares de desarrollo y los patrones de resiliencia: Circuit Breaker y Fallbacks.",
               "Convierto necesidades de negocio en tareas técnicas documentadas y estimadas, y coordino varios frentes.",
-              "Defino los estándares de desarrollo y los patrones de resiliencia: Circuit Breaker y Fallbacks.",
-              "Apoyo la optimización de procesos con Camunda y uso IA para reducir desarrollo manual.",
+              "Apoyo la optimización de procesos con Camunda.",
             ],
           },
           {
@@ -40,13 +40,13 @@ export const pathNameLink = [
             ],
           },
           {
-            titulo: "ANALISTA DE INCIDENTES / FULLSTACK DEVELOPER",
+            titulo: "ANALISTA DE INCIDENTES / FULL STACK DEVELOPER",
             entidad: "CHAZKI",
             periodo: "Mayo 2022 - Julio 2023",
             logros: [
-              "Coordiné al equipo de soporte durante un año.",
-              "Resolví incidentes en plataformas operativas e implementé monitoreo proactivo.",
               "Creé herramientas para resolver incidentes más rápido, con React, Node.js, PostgreSQL, MongoDB y Google Cloud.",
+              "Resolví incidentes en plataformas operativas e implementé monitoreo proactivo.",
+              "Coordiné al equipo de soporte durante un año.",
             ],
           },
           {
@@ -75,8 +75,6 @@ export const pathNameLink = [
             logros: [
               "Camunda 7 Platform for Developers",
               "Scrum Fundamentals",
-              "Programming with JavaScript",
-              "Introduction to Front-End Development",
             ],
           },
         ],
@@ -92,7 +90,7 @@ export const pathNameLink = [
         contentItem: [
           {
             categoria: "Backend",
-            valores: "Node.js, TypeScript, Java (Spring Boot)",
+            valores: "Node.js, TypeScript, NestJS, Java (Spring Boot)",
           },
           {
             categoria: "AWS",
@@ -101,16 +99,20 @@ export const pathNameLink = [
           },
           {
             categoria: "Datos",
-            valores: "RDS, PostgreSQL, DynamoDB, MongoDB, Redis",
+            valores: "RDS, PostgreSQL, DynamoDB, MongoDB, Redis, Prisma",
           },
           {
-            categoria: "Procesos y calidad",
+            categoria: "Procesos",
+            valores: "Camunda 7",
+          },
+          {
+            categoria: "Calidad y entrega",
             valores:
-              "Camunda 7, pruebas unitarias, de integración y E2E, Docker, CI/CD",
+              "Pruebas unitarias, de integración y E2E, Vitest, Playwright, Docker, CI/CD",
           },
           {
             categoria: "Frontend",
-            valores: "React, Angular",
+            valores: "React, Next.js, Angular",
           },
         ],
       },
