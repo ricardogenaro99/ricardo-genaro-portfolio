@@ -16,7 +16,7 @@ const Hola = () => {
         <div className="section-left-intro">
           <span>Hola a todos, soy</span>
           <h1>Ricardo Genaro</h1>
-          <h2> {">"} Tech Lead Backend Developer Specialist</h2>
+          <h2> {">"} Tech Lead Backend</h2>
         </div>
         <div className="section-left-actions">
           <CtaLink to="/proyectos" $primary>
