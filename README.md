@@ -61,5 +61,5 @@ Estaré encantado de conversar sobre arquitectura técnica, desarrollo backend y
 
 - **LinkedIn:** [linkedin.com/in/ricardogenaro](https://www.linkedin.com/in/ricardogenaro/)
 - **GitHub:** [@ricardogenaro99](https://github.com/ricardogenaro99)
-- **Correo Electrónico:** [genaro.choquehuanca.palli@gmail.com](mailto:genaro.choquehuanca.palli@gmail.com?Subject=CONTACTO%20DESARROLLO%20WEB)
+- **Correo Electrónico:** [genaro.choquehuanca.palli@gmail.com](mailto:genaro.choquehuanca.palli@gmail.com?subject=Contacto%20desde%20tu%20portafolio)
 - **WhatsApp:** [+51 933 124 563](https://api.whatsapp.com/send?phone=51933124563&text=Hola,%20vi%20tu%20portafolio...)

@@ -573,8 +573,8 @@ export const PROJECTS = [
       "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP.",
     projects: [
       {
-        linkProject: "https://inicip-escpograpnp.com/",
-        prod: false,
+        linkProject: "https://freelance-inicip.vercel.app",
+        prod: true,
       },
     ],
     summary:
@@ -594,7 +594,7 @@ export const URL_WSP =
   "https://api.whatsapp.com/send?phone=51933124563&text=Hola,%20estoy%20interesado%20en%20tu%20trabajo…";
 
 export const URL_MAIL =
-  "mailto:genaro.choquehuanca.palli@gmail.com?Subject=SERVICIO%20DESARROLLO%20WEB";
+  "mailto:genaro.choquehuanca.palli@gmail.com?subject=Contacto%20desde%20tu%20portafolio";
 
 export const URL_GITHUB = "https://github.com/ricardogenaro99";
 
