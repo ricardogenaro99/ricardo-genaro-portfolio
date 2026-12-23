@@ -4,7 +4,6 @@ import {
   genaroSpaceImage,
   workfast,
   todoImage,
-  challengeCart,
   inicipImage,
   inProcessImage,
 } from "app/assets/proyectos";
@@ -94,17 +93,6 @@ export const ICONS_TECH = [
     propsStyleLogo: {
       size: sizeIconTech,
       color: "#68A066",
-    },
-  },
-  {
-    name: "springBoot",
-    label: "Spring Boot",
-    active: true,
-    visible: true,
-    logo: "springBoot",
-    propsStyleLogo: {
-      size: sizeIconTech,
-      color: "#FFFFFF",
     },
   },
   {
@@ -389,59 +377,6 @@ export const PROJECTS = [
     ],
     summary:
       "Lista de tareas con filtros y modo claro u oscuro. Las tareas se guardan en el navegador.",
-  },
-  {
-    name: "_challenge-cart",
-    slug: "challenge-cart",
-    linkImage: challengeCart,
-    image: { width: 1673, height: 877 },
-    alt: "Tienda de challenge-cart",
-    tags: ["react", "springBoot"],
-    year: "2023",
-    metadata: {
-      rol: "Desarrollo full stack",
-      tipo: "Prueba técnica",
-    },
-    description:
-      "Carrito de compras para la prueba de ingeniero de software de XcaleConsulting. La interfaz, hecha con React, se conecta a una API Spring Boot.",
-    projects: [
-      {
-        alias: "ver-repo-frontend",
-        linkProject:
-          "https://github.com/ricardogenaro99/cart-challenge-frontend",
-        prod: true,
-      },
-      {
-        alias: "ver-repo-backend",
-        linkProject:
-          "https://github.com/ricardogenaro99/cart-challenge-backend",
-        prod: true,
-      },
-    ],
-    summary:
-      "Carrito de compras para la prueba de ingeniero de software de XcaleConsulting.",
-    flow: {
-      title: "cómo está separada la API",
-      steps: [
-        { name: "Entrada", detail: "controladores HTTP" },
-        { name: "Dominio", detail: "reglas del carrito" },
-        { name: "Salida", detail: "datos en memoria" },
-      ],
-    },
-    decisions: [
-      {
-        title: "Arquitectura hexagonal.",
-        text: "Las reglas del carrito no dependen de HTTP ni de dónde se guardan los datos.",
-      },
-      {
-        title: "Carritos que vencen.",
-        text: "Un carrito se descarta si pasa 10 minutos sin cambios.",
-      },
-      {
-        title: "Sin base de datos.",
-        text: "Los datos viven en memoria, detrás de un puerto de salida.",
-      },
-    ],
   },
   {
     name: "_inicip",

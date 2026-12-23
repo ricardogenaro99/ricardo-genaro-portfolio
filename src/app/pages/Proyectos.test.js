@@ -67,7 +67,7 @@ describe("Proyectos page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Proyectos" })
     ).toBeInTheDocument();
-    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
 
     expect(
       screen.getByRole("heading", { name: "// proyectos destacados" })
@@ -92,9 +92,6 @@ describe("Proyectos page", () => {
       screen.getByRole("heading", { name: "_todo-app" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "_challenge-cart" })
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole("heading", { name: "_inicip" })
     ).toBeInTheDocument();
 
@@ -114,7 +111,7 @@ describe("Proyectos page", () => {
 
     // Sin scrollbars internos en las tarjetas de proyecto
     const paragraphs = container.querySelectorAll("article p");
-    expect(paragraphs.length).toBeGreaterThanOrEqual(6);
+    expect(paragraphs.length).toBeGreaterThanOrEqual(5);
     paragraphs.forEach((paragraph) => {
       const style = window.getComputedStyle(paragraph);
       expect(["auto", "scroll", "hidden"]).not.toContain(style.overflowY);
@@ -143,19 +140,6 @@ describe("Proyectos page", () => {
         ],
       ],
     ],
-    [
-      "_challenge-cart",
-      [
-        [
-          "ver-repo-frontend",
-          "https://github.com/ricardogenaro99/cart-challenge-frontend",
-        ],
-        [
-          "ver-repo-backend",
-          "https://github.com/ricardogenaro99/cart-challenge-backend",
-        ],
-      ],
-    ],
     ["_inicip", []],
   ])("%s conserva todas sus acciones en la lista", (name, expectedLinks) => {
     renderProyectos();
@@ -178,7 +162,7 @@ describe("Proyectos page", () => {
     const names = [
       ...document.querySelectorAll("article button, article a"),
     ].map((action) => action.getAttribute("aria-label"));
-    expect(names).toHaveLength(13);
+    expect(names).toHaveLength(10);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -203,7 +187,7 @@ describe("Proyectos page", () => {
     expect(getQuickBar()).toHaveAttribute("role", "group");
     expect(getQuickBar()).not.toBeVisible();
     expect(screen.queryByRole("group")).toBeNull();
-    expect(screen.getAllByRole("checkbox")).toHaveLength(5);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(4);
   });
 
   test("los filtros arrancan sin selección, muestran solo lo elegido y se sincronizan con el panel lateral", () => {
@@ -222,25 +206,25 @@ describe("Proyectos page", () => {
       screen.queryByRole("button", { name: "Restablecer" });
     const queryQuickReset = () => quickScope.queryByText("Restablecer");
 
-    // Entrada: ninguno seleccionado y los 6 proyectos visibles
+    // Entrada: ninguno seleccionado y los 5 proyectos visibles
     quickScope
       .getAllByRole("button", { hidden: true })
       .forEach((chip) => expect(chip).toHaveAttribute("aria-pressed", "false"));
     screen
       .getAllByRole("checkbox")
       .forEach((checkbox) => expect(checkbox).not.toBeChecked());
-    expect(getProjects()).toHaveLength(6);
-    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(getProjects()).toHaveLength(5);
+    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
 
     // Uno: solo los proyectos que usan esa tecnología
-    fireEvent.click(getQuickChip("Spring Boot"));
-    expect(getQuickChip("Spring Boot")).toHaveAttribute("aria-pressed", "true");
-    expect(getFilterCheckbox("springBoot")).toBeChecked();
+    fireEvent.click(getQuickChip("Node JS"));
+    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
+    expect(getFilterCheckbox("node")).toBeChecked();
     expect(getQuickChip("React")).toHaveAttribute("aria-pressed", "false");
     expect(getFilterCheckbox("react")).not.toBeChecked();
-    expect(getProjects()).toEqual(["_challenge-cart"]);
+    expect(getProjects()).toEqual(["_workfast"]);
     expect(screen.getByText("1 proyecto filtrado")).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "// proyectos destacados" })
@@ -250,19 +234,19 @@ describe("Proyectos page", () => {
     ).toBeInTheDocument();
 
     // Varios suman (OR), también desde el panel lateral
-    fireEvent.click(getFilterCheckbox("node"));
-    expect(getQuickChip("Node JS")).toHaveAttribute("aria-pressed", "true");
-    expect(getProjects()).toEqual(["_workfast", "_challenge-cart"]);
+    fireEvent.click(getFilterCheckbox("astro"));
+    expect(getQuickChip("Astro")).toHaveAttribute("aria-pressed", "true");
+    expect(getProjects()).toEqual(["_genaro_space", "_workfast"]);
     expect(screen.getByText("2 proyectos filtrados")).toBeInTheDocument();
     expect(queryReset()).toBeInTheDocument();
     expect(queryQuickReset()).toBeInTheDocument();
 
-    // Quitarlos todos a mano vuelve a mostrar los 6
-    fireEvent.click(getFilterCheckbox("springBoot"));
+    // Quitarlos todos a mano vuelve a mostrar los 5
+    fireEvent.click(getFilterCheckbox("astro"));
     expect(getProjects()).toEqual(["_workfast"]);
     fireEvent.click(getQuickChip("Node JS"));
-    expect(getProjects()).toHaveLength(6);
-    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(getProjects()).toHaveLength(5);
+    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
     expect(screen.queryByText("No se encontraron proyectos")).toBeNull();
@@ -271,7 +255,7 @@ describe("Proyectos page", () => {
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(queryQuickReset());
     expect(getFilterCheckbox("astro")).not.toBeChecked();
-    expect(getProjects()).toHaveLength(6);
+    expect(getProjects()).toHaveLength(5);
     fireEvent.click(getQuickChip("React"));
     fireEvent.click(getQuickChip("Astro"));
     fireEvent.click(queryReset());
@@ -281,8 +265,8 @@ describe("Proyectos page", () => {
     ["react", "astro"].forEach((id) =>
       expect(getFilterCheckbox(id)).not.toBeChecked()
     );
-    expect(getProjects()).toHaveLength(6);
-    expect(screen.getByText("6 de 6 proyectos")).toBeInTheDocument();
+    expect(getProjects()).toHaveLength(5);
+    expect(screen.getByText("5 de 5 proyectos")).toBeInTheDocument();
     expect(queryReset()).toBeNull();
     expect(queryQuickReset()).toBeNull();
     expect(
@@ -489,7 +473,7 @@ describe("Proyectos page", () => {
     expect(page.scrollTop).toBe(420);
     expect(getDetailsLink("_quena")).toHaveFocus();
     expect(document.getElementById("react")).toBeChecked();
-    expect(container.querySelectorAll("article")).toHaveLength(5);
+    expect(container.querySelectorAll("article")).toHaveLength(4);
 
     // Con Atrás, y otra posición al ir Adelante
     fireEvent.click(getDetailsLink("_workfast"));
@@ -527,7 +511,6 @@ describe("Proyectos page", () => {
     ["quena", "quena"],
     ["workfast", "workfast"],
     ["todo-app", "todo"],
-    ["challenge-cart", "challenge_cart"],
     ["inicip", "inicip"],
   ])("%s declara las dimensiones reales de su captura", (slug, file) => {
     const { image } = PROJECTS.find((project) => project.slug === slug);
