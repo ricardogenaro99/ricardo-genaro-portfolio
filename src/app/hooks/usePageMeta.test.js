@@ -90,7 +90,6 @@ describe("usePageMeta", () => {
       "quena",
       "workfast",
       "todo-app",
-      "challenge-cart",
       "inicip",
     ]);
   });

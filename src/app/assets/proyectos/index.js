@@ -1,4 +1,3 @@
-import challengeCart from "./challenge_cart.webp";
 import genaroSpaceImage from "./genaro-space-home.webp";
 import inProcessImage from "./en_proceso.jpg";
 import inicipImage from "./inicip.webp";
@@ -13,5 +12,4 @@ export {
   inProcessImage,
   workfast,
   inicipImage,
-  challengeCart,
 };
