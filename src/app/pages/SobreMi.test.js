@@ -17,9 +17,9 @@ describe("Sobre mí", () => {
 
     const jobs = screen.getAllByRole("heading", { level: 3 });
     expect(jobs.map((job) => job.lastChild.textContent)).toEqual([
-      "TECH LEAD BACKEND DEVELOPER SPECIALIST",
+      "TECH LEAD BACKEND",
       "ANALISTA TÉCNICO BACKEND SSR",
-      "ANALISTA DE INCIDENTES / FULLSTACK DEVELOPER",
+      "ANALISTA DE INCIDENTES / FULL STACK DEVELOPER",
       "ANALISTA PROGRAMADOR FULL STACK",
     ]);
 
@@ -74,8 +74,6 @@ describe("Sobre mí", () => {
     ).toEqual([
       "Camunda 7 Platform for Developers",
       "Scrum Fundamentals",
-      "Programming with JavaScript",
-      "Introduction to Front-End Development",
     ]);
   });
 
@@ -93,15 +91,17 @@ describe("Sobre mí", () => {
         "Backend",
         "AWS",
         "Datos",
-        "Procesos y calidad",
+        "Procesos",
+        "Calidad y entrega",
         "Frontend",
       ]);
       expect(texts("dl > dd")).toEqual([
-        "Node.js, TypeScript, Java (Spring Boot)",
+        "Node.js, TypeScript, NestJS, Java (Spring Boot)",
         "CDK, EKS, Lambda, API Gateway, Step Functions, EventBridge, SQS, Cognito",
-        "RDS, PostgreSQL, DynamoDB, MongoDB, Redis",
-        "Camunda 7, pruebas unitarias, de integración y E2E, Docker, CI/CD",
-        "React, Angular",
+        "RDS, PostgreSQL, DynamoDB, MongoDB, Redis, Prisma",
+        "Camunda 7",
+        "Pruebas unitarias, de integración y E2E, Vitest, Playwright, Docker, CI/CD",
+        "React, Next.js, Angular",
       ]);
     }
   );

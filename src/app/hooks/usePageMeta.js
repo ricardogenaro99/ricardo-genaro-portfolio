@@ -8,9 +8,9 @@ export const SITE_URL = "https://ricardo-genaro-portfolio.vercel.app";
 export const PAGES_META = [
   {
     path: "/",
-    title: "Ricardo Genaro | Tech Lead Backend Developer Specialist",
+    title: "Ricardo Genaro | Tech Lead Backend",
     description:
-      "Portafolio profesional de Genaro Choquehuanca Palli (Ricardo Genaro), Tech Lead Backend Developer Specialist. Experiencia en arquitecturas de microservicios, AWS CDK, Node.js, Spring Boot y resiliencia.",
+      "Portafolio profesional de Genaro Choquehuanca Palli (Ricardo Genaro), Tech Lead Backend. Experiencia en arquitecturas de microservicios, AWS CDK, Node.js, Spring Boot y resiliencia.",
   },
   {
     path: "/sobre-mi",
@@ -45,7 +45,7 @@ export const PAGES_META = [
     path: "/contactame",
     title: "Contáctame | Ricardo Genaro",
     description:
-      "Contacta con Ricardo Genaro, Tech Lead Backend Developer Specialist, mediante el formulario, por correo, WhatsApp, LinkedIn o Instagram.",
+      "Contacta con Ricardo Genaro, Tech Lead Backend, mediante el formulario, por correo, WhatsApp, LinkedIn o Instagram.",
   },
 ];
 

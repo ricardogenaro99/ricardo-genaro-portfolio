@@ -8,7 +8,7 @@ Este análisis se realizó mediante una inspección a fondo de la estructura loc
 ---
 
 ## Resumen Ejecutivo
-El proyecto `ricardo-genaro-portfolio` es la aplicación web personal de Ricardo Genaro (Líder Técnico y Especialista en Desarrollo Backend). Funciona como su portafolio profesional interactivo, diseñado bajo una estética **inmersiva de IDE / editor de código** (Dark Mode OLED), simulando la experiencia de VS Code con fuentes monoespaciadas (`Fira Code`), barra de pestañas de archivos, explorador de directorios lateral y numeración de líneas de código. El sitio sirve para presentar su perfil, experiencia laboral, habilidades técnicas, proyectos desarrollados y canales de contacto a reclutadores y stakeholders del sector de software.
+El proyecto `ricardo-genaro-portfolio` es la aplicación web personal de Ricardo Genaro (Tech Lead Backend). Funciona como su portafolio profesional interactivo, diseñado bajo una estética **inmersiva de IDE / editor de código** (Dark Mode OLED), simulando la experiencia de VS Code con fuentes monoespaciadas (`Fira Code`), barra de pestañas de archivos, explorador de directorios lateral y numeración de líneas de código. El sitio sirve para presentar su perfil, experiencia laboral, habilidades técnicas, proyectos desarrollados y canales de contacto a reclutadores y stakeholders del sector de software.
 
 ---
 
@@ -18,7 +18,7 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
 
 1. **Página de Inicio (Hero - `/`):**
    * Saludo de bienvenida con estilo de consola animada.
-   * Declaración de su rol principal (*Tech Lead Backend Developer Specialist*).
+   * Declaración de su rol principal (*Tech Lead Backend*).
    * Enlace directo a su perfil de GitHub y acceso a su portafolio.
 
 2. **Sobre Mí (`/sobre-mi`):**
