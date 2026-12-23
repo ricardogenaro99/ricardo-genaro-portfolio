@@ -116,11 +116,18 @@ export const NavLinkStyle = styled(NavLink)`
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 8px;
   padding: 0 25px;
   position: relative;
   outline: none;
   transition: background-color 0.2s ease, color 0.2s ease,
     border-color 0.2s ease;
+
+  /* El encabezado fija el color de cada elemento; el icono sigue al enlace */
+  && svg,
+  && svg * {
+    color: inherit;
+  }
 
   &:hover {
     background: var(--primary-color-blue-active);
@@ -136,6 +143,11 @@ export const NavLinkStyle = styled(NavLink)`
     box-shadow: inset 0 -2px 0 var(--accent-color-orange);
     background: var(--primary-color-blue-active);
     color: var(--secondary-color-white);
+  }
+
+  /* Con el nombre a la izquierda, los cinco enlaces no caben con 25px */
+  @media ${device.tabletL} {
+    padding: 0 14px;
   }
 
   @media ${device.tabletM} {
