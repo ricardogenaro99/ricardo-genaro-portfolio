@@ -34,6 +34,17 @@ describe("Contactame page", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  test("el enlace de correo abre un mensaje con el asunto del portafolio", () => {
+    renderContactame();
+
+    const href = screen
+      .getByRole("link", { name: "mándame_un_correo" })
+      .getAttribute("href");
+    expect(href).toBe(
+      "mailto:genaro.choquehuanca.palli@gmail.com?subject=Contacto%20desde%20tu%20portafolio"
+    );
+  });
+
   test("submit vacío muestra errores en los 3 campos y no llama a fetch; errores se asignan a cada campo sin sobrescribirse ni mutar form", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
