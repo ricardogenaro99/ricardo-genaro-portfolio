@@ -1,14 +1,12 @@
 # Design System Master File
 
-> **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
-> If that file exists, its rules **override** this Master file.
-> If not, strictly follow the rules below.
+> Única referencia de diseño del portafolio. Si algo de aquí no coincide con el código, manda el código y se corrige este archivo.
 
 ---
 
 **Project:** Ricardo Genaro Portfolio
 **Theme:** IDE Dark Mode (VS Code inspired)
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-23
 **Category:** Developer Tool / IDE
 
 ---
@@ -98,8 +96,9 @@ overflow: visible;
 ### `WorkStationSectionTemplate`
 Área de scroll del contenido del editor. En desktop tiene scroll local; en móvil, scroll nativo del navegador.
 ```css
+flex: 1;
+max-height: 100%;
 overflow-y: auto;
-height: 100%;
 
 /* ≤ laptopS */
 max-height: none;
@@ -110,11 +109,15 @@ overflow-y: visible;
 Grid flexible para layouts de dos paneles (ej: Contactame).
 ```css
 display: grid;
-grid-template-columns: [prop];
-height: 100%;
+grid-template-columns: [prop]; /* 1.3fr 1fr por defecto */
+max-height: 100%;
+max-width: 1200px;
+overflow: hidden;
 
-/* ≤ tabletM */
+/* ≤ laptopS */
 grid-template-columns: 1fr;
+max-height: none;
+overflow: visible;
 ```
 
 ---
@@ -126,13 +129,13 @@ grid-template-columns: 1fr;
 Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 
 - **Props:** `tabs: Array<{ name: string, path: string, hash?: string, closeTo?: string }>`. Con `closeTo`, la pestaña lleva una "×" que navega a esa ruta (solo Proyectos).
-- **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` **y** (si existe `tab.hash`) `location.hash === tab.hash`.
+- **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` y `location.hash === tab.hash`. Sin hash, o con uno desconocido, se activa la primera pestaña de esa ruta.
 - **Navegación:** Al hacer clic, navega a `tab.path + tab.hash` (o solo `tab.path` si no hay hash).
 - **Iconos de archivo:** Se asignan según la extensión del nombre del archivo:
   - `.md` → `SiMarkdown` (verde)
   - `.json` → `SiJson` (amarillo)
   - `.js` → `SiJavascript` (amarillo dorado)
-  - otros → `RiCodeSSlashLine` (gris)
+  - otros → sin icono
 - **Responsivo:** Oculto en pantallas `≤ 830px` con `display: none`.
 
 ```jsx
@@ -152,11 +155,11 @@ Componente centralizado que mapea un string identificador a un icono SVG de `rea
 
 ```jsx
 <TechIcon name="react" />     // → SiReact
-<TechIcon name="aws" />       // → SiAmazonwebservices
-<TechIcon name="nodejs" />    // → SiNodedotjs
+<TechIcon name="aws" />       // → FaAws
+<TechIcon name="node" />      // → SiNodedotjs
 ```
 
-> **Regla:** Nunca importar iconos directamente en los componentes de datos/constantes. Siempre usar `TechIcon` como intermediario.
+> **Regla:** Nunca importar iconos directamente en los componentes de datos/constantes. Siempre usar `TechIcon` como intermediario. Hoy solo lo usan los filtros del panel lateral: en la lista y en los archivos de proyecto las tecnologías van como texto (`getTechNames`).
 
 ### ItemListSpanDefault (`src/app/components/sobre-mi/components/ItemListSpanDefault.js`)
 
@@ -174,7 +177,7 @@ Renderizador dinámico de contenido para las sub-secciones de Sobre Mí.
 - Lee `location.hash` para determinar qué item renderizar.
 - Filtra el array `items` y muestra **únicamente** el item cuyo `removeAccents(itemName)` coincide con el hash activo.
 - Si no hay hash, muestra el primer item como fallback.
-- **No usa `useScrollToAnchor`** — el contenido aislado siempre empieza en el tope.
+- Con un hash desconocido también muestra el primero.
 
 ### CardProyecto (`src/app/components/proyectos/components/CardProyecto.js`)
 
@@ -220,10 +223,11 @@ useEffect(() => {
 
 | Name        | Max Width | Uso Principal                              |
 | ----------- | --------- | ------------------------------------------ |
-| `mobileL`   | `463px`   | Colapso total de columnas                  |
-| `tabletM`   | `830px`   | Layout de explorador a columna única       |
+| `mobileL`   | `463px`   | Ajustes finos de tamaños y márgenes        |
+| `tabletM`   | `830px`   | Explorador y editor a columna única        |
 | `laptopS`   | `1124px`  | Cambio de scroll local a scroll de página  |
-| `laptopL`   | `1440px`  | Tope de ancho para grillas de proyectos    |
+
+El archivo define más tamaños (`mobileS`, `mobileM`, `tabletL`, `laptopM`…) para casos puntuales.
 
 ---
 
@@ -233,7 +237,7 @@ useEffect(() => {
 - ❌ **Otra tipografía o un segundo acento de interfaz**
 - ❌ **Emojis como iconos** — Usar SVG de `react-icons`
 - ❌ **Inline styles en componentes de página** — Todo estilo en Styled Components de `Templates.js` o `styles/StyledComponents.js`
-- ❌ **`useScrollToAnchor` en vistas con contenido aislado** — Provoca scroll al medio del pane
+- ❌ **Desplazar hasta un ancla en vistas con contenido aislado** — Deja el editor a medio camino
 - ❌ **Rutas relativas en `ItemListSpanDefault`** — Usar siempre rutas absolutas con `/sobre-mi/`
 - ❌ **Importar iconos en `globalConsts.js`** — El archivo de constantes debe ser puro JS, sin JSX
 - ❌ **`display: flex; align-items: center`** en `MainContainer` — Genera espacio vacío superior en móviles
@@ -255,6 +259,8 @@ Antes de entregar cualquier código de UI, verificar:
 - [ ] Layout responsivo probado en: 375px, 768px, 1024px, 1440px
 - [ ] Sin scroll anidado en móvil
 - [ ] Scroll reset funciona al cambiar de sección (no de hash)
+- [ ] Cambios visuales revisados también en Safari o WebKit
+- [ ] `pnpm test` y `pnpm build` en verde
 - [ ] Concordancia de nombres entre sidebar y pestañas (extensión `.md`, `.json`, `.js`)
 - [ ] `ModelContentSobreMi` filtra por hash activo correctamente
 - [ ] Filtros de proyectos inicializados sin selección (`active: false`)
