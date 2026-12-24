@@ -1,8 +1,8 @@
 # Perfil Profesional del Usuario: Genaro Choquehuanca Palli (Ricardo Genaro)
 
-Este documento contiene las directrices, perfil e historial profesional de Ricardo Genaro para guiar el comportamiento y las respuestas de Antigravity (su asistente de desarrollo).
+Este documento contiene las directrices, perfil e historial profesional de Ricardo Genaro para guiar el comportamiento y las respuestas de los agentes de desarrollo que trabajen en este repositorio.
 
-**Última actualización:** 2026-07-19
+**Última actualización:** 2026-12-23
 
 ---
 
@@ -20,12 +20,12 @@ Este documento contiene las directrices, perfil e historial profesional de Ricar
 ## 🛠️ Stack Tecnológico Principal
 
 - **Lenguajes:** JavaScript, TypeScript, Java.
-- **Backend:** Node.js, Spring Boot, microservicios, APIs REST.
-- **Cloud & DevOps:** AWS Stack (CDK, EKS, API Gateway, Lambda, Step Functions, EventBridge, RDS, DynamoDB, SQS, IAM, Secrets Manager), Google Cloud.
+- **Backend:** Node.js, NestJS, Spring Boot, microservicios, APIs REST.
+- **Cloud & DevOps:** AWS Stack (CDK, EKS, API Gateway, Lambda, Step Functions, EventBridge, RDS, DynamoDB, SQS, Cognito, IAM, Secrets Manager), Google Cloud.
 - **Bases de Datos:** Relacionales (RDS, PostgreSQL, MySQL) y NoSQL (DynamoDB, Redis, MongoDB).
-- **Frontend:** React, Angular, Vue, HTML5, CSS3, Styled Components.
-- **Herramientas & Metodologías:** Scrum (Certificado en Scrum Fundamentals), BPM (Camunda 7), Docker, CI/CD, Jira.
-- **Pruebas:** Pirámide de pruebas (Unit, Integration, E2E).
+- **Frontend:** React, Next.js, Angular, Vue, HTML5, CSS3, Styled Components.
+- **Herramientas & Metodologías:** Scrum (Certificado en Scrum Fundamentals), BPM (Camunda 7 Platform for Developers), Docker, CI/CD, Jira.
+- **Pruebas:** Pirámide de pruebas (Unit, Integration, E2E), Vitest y Playwright.
 
 ---
 
@@ -51,7 +51,7 @@ Este documento contiene las directrices, perfil e historial profesional de Ricar
 
 ---
 
-## 🤖 Guía de Interacción para el Asistente Virtual (Antigravity)
+## 🤖 Guía de Interacción para Agentes
 
 Cuando ayudes a Ricardo Genaro:
 
@@ -67,22 +67,22 @@ Cuando ayudes a Ricardo Genaro:
 Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguientes reglas y archivos de referencia:
 
 ### 1. Referencias de Contexto
-* **Estructura y Arquitectura:** Consulta el archivo [.agents/resumen-proyecto.md](file:///Users/ricardogenaro1999/Documents/GitHub/ricardogenaro99/ricardo-genaro-portfolio/.agents/resumen-proyecto.md) para entender la organización de carpetas, enrutamiento de vistas, patrones de navegación y dependencias del portafolio.
-* **Sistema de Diseño (UI/UX):** Consulta [.agents/design-system.md](file:///Users/ricardogenaro1999/Documents/GitHub/ricardogenaro99/ricardo-genaro-portfolio/.agents/design-system.md) para aplicar la paleta de colores (Night Owl), tipografía (`Fira Code`), templates de layout y reglas de componentes del tema **Dark Mode (OLED)**.
+* **Estructura y Arquitectura:** Consulta el archivo [resumen-proyecto.md](resumen-proyecto.md) para entender la organización de carpetas, enrutamiento de vistas, patrones de navegación y dependencias del portafolio.
+* **Sistema de Diseño (UI/UX):** Consulta [design-system.md](design-system.md) para aplicar la paleta de colores (Night Owl), tipografía (`Fira Code`), templates de layout y reglas de componentes del tema oscuro de editor.
 
 ### 2. Lineamientos Técnicos Obligatorios
 
-* **Uso de Styled Components:** Todo estilo modular de los componentes debe implementarse mediante `styled-components` en la subcarpeta `styles/` de cada módulo, utilizando variables CSS globales de `index.css` para fuentes y tamaños (ej. `var(--size-labels)`). **Nunca usar `inline styles` en componentes de página.**
+* **Uso de Styled Components:** Todo estilo modular de los componentes debe implementarse mediante `styled-components`, en la subcarpeta `styles/` del módulo o en el propio archivo si es un componente compartido, utilizando variables CSS globales de `index.css` para fuentes y tamaños (ej. `var(--size-labels)`). **Nunca usar `inline styles` en componentes de página.**
 
 * **Templates Centralizados:** Los layouts de página (explorer + editor, grids de columnas) deben usar los componentes de `src/app/templates/Templates.js`. No crear layouts ad-hoc en los archivos de página.
 
-* **Iconografía:** No utilices emojis como iconos. Utiliza iconos vectoriales de la librería `react-icons` (importando desde sub-paquetes específicos como `react-icons/si`, `react-icons/fa`, `react-icons/ri`) y agrégales un contenedor SVG estilizado. Para tecnologías, usar siempre el componente `TechIcon`.
+* **Iconografía:** No utilices emojis como iconos. Utiliza iconos vectoriales de la librería `react-icons` (sub-paquetes `si`, `fa` y `ri`). Los iconos de tecnología salen siempre de `TechIcon`, que hoy solo se usa en los filtros del panel lateral; en la lista y en los archivos de proyecto las tecnologías van como texto.
 
-* **Interactividad y Animaciones:** Los elementos interactivos deben contar con transiciones suaves (150-300ms) y animaciones escalonadas (stagger) en cascada al activarse hovers o eventos.
+* **Interactividad y Animaciones:** Los elementos interactivos deben contar con transiciones suaves (150-300ms) de color, fondo u opacidad. Sin animaciones en cascada ni efectos decorativos.
 
-* **Responsividad Estricta:** Todo nuevo componente de UI debe colapsar ordenadamente en pantallas móviles de tamaño ≤ 463px (`device.mobileL`). Los breakpoints están definidos en `Breakpoints.js`.
+* **Responsividad Estricta:** El explorador y el editor pasan a una columna en ≤ 830px (`device.tabletM`). Todo nuevo componente debe verse sin desbordes desde 375px. Los breakpoints están definidos en `Breakpoints.js`.
 
-* **Scroll Reset Pattern:** Usar `useRef` + `useEffect` vinculado a `location.pathname` (nunca a `location.hash`) para resetear el scroll al tope al cambiar de sección principal.
+* **Scroll Reset Pattern:** Usar `useRef` + `useEffect` vinculado a `location.pathname` (nunca a `location.hash`) para resetear el scroll al tope al cambiar de sección principal. `Proyectos` es la excepción: al volver de un archivo, la lista recupera su posición.
 
 * **Hash Navigation:** La concordancia entre el sidebar de `Sobre Mí` y las pestañas del editor se mantiene mediante rutas absolutas con hash (`/sobre-mi/aptitudes#stack`). Los items del sidebar muestran la extensión `.md` para concordar con los nombres de las pestañas.
 
@@ -90,9 +90,17 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 * **Filtros de Proyectos:** Los filtros de tecnología se inicializan sin selección (`active: false`) y se listan todos los proyectos. Al pulsar uno o varios, se muestran los proyectos que usan alguna de esas tecnologías.
 
+* **Añadir o quitar un proyecto:** Actualizar `PROJECTS` (`globalConsts.js`), `vercel.json` y `public/sitemap.xml`. Un test comprueba que coincidan. Publicar solo tecnologías y decisiones comprobadas en el código del proyecto.
+
+* **Añadir una página:** Además de la ruta, registrarla en `PAGES_META` (`usePageMeta.js`), `vercel.json` y `public/sitemap.xml`. Una ruta sin rewrite responde 404 en producción.
+
+* **Antes de entregar:** `pnpm test` y `pnpm build` en verde. Revisar los cambios visuales también en Safari o WebKit.
+
+* **Ramas:** Rama propia desde `develop`, PR a `develop` y después PR de `develop` a `master`, que es lo que publica en Vercel.
+
 ### 3. Patrones de React a Aplicar
 
-* **`React.memo`** para componentes de lista que reciben props estables (ej: `CardProyecto`, `SobreMiFormacionExperiencia`).
+* **`React.memo`** para componentes de lista que reciben props estables (ej: `CardProyecto`).
 * **`useCallback`** para funciones de estado que se pasan como props y podrían causar re-renders innecesarios.
 * **Operador ternario** (`condition ? JSX : null`) en lugar de `&&` para renderizado condicional, previniendo renderizado de valores falsy.
 * **`Set` para búsquedas de filtros** en lugar de `Array.includes`, logrando complejidad temporal O(1).
