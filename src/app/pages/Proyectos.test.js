@@ -135,7 +135,7 @@ describe("Proyectos page", () => {
       ["_scaffolder", "Node JS, TypeScript, Commander, Zod, Vitest"],
       [
         "_workfast",
-        "React, Node JS, Express, MongoDB, Firebase, Stripe, Material UI",
+        "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL (Neon), Prisma",
       ],
       ["_inicip", "React, WordPress (API REST), styled-components"],
     ]);
@@ -155,14 +155,7 @@ describe("Proyectos page", () => {
   test.each([
     ["_genaro_space", [["ver-sitio", "https://genaro-space.vercel.app/"]]],
     ["_quena", [["ver-proyecto", "https://quena-pe.vercel.app"]]],
-    [
-      "_workfast",
-      [
-        ["ver-landing", "https://workfast-landing.vercel.app/"],
-        ["ver-postulante", "https://workfast-postulate.vercel.app/"],
-        ["ver-reclutador", "https://workfast-recruiter.vercel.app/"],
-      ],
-    ],
+    ["_workfast", [["ver-sitio", "https://workfast.vercel.app"]]],
     ["_kinpet", [["ver-sitio", "https://kinpet.vercel.app"]]],
     [
       "_aws-cdk-nestjs",
@@ -205,7 +198,7 @@ describe("Proyectos page", () => {
     const names = [
       ...document.querySelectorAll("article button, article a"),
     ].map((action) => action.getAttribute("aria-label"));
-    expect(names).toHaveLength(17);
+    expect(names).toHaveLength(15);
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -348,7 +341,7 @@ describe("Proyectos page", () => {
 
     expect(results).toEqual([
       ["React", ["_kinpet", "_quena", "_workfast", "_inicip"]],
-      ["Node JS", ["_quena", "_aws-cdk-nestjs", "_scaffolder", "_workfast"]],
+      ["Node JS", ["_quena", "_aws-cdk-nestjs", "_scaffolder"]],
       [
         "TypeScript",
         [
@@ -357,6 +350,7 @@ describe("Proyectos page", () => {
           "_genaro_space",
           "_aws-cdk-nestjs",
           "_scaffolder",
+          "_workfast",
         ],
       ],
       ["AWS", ["_aws-cdk-nestjs"]],
@@ -372,7 +366,7 @@ describe("Proyectos page", () => {
     expect(getTitle()).toHaveTextContent("_quena");
 
     act(() => navigate(-1));
-    fireEvent.click(screen.getByText(/^Aplicación MERN/));
+    fireEvent.click(screen.getByText(/^Plataforma de empleo donde/));
     expect(pathname).toBe("/proyectos/workfast");
 
     act(() => navigate(-1));
@@ -382,7 +376,7 @@ describe("Proyectos page", () => {
     expect(pathname).toBe("/proyectos");
 
     vi.spyOn(window, "getSelection").mockReturnValue("texto");
-    fireEvent.click(screen.getByText(/^Aplicación MERN/));
+    fireEvent.click(screen.getByText(/^Plataforma de empleo donde/));
     expect(pathname).toBe("/proyectos");
   });
 
