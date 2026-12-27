@@ -13,16 +13,10 @@ import {
   WorkStationSectionTemplate,
 } from "app/templates/Templates";
 
-const Error404Container = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  padding: 0 5%;
-  text-align: center;
+/* Primera línea del archivo, alineada con la numeración del editor */
+const FileMessage = styled.h1`
+  color: var(--secondary-color-silver);
+  font-weight: 400;
 `;
 
 /* Con un mensaje propio, la página ya ofrece su navegación. Sin él, es un
@@ -31,11 +25,7 @@ const Error404 = ({ message }) => {
   const { pathname } = useLocation();
 
   if (message) {
-    return (
-      <Error404Container>
-        <h1>{message}</h1>
-      </Error404Container>
-    );
+    return <FileMessage>{message}</FileMessage>;
   }
 
   return (

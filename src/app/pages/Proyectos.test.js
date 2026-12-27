@@ -431,7 +431,7 @@ describe("Proyectos page", () => {
     ).toHaveAttribute("href", "https://quena-pe.vercel.app");
     expect(
       screen.getByRole("img", { name: /^Portada de Quena/ })
-    ).toHaveAttribute("height", "1560");
+    ).toHaveAttribute("height", "890");
     expect(errorSpy).not.toHaveBeenCalled();
   });
 

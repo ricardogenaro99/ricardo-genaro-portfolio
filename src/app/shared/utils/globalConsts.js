@@ -279,8 +279,8 @@ export const PROJECTS = [
     slug: "quena",
     featured: true,
     linkImage: quenaImage,
-    image: { width: 1280, height: 1560 },
-    alt: "Portada de Quena, con la opción de organizar un evento y los eventos destacados",
+    image: { width: 1440, height: 890 },
+    alt: "Portada de Quena, con el titular «Conciertos, bandas y salas en Lima», los botones para fans y músicos o para dueños de local y la foto de un bajista",
     tags: [
       "react",
       "node",
