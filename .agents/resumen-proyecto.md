@@ -109,7 +109,6 @@ El proyecto sigue una arquitectura modular en el frontend:
 * `styled-components`: Motor de estilos CSS-in-JS para encapsulación de diseño dinámico.
 * `react-icons`: Librería de iconos vectoriales (Simple Icons, Font Awesome, Remix Icon).
 * `react-router-dom`: Enrutamiento declarativo del lado del cliente con soporte de hash.
-* `web-vitals`: Instalada, pero `reportWebVitals()` se llama sin función, así que hoy no mide ni envía nada.
 
 ### Configuración y Despliegue
 * **Comando de Desarrollo:** `pnpm start` (puerto 3000)
@@ -180,5 +179,4 @@ src/
 * **Frontend Estático:** El portafolio no requiere de base de datos local ni servidor, ya que consume datos directamente del archivo de constantes estáticas `globalConsts.js` y de `pathNameLink.js` (Sobre Mí).
 * **Datos de Proyectos:** El filtrado de tecnologías se realiza completamente en memoria utilizando el estado local de React, lo que brinda una respuesta de UI instantánea sin latencia de red.
 * **Aislamiento de Secciones:** El componente `ModelContentSobreMi` depende del `location.hash` para determinar qué contenido renderizar. Si se accede sin hash o con uno desconocido, muestra el primer item de la lista como fallback.
-* **Código sin uso:** `src/app/hooks/useWindowDimensions.js` y `GridAutoFitTemplate` no se usan en ningún sitio.
 * **Concordancia Sidebar-Tabs:** En Sobre Mí, el sistema de archivos del explorador y las pestañas se mantienen sincronizados mediante rutas absolutas + hash anchors. Los nombres de archivo en el sidebar incluyen la extensión `.md` para concordar visualmente con las pestañas.
