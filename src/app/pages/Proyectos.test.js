@@ -8,6 +8,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { PROJECTS } from "app/shared/utils/globalConsts";
+import ProjectFile from "app/components/proyectos/components/ProjectFile";
 import ProjectLinks from "app/components/proyectos/components/ProjectLinks";
 import Proyectos from "./Proyectos";
 
@@ -137,7 +138,7 @@ describe("Proyectos page", () => {
         "_workfast",
         "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL (Neon), Prisma",
       ],
-      ["_inicip", "React, WordPress (API REST), styled-components"],
+      ["_inicip", "React, styled-components, Jest"],
     ]);
 
     // Sin scrollbars internos en las tarjetas de proyecto
@@ -434,12 +435,29 @@ describe("Proyectos page", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  // Hoy todos los proyectos tienen decisiones: se prueba con una copia sin ellas
   test("un proyecto sin decisiones omite esa sección", () => {
-    renderProyectos("/proyectos/inicip");
+    const inicip = PROJECTS.find(({ slug }) => slug === "inicip");
+    const renderFile = (project) =>
+      render(
+        <MemoryRouter>
+          <ProjectFile project={project} />
+        </MemoryRouter>
+      );
 
+    const { unmount } = renderFile(inicip);
     expect(getHeadings()).toEqual([
       "_inicip",
-      "// cómo llega una publicación al portal",
+      "// cómo cambió la fuente del contenido",
+      "// decisiones",
+      "// tecnologías",
+    ]);
+    unmount();
+
+    renderFile({ ...inicip, decisions: undefined });
+    expect(getHeadings()).toEqual([
+      "_inicip",
+      "// cómo cambió la fuente del contenido",
       "// tecnologías",
     ]);
   });

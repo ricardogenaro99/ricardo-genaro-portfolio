@@ -204,7 +204,7 @@ export const ICONS_TECH = [
   { name: "prisma", label: "Prisma", visible: false },
   { name: "playwright", label: "Playwright", visible: false },
   { name: "styledComponents", label: "styled-components", visible: false },
-  { name: "wordpress", label: "WordPress (API REST)", visible: false },
+  { name: "jest", label: "Jest", visible: false },
 ].map(addId);
 
 export const ICONS_TECH_MAP = ICONS_TECH.reduce((acc, tech) => {
@@ -554,15 +554,15 @@ export const PROJECTS = [
     slug: "inicip",
     linkImage: inicipImage,
     image: { width: 1657, height: 855 },
-    alt: "Portada del portal del INICIP",
-    tags: ["react", "wordpress", "styledComponents"],
-    year: "2022 - 2023",
+    alt: "Portada del portal del INICIP: un guerrero inca ante un muro de piedra y el titular «Ciencia policial hecha en el Perú»",
+    tags: ["react", "styledComponents", "jest"],
+    year: "2022 - 2026",
     metadata: {
-      rol: "Desarrollo frontend",
+      rol: "Diseño y desarrollo frontend",
       tipo: "Portal institucional",
     },
     description:
-      "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP.",
+      "Portal del instituto de investigación de la Escuela de Posgrado de la PNP, rediseñado en 2026.",
     projects: [
       {
         linkProject: "https://freelance-inicip.vercel.app",
@@ -570,15 +570,29 @@ export const PROJECTS = [
       },
     ],
     summary:
-      "Portal del INICIP, que forma parte de la Escuela de Posgrado de la PNP. El contenido se edita en WordPress.",
+      "Trabajo freelance de 2022 - 2023 para el INICIP, rediseñado en 2026. Es una muestra de portafolio, no el sitio oficial, y usa datos locales de ejemplo.",
     flow: {
-      title: "cómo llega una publicación al portal",
+      title: "cómo cambió la fuente del contenido",
       steps: [
-        { name: "WordPress", detail: "edición del contenido" },
-        { name: "API REST", detail: "entradas y archivos" },
-        { name: "Portal", detail: "React 18" },
+        { name: "Proyecto original", detail: "WordPress y su API REST" },
+        { name: "La API", detail: "ya no existe" },
+        { name: "Demo actual", detail: "datos locales de ejemplo" },
       ],
     },
+    decisions: [
+      {
+        title: "El muro es el índice.",
+        text: "Eliges una sección y sus artículos se iluminan.",
+      },
+      {
+        title: "El guerrero reemplaza al carrusel.",
+        text: "Sale de la portada de CHAPAQ y se para sobre el muro.",
+      },
+      {
+        title: "Sin menú lateral.",
+        text: "Las páginas interiores enlazan a sus hermanas y toman el color de su sección.",
+      },
+    ],
   },
 ].map(addId);
 
