@@ -358,7 +358,7 @@ export const PROJECTS = [
       tipo: "Cuaderno digital",
     },
     description:
-      "Mi cuaderno de crónicas, ensayos y notas de tecnología. Escribo en Obsidian y se publica como sitio estático.",
+      "Mi cuaderno de crónicas y ensayos. Escribo en Obsidian y se publica como sitio estático.",
     projects: [
       {
         alias: "ver-sitio",
@@ -367,7 +367,7 @@ export const PROJECTS = [
       },
     ],
     summary:
-      "Crónicas, ensayos y notas de tecnología desde Lima. Escribo en Obsidian y un script lo convierte en sitio web.",
+      "Crónicas y ensayos desde Lima. Escribo en Obsidian y un script lo convierte en sitio web.",
     flow: {
       title: "cómo llega una nota a la web",
       steps: [
