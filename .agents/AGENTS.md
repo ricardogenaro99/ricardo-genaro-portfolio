@@ -67,6 +67,7 @@ Cuando ayudes a Ricardo Genaro:
 Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguientes reglas y archivos de referencia:
 
 ### 1. Referencias de Contexto
+* **Backlog y estado:** Lee [backlog.md](backlog.md) antes de empezar una tarea y actualízalo al cerrarla.
 * **Estructura y Arquitectura:** Consulta el archivo [resumen-proyecto.md](resumen-proyecto.md) para entender la organización de carpetas, enrutamiento de vistas, patrones de navegación y dependencias del portafolio.
 * **Sistema de Diseño (UI/UX):** Consulta [design-system.md](design-system.md) para aplicar la paleta de colores (Night Owl), tipografía (`Fira Code`), templates de layout y reglas de componentes del tema oscuro de editor.
 

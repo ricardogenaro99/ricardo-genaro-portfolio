@@ -75,6 +75,7 @@ Una sola familia, `Fira Code`, con pesos 400, 500 y 600. Se carga en `index.html
 
 - `--transition` y `--transition-fast` combinan duración y curva. Las transiciones nombran sus propiedades, nunca `all`.
 - **Pulsado:** `pressable` (`src/app/shared/styles/pressable.js`) aplica `scale(0.97)` a botones, filtros y enlaces de acción. No se usa en texto corrido, pestañas ni cabeceras del acordeón.
+- **Lista y ficha de proyecto:** fundido con View Transitions (`useViewTransitionLocation`), de `--duration`. Solo entre rutas de `/proyectos`; sin API o con `prefers-reduced-motion` el cambio es directo.
 - **Hover:** siempre dentro de `@media (hover: hover) and (pointer: fine)`.
 - **`prefers-reduced-motion`:** `src/index.css` deja solo las transiciones de color y opacidad.
 
