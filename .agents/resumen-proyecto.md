@@ -3,7 +3,7 @@
 ## Cómo se hizo este análisis
 Este análisis se realizó mediante una inspección a fondo de la estructura local del repositorio, incluyendo archivos de configuración del proyecto (`package.json`, `vite.config.js`, `vercel.json`), puntos de entrada de renderizado (`src/index.js`, `src/App.js`), enrutamiento (`src/app/components/main/components/Main.js`), vistas principales (`src/app/pages/`) y la base de datos de constantes globales (`src/app/shared/utils/globalConsts.js`). Al ser un proyecto frontend estático (SPA), no hay base de datos ni servidor propio que analizar.
 
-**Última actualización:** 2026-12-23
+**Última actualización:** 2026-12-27
 
 ---
 
@@ -43,9 +43,10 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
 4. **Contáctame (`/contactame`):**
    * Formulario de contacto con validación y vista previa en tiempo real del mensaje (layout de dos columnas).
    * Sección de valores/información de contacto renderizada con estilo de variables de código.
+   * Mientras envía muestra `enviando…` y, al terminar, "Mensaje enviado" con la opción de escribir otro.
    * En pantallas móviles las dos columnas se colapsan en una sola.
 
-5. **Error 404:** Las rutas desconocidas muestran una página propia y responden con estado 404 en Vercel.
+5. **Error 404:** Las rutas desconocidas muestran una página propia, con enlaces al inicio y a los proyectos, y responden con estado 404 en Vercel (el build copia `index.html` a `404.html`).
 
 ---
 
@@ -76,8 +77,10 @@ El proyecto sigue una arquitectura modular en el frontend:
     * `Enumeracion` — Numerador de líneas de código (columna izquierda del editor).
     * `ComentMultiple` — Bloque de texto estilo comentario multi-línea (`/** ... **/`).
     * `Explorer` — Panel lateral de explorador de archivos y directorios.
+    * `ImageWithSkeleton` — Imagen con fondo plano mientras carga.
   * `utils/` — Constantes globales (`globalConsts.js`) y funciones de utilidad (`globalFuntions.js`).
-  * `styles/` — Breakpoints responsivos (`Breakpoints.js`).
+  * `styles/` — Breakpoints (`Breakpoints.js`), respuesta al pulsar (`pressable.js`) y colores de sintaxis (`CodeStyle.js`).
+  * `validators/` — Reglas y mensajes del formulario de contacto.
 * **`src/app/templates/Templates.js`:** Plantillas de layout reutilizables:
   * `ContainerExplorerAndContentTemplate` — Grid de dos columnas (explorer + editor).
   * `EditorPaneTemplate` — Contenedor del panel de edición con barra de tabs fija en la parte superior.
@@ -93,7 +96,7 @@ El proyecto sigue una arquitectura modular en el frontend:
 
 ### Responsividad
 * **Breakpoints** definidos en `src/app/shared/styles/Breakpoints.js`.
-* **`≤ tabletM (830px)`:** La barra de pestañas (`EditorTabBar`) se oculta con `display: none` y los filtros de Proyectos pasan del panel lateral a una fila superior. El layout de dos columnas (explorer + editor) cambia a una sola columna vertical, con alturas fluidas (`height: auto`) para scroll nativo del navegador.
+* **`≤ tabletM (830px)`:** La barra de pestañas (`EditorTabBar`) se oculta, salvo en Sobre Mí, donde se desplaza en horizontal; los filtros de Proyectos pasan del panel lateral a botones sobre la lista. El layout de dos columnas (explorer + editor) cambia a una sola columna vertical, con alturas fluidas (`height: auto`) para scroll nativo del navegador.
 * **`≤ laptopS (1124px)`:** El `WorkStationSectionTemplate` cambia de scroll local a `overflow: visible`, permitiendo que la página entera se desplace. Los dos paneles de Contáctame pasan a una columna.
 * **`≤ mobileL (463px)`:** Ajustes finos de tamaños y márgenes.
 
@@ -157,7 +160,10 @@ src/
 │   │   │   ├── TechIcon.js        # Mapeador string → SVG de tecnología
 │   │   │   └── editor-text-style/ # Enumeracion, ComentMultiple, Coment
 │   │   ├── styles/
-│   │   │   └── Breakpoints.js
+│   │   │   ├── Breakpoints.js
+│   │   │   ├── CodeStyle.js
+│   │   │   └── pressable.js
+│   │   ├── validators/          # Validación del formulario
 │   │   └── utils/
 │   │       ├── globalConsts.js    # Datos estáticos (PROJECTS, ICONS_TECH, enlaces)
 │   │       └── globalFuntions.js

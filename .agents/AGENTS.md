@@ -2,7 +2,7 @@
 
 Este documento contiene las directrices, perfil e historial profesional de Ricardo Genaro para guiar el comportamiento y las respuestas de los agentes de desarrollo que trabajen en este repositorio.
 
-**Última actualización:** 2026-12-23
+**Última actualización:** 2026-12-27
 
 ---
 
@@ -78,7 +78,7 @@ Cuando trabajes en este repositorio, debes guiarte estrictamente por las siguien
 
 * **Iconografía:** No utilices emojis como iconos. Utiliza iconos vectoriales de la librería `react-icons` (sub-paquetes `si`, `fa` y `ri`). Los iconos de tecnología salen siempre de `TechIcon`, que hoy solo se usa en los filtros del panel lateral; en la lista y en los archivos de proyecto las tecnologías van como texto.
 
-* **Interactividad y Animaciones:** Los elementos interactivos deben contar con transiciones suaves (150-300ms) de color, fondo u opacidad. Sin animaciones en cascada ni efectos decorativos.
+* **Interactividad y Animaciones:** Usar los tokens de movimiento de `index.css` (`--transition` de 200ms y `--transition-fast` de 120ms, nunca `all`), `pressable` en botones y enlaces de acción, y el hover solo dentro de `@media (hover: hover) and (pointer: fine)`. Respetar `prefers-reduced-motion`. Sin animaciones en cascada ni efectos decorativos. El detalle está en [design-system.md](design-system.md#movimiento).
 
 * **Responsividad Estricta:** El explorador y el editor pasan a una columna en ≤ 830px (`device.tabletM`). Todo nuevo componente debe verse sin desbordes desde 375px. Los breakpoints están definidos en `Breakpoints.js`.
 
