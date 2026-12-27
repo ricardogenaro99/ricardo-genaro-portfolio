@@ -62,7 +62,7 @@ Se ve y se recorre como un editor de código: explorador de archivos, pestañas 
 
 - **Un archivo por contenido.** Cada archivo del explorador muestra solo su contenido, y cada proyecto se abre en su propia dirección (`/proyectos/<slug>`).
 - **Filtros por tecnología.** La lista de proyectos se abre completa; al pulsar una tecnología quedan solo los que la usan.
-- **Móvil.** Hasta 830 px de ancho las pestañas se ocultan y el contenido pasa a una columna.
+- **Móvil.** Hasta 830 px de ancho el contenido pasa a una columna y las pestañas solo se ven en Sobre mí.
 
 Está hecho con React 18, React Router 7, styled-components y Vite, y se publica en Vercel.
 

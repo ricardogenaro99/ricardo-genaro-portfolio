@@ -6,7 +6,7 @@
 
 **Project:** Ricardo Genaro Portfolio
 **Theme:** IDE Dark Mode (VS Code inspired)
-**Last Updated:** 2026-12-23
+**Last Updated:** 2026-12-26
 **Category:** Developer Tool / IDE
 
 ---
@@ -60,6 +60,22 @@ Una sola familia, `Fira Code`, con pesos 400, 500 y 600. Se carga en `index.html
 | `--height-header`          | `56px`                            | Alto del header principal        |
 | `--height-footer`          | `50px`                            | Alto del footer                  |
 | `--line-height-work-station` | `28px`                          | Ritmo de línea del editor     |
+| `--height-main`            | `100dvh` menos header y footer    | Alto del área de contenido (con `100vh` de respaldo) |
+
+---
+
+### Movimiento
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--duration-fast` | `120ms` | Pulsado y casillas |
+| `--duration` | `200ms` | Color, menú móvil, acordeón, avisos e imágenes |
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Única curva |
+
+- `--transition` y `--transition-fast` combinan duración y curva. Las transiciones nombran sus propiedades, nunca `all`.
+- **Pulsado:** `pressable` (`src/app/shared/styles/pressable.js`) aplica `scale(0.97)` a botones, filtros y enlaces de acción. No se usa en texto corrido, pestañas ni cabeceras del acordeón.
+- **Hover:** siempre dentro de `@media (hover: hover) and (pointer: fine)`.
+- **`prefers-reduced-motion`:** `src/index.css` deja solo las transiciones de color y opacidad.
 
 ---
 
@@ -129,6 +145,7 @@ overflow: visible;
 Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 
 - **Props:** `tabs: Array<{ name: string, path: string, hash?: string, closeTo?: string }>`. Con `closeTo`, la pestaña lleva una "×" que navega a esa ruta (solo Proyectos).
+- **`showOnMobile`:** mantiene la barra en `≤ 830px` (solo Sobre mí).
 - **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` y `location.hash === tab.hash`. Sin hash, o con uno desconocido, se activa la primera pestaña de esa ruta.
 - **Navegación:** Al hacer clic, navega a `tab.path + tab.hash` (o solo `tab.path` si no hay hash).
 - **Iconos de archivo:** Se asignan según la extensión del nombre del archivo:
@@ -136,7 +153,7 @@ Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
   - `.json` → `SiJson` (amarillo)
   - `.js` → `SiJavascript` (amarillo dorado)
   - otros → sin icono
-- **Responsivo:** Oculto en pantallas `≤ 830px` con `display: none`.
+- **Responsivo:** Oculto en pantallas `≤ 830px`, salvo con `showOnMobile`: scroll horizontal, pestañas de 44px de alto y la activa a la vista.
 
 ```jsx
 // Ejemplo de uso:
@@ -146,7 +163,7 @@ const sobreMiTabs = [
   { name: "formación_académica.md", path: "/sobre-mi/formacion-experiencia", hash: "#formacion_academica" },
   { name: "stack.md", path: "/sobre-mi/aptitudes", hash: "#stack" },
 ];
-<EditorTabBar tabs={sobreMiTabs} />
+<EditorTabBar tabs={sobreMiTabs} showOnMobile />
 ```
 
 ### TechIcon (`src/app/shared/components/TechIcon.js`)
@@ -185,7 +202,7 @@ Fila de proyecto (en `React.memo`). Los destacados muestran captura a un lado; e
 
 "Ver detalles" y el clic en la fila abren el archivo del proyecto (`/proyectos/<slug>`).
 
-Los filtros están en el panel lateral en escritorio y en la fila superior por debajo de `830px`, nunca en ambos a la vez.
+Los filtros están en el panel lateral en escritorio y en botones sobre la lista por debajo de `830px`, nunca en ambos a la vez. Hasta `750px` los botones forman filas de tres.
 
 ### ProjectFile (`src/app/components/proyectos/components/ProjectFile.js`)
 
@@ -254,8 +271,8 @@ Antes de entregar cualquier código de UI, verificar:
 - [ ] No emojis usados como iconos (usar SVG de `react-icons`)
 - [ ] Todos los estilos en Styled Components, sin `inline styles` en JSX
 - [ ] `cursor: pointer` en todos los elementos clickeables
-- [ ] Hover states con transiciones suaves (150-300ms)
-- [ ] `EditorTabBar` oculto en `≤ 830px`
+- [ ] Hover solo con puntero fino y transiciones con los tokens de movimiento
+- [ ] `EditorTabBar` oculto en `≤ 830px`, excepto en Sobre mí
 - [ ] Layout responsivo probado en: 375px, 768px, 1024px, 1440px
 - [ ] Sin scroll anidado en móvil
 - [ ] Scroll reset funciona al cambiar de sección (no de hash)
