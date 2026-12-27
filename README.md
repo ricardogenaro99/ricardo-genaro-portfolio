@@ -52,7 +52,7 @@ Cada proyecto tiene su propia página en el portafolio, con su recorrido, decisi
 | [\_aws-cdk-nestjs](https://ricardo-genaro-portfolio.vercel.app/proyectos/aws-cdk-nestjs) | Plantilla de microservicios serverless con AWS CDK y NestJS |
 | [\_scaffolder](https://ricardo-genaro-portfolio.vercel.app/proyectos/scaffolder)         | CLI para crear proyectos desde plantillas                   |
 | [\_workfast](https://ricardo-genaro-portfolio.vercel.app/proyectos/workfast)             | Plataforma de empleo                                        |
-| [\_inicip](https://ricardo-genaro-portfolio.vercel.app/proyectos/inicip)                 | Portal institucional del INICIP                             |
+| [\_inicip](https://ricardo-genaro-portfolio.vercel.app/proyectos/inicip)                 | Portal del INICIP (muestra, no oficial)                     |
 
 ---
 
