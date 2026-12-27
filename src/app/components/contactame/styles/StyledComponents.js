@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
 
 const fadeInError = keyframes`
   from {
@@ -65,6 +66,21 @@ export const LabelTextAreaInputContainer = styled.div`
     &[aria-invalid="true"] {
       border-color: var(--accent-color-error);
     }
+  }
+`;
+
+/* Marca de línea modificada, como la de git: cae en el margen, fuera del flujo */
+export const FieldLine = styled(CodeStyleContainer)`
+  position: relative;
+
+  &[data-modified]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    width: 3px;
+    background: var(--accent-color-orange);
   }
 `;
 

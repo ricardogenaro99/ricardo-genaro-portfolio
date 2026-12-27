@@ -146,7 +146,7 @@ overflow: visible;
 Barra de pestañas que simula las tabs de archivos abiertas en VS Code.
 
 - **Props:** `tabs: Array<{ name: string, path: string, hash?: string, closeTo?: string }>`. Con `closeTo`, la pestaña lleva una "×" que navega a esa ruta (solo Proyectos).
-- **`showOnMobile`:** mantiene la barra en `≤ 830px` (solo Sobre mí).
+- **`showOnMobile`:** mantiene la barra en `≤ 830px` (Sobre mí, 404 y la barra de archivos de la ficha de proyecto).
 - **Activación:** Una pestaña se marca activa cuando `location.pathname === tab.path` y `location.hash === tab.hash`. Sin hash, o con uno desconocido, se activa la primera pestaña de esa ruta.
 - **Navegación:** Al hacer clic, navega a `tab.path + tab.hash` (o solo `tab.path` si no hay hash).
 - **Iconos de archivo:** Se asignan según la extensión del nombre del archivo:
@@ -203,11 +203,11 @@ Nombre y menú con las cuatro secciones; `_blog` va aparte y abre genaro-space e
 
 ### Error404 (`src/app/pages/Error404.js`)
 
-Mensaje centrado con los enlaces `ir-al-inicio` y `ver-proyectos`. Dentro de Sobre mí, una ruta desconocida muestra solo "Seleccione un archivo.", porque el panel lateral ya ofrece la navegación.
+Un archivo abierto del editor (pestaña `404.md` y números de línea) con los enlaces `ir-al-inicio` y `ver-proyectos`. Dentro de Sobre mí, una ruta desconocida muestra solo "Seleccione un archivo.", porque el panel lateral ya ofrece la navegación.
 
 ### Formulario de contacto
 
-Mientras envía, muestra `enviando…` en una región `role="status"`. Al terminar, "Mensaje enviado" y el botón `enviar-nuevo-mensaje`. El panel de código de la derecha repite lo escrito, con la fecha local en `YYYY-MM-DD`, y es decorativo (`aria-hidden`).
+El campo con el foco marca su línea en el panel de código con una barra naranja al margen, como una línea modificada de git. Mientras envía, muestra `enviando…` en una región `role="status"`. Al terminar, "Mensaje enviado" y el botón `enviar-nuevo-mensaje`. El panel de código de la derecha repite lo escrito, con la fecha local en `YYYY-MM-DD`, y es decorativo (`aria-hidden`).
 
 ### CardProyecto (`src/app/components/proyectos/components/CardProyecto.js`)
 
@@ -221,7 +221,9 @@ Los filtros están en el panel lateral en escritorio y en botones sobre la lista
 
 Detalle de un proyecto como archivo `.md` del editor, con dirección propia y pestaña junto a `proyectos.json`. No hay modal.
 
-- **Orden:** nombre, tipo · rol · año, resumen, recorrido, decisiones, tecnologías, enlaces, captura completa (si el proyecto tiene pantalla) y navegación al siguiente.
+- **Orden con captura:** nombre, tipo · rol · año, resumen, enlaces, captura completa, recorrido, decisiones, tecnologías y navegación al siguiente. La captura no pasa de 16 líneas de alto, para verse en la primera pantalla; el límite se aplica por el ancho y no la deforma.
+- **Orden sin captura:** igual, con los enlaces después de las tecnologías.
+- **Cambiar de proyecto en `≤ 830px`:** `MobileFilesBar`, una `EditorTabBar` con un archivo por proyecto. En escritorio está oculta: lo hace el árbol del panel lateral.
 - **Recorrido (`flow`):** pasos con línea superior gris y flecha naranja; se apila en `≤ laptopS`. Es el único momento visual del archivo, junto con la captura.
 - **Sin relleno:** si un proyecto no tiene `flow` ni `decisions`, esas secciones no aparecen.
 - **Contenido:** solo datos comprobados en el código del proyecto. El detalle debe añadir algo que la lista no dice.
@@ -285,7 +287,7 @@ Antes de entregar cualquier código de UI, verificar:
 - [ ] Todos los estilos en Styled Components, sin `inline styles` en JSX
 - [ ] `cursor: pointer` en todos los elementos clickeables
 - [ ] Hover solo con puntero fino y transiciones con los tokens de movimiento
-- [ ] `EditorTabBar` oculto en `≤ 830px`, excepto en Sobre mí
+- [ ] `EditorTabBar` oculto en `≤ 830px`, salvo con `showOnMobile`
 - [ ] Layout responsivo probado en: 375px, 768px, 1024px, 1440px
 - [ ] Sin scroll anidado en móvil
 - [ ] Scroll reset funciona al cambiar de sección (no de hash)
