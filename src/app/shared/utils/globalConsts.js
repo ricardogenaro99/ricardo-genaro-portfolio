@@ -219,7 +219,7 @@ export const PROJECTS = [
     featured: true,
     linkImage: kinpetImage,
     image: { width: 1440, height: 890 },
-    alt: "Portada de Kinpet, con un perro y el aviso de que su placa fue escaneada",
+    alt: "Portada de Kinpet, con un gato y el aviso de que su placa fue escaneada",
     tags: [
       "next",
       "react",
@@ -299,7 +299,7 @@ export const PROJECTS = [
       tipo: "Plataforma de conciertos",
     },
     description:
-      "Conciertos en vivo y gestión de locales: portal para fans y administración en un solo dominio. Monorepo con React 18, Hono v4 y Neon PostgreSQL.",
+      "Conciertos en vivo y gestión de locales: portal para fans y administración en un solo dominio.",
     projects: [
       {
         alias: "ver-proyecto",
@@ -341,7 +341,7 @@ export const PROJECTS = [
     slug: "genaro-space",
     featured: true,
     linkImage: genaroSpaceImage,
-    image: { width: 1097, height: 768 },
+    image: { width: 1440, height: 890 },
     alt: "Portada de genaro-space con el último ensayo publicado",
     tags: [
       "astro",
@@ -358,7 +358,7 @@ export const PROJECTS = [
       tipo: "Cuaderno digital",
     },
     description:
-      "Mi cuaderno de ensayos, libros, cine y fotos. Escribo en Obsidian y se publica como sitio estático. Hecho con Astro 7, Zod y Pagefind.",
+      "Mi cuaderno de crónicas, ensayos y notas de tecnología. Escribo en Obsidian y se publica como sitio estático.",
     projects: [
       {
         alias: "ver-sitio",
@@ -367,7 +367,7 @@ export const PROJECTS = [
       },
     ],
     summary:
-      "Mi cuaderno de ensayos, libros, cine y fotos. Escribo en Obsidian y un script lo convierte en sitio web.",
+      "Crónicas, ensayos y notas de tecnología desde Lima. Escribo en Obsidian y un script lo convierte en sitio web.",
     flow: {
       title: "cómo llega una nota a la web",
       steps: [

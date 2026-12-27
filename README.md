@@ -48,7 +48,7 @@ Cada proyecto tiene su propia página en el portafolio, con su recorrido, decisi
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | [\_kinpet](https://ricardo-genaro-portfolio.vercel.app/proyectos/kinpet)                 | Placas con QR para identificar y recuperar mascotas         |
 | [\_quena](https://ricardo-genaro-portfolio.vercel.app/proyectos/quena)                   | Conciertos en vivo y gestión de locales                     |
-| [\_genaro_space](https://ricardo-genaro-portfolio.vercel.app/proyectos/genaro-space)     | Cuaderno de ensayos, libros, cine y fotos                   |
+| [\_genaro_space](https://ricardo-genaro-portfolio.vercel.app/proyectos/genaro-space)     | Cuaderno de crónicas, ensayos y notas de tecnología         |
 | [\_aws-cdk-nestjs](https://ricardo-genaro-portfolio.vercel.app/proyectos/aws-cdk-nestjs) | Plantilla de microservicios serverless con AWS CDK y NestJS |
 | [\_scaffolder](https://ricardo-genaro-portfolio.vercel.app/proyectos/scaffolder)         | CLI para crear proyectos desde plantillas                   |
 | [\_workfast](https://ricardo-genaro-portfolio.vercel.app/proyectos/workfast)             | Plataforma de empleo                                        |
