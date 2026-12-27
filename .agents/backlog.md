@@ -6,19 +6,19 @@ Actualizado: 2026-12-27. Siguiente ticket libre: **FED-58**.
 
 ## Hecho
 
-| Ticket | Qué se hizo                                                                                                      | PR        |
-| ------ | ---------------------------------------------------------------------------------------------------------------- | --------- |
-| FED-48 | Ficha de `_workfast` al día                                                                                      | #58, #59  |
-| FED-49 | Arreglos en móvil, estados y movimiento (Fase 1)                                                                 | #60, #61  |
-| —      | Documentación técnica de `.agents` al día                                                                        | #62, #63  |
-| FED-50 | Ficha de `_inicip` con el estado actual                                                                          | #64, #65  |
-| FED-51 | Ficha de `_inicip` sin el recorrido «La API ya no existe»                                                        | #66, #67  |
-| FED-52 | Fichas de genaro-space, quena y kinpet; capturas nuevas de genaro-space y kinpet                                 | #66, #67  |
-| FED-53 | genaro-space sin anunciar notas de tecnología, que siguen en borrador                                            | #66, #67  |
-| FED-54 | Fase 2: captura arriba en las fichas, línea marcada en Contacto, 404 como `404.md`, barra de proyectos en móvil  | #68, #69  |
-| FED-55 | Meta de `/proyectos` con `_kinpet`; eliminado código sin uso y `web-vitals`                                      | #68, #69  |
-| FED-56 | View Transitions entre `/proyectos` y la ficha, sin efecto con `prefers-reduced-motion`                          | por abrir |
-| FED-57 | Captura horizontal de `_quena`, menú móvil que se cierra al navegar o ensanchar, aviso de Sobre mí en la línea 1 | por abrir |
+| Ticket | Qué se hizo                                                                                                      | PR       |
+| ------ | ---------------------------------------------------------------------------------------------------------------- | -------- |
+| FED-48 | Ficha de `_workfast` al día                                                                                      | #58, #59 |
+| FED-49 | Arreglos en móvil, estados y movimiento (Fase 1)                                                                 | #60, #61 |
+| —      | Documentación técnica de `.agents` al día                                                                        | #62, #63 |
+| FED-50 | Ficha de `_inicip` con el estado actual                                                                          | #64, #65 |
+| FED-51 | Ficha de `_inicip` sin el recorrido «La API ya no existe»                                                        | #66, #67 |
+| FED-52 | Fichas de genaro-space, quena y kinpet; capturas nuevas de genaro-space y kinpet                                 | #66, #67 |
+| FED-53 | genaro-space sin anunciar notas de tecnología, que siguen en borrador                                            | #66, #67 |
+| FED-54 | Fase 2: captura arriba en las fichas, línea marcada en Contacto, 404 como `404.md`, barra de proyectos en móvil  | #68, #69 |
+| FED-55 | Meta de `/proyectos` con `_kinpet`; eliminado código sin uso y `web-vitals`                                      | #68, #69 |
+| FED-56 | View Transitions entre `/proyectos` y la ficha, sin efecto con `prefers-reduced-motion`                          | #71      |
+| FED-57 | Captura horizontal de `_quena`, menú móvil que se cierra al navegar o ensanchar, aviso de Sobre mí en la línea 1 | #71      |
 
 Verificados el 2026-12-27, sin cambio de texto:
 
