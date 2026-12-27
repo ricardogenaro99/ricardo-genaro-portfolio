@@ -29,13 +29,11 @@ export const CodeStyleContainer = styled.code`
 
   .code-url {
     text-decoration: underline;
-    -ms-word-break: break-word;
-    word-break: break-word;
-    word-break: break-word;
-    -ms-hyphens: auto;
-    -moz-hyphens: auto;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    /* Un guion añadido parecería parte de la dirección */
+    -webkit-hyphens: none;
+    hyphens: none;
   }
 
   .code-join {
