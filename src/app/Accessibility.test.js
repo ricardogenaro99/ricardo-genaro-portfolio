@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "../App";
 
 const renderRoute = (route) => {
@@ -77,6 +77,23 @@ describe("Accesibilidad global", () => {
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent(name);
   });
+
+  test.each(["/no-existe", "/proyectos/no-existe"])(
+    "%s ofrece volver al inicio y a los proyectos",
+    (route) => {
+      renderRoute(route);
+
+      const main = within(screen.getByRole("main"));
+      expect(
+        main
+          .getAllByRole("link")
+          .map((link) => [link.textContent, link.getAttribute("href")])
+      ).toEqual([
+        ["ir-al-inicio", "/"],
+        ["ver-proyectos", "/proyectos"],
+      ]);
+    }
+  );
 
   test("los números de línea y delimitadores de comentario son decorativos", () => {
     const { container } = renderRoute("/sobre-mi");
