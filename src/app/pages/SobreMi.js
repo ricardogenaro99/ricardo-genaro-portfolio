@@ -36,7 +36,7 @@ const SobreMi = () => {
     <ContainerExplorerAndContentTemplate>
       <Explorer sections={sectionsExplorer()} />
       <EditorPaneTemplate>
-        <EditorTabBar tabs={sobreMiTabs} />
+        <EditorTabBar tabs={sobreMiTabs} showOnMobile />
         <WorkStationSectionTemplate ref={scrollRef}>
           <SobreMiContentWrapper>
             <Enumeracion>

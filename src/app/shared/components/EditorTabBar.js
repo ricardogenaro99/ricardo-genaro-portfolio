@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import styled, { css } from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 import { SiMarkdown, SiJson, SiJavascript } from "react-icons/si";
+import { device } from "../styles/Breakpoints";
 
 const TabBarContainer = styled.div`
+  position: relative;
   display: flex;
+  flex-shrink: 0;
   background: var(--primary-color-blue);
   border-bottom: 1px solid var(--lines-color);
   height: 35px;
@@ -19,13 +22,15 @@ const TabBarContainer = styled.div`
     background: rgba(255, 255, 255, 0.1);
   }
 
-  @media (max-width: 830px) {
-    display: none;
+  @media ${device.tabletM} {
+    /* 44px de área táctil más la línea inferior */
+    ${(props) => (props.$showOnMobile ? "height: 45px;" : "display: none;")}
   }
 `;
 
 const tabFrame = css`
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   height: 100%;
   border-right: 1px solid var(--lines-color);
@@ -45,6 +50,7 @@ const tabLabel = css`
   font-family: "Fira Code", monospace;
   font-size: 12px;
   text-decoration: none;
+  white-space: nowrap;
 
   .file-icon {
     margin-right: 8px;
@@ -100,8 +106,9 @@ const getFileIcon = (name) => {
   return null;
 };
 
-const EditorTabBar = ({ tabs = [] }) => {
+const EditorTabBar = ({ tabs = [], showOnMobile = false }) => {
   const { pathname, hash } = useLocation();
+  const barRef = useRef(null);
 
   // Sin hash, o con uno desconocido, se muestra la primera pestaña de la ruta
   const cleanLocation = pathname.replace(/\/$/, "");
@@ -111,8 +118,17 @@ const EditorTabBar = ({ tabs = [] }) => {
   const activeTab =
     routeTabs.find((tab) => tab.hash === hash) || routeTabs[0];
 
+  // Si las pestañas no caben, la activa queda centrada en la barra
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const active = bar.querySelector('[aria-current="page"]');
+    if (!active) return;
+    bar.scrollLeft =
+      active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+  }, [activeTab?.name]);
+
   return (
-    <TabBarContainer>
+    <TabBarContainer ref={barRef} $showOnMobile={showOnMobile}>
       {tabs.map((tab, i) => {
         const isActive = tab === activeTab;
         const destination = tab.hash ? `${tab.path}${tab.hash}` : tab.path;
