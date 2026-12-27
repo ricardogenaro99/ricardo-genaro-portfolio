@@ -203,11 +203,6 @@ export const ICONS_TECH = [
   { name: "pagefind", label: "Pagefind", visible: false },
   { name: "prisma", label: "Prisma", visible: false },
   { name: "playwright", label: "Playwright", visible: false },
-  { name: "express", label: "Express", visible: false },
-  { name: "mongodb", label: "MongoDB", visible: false },
-  { name: "firebase", label: "Firebase", visible: false },
-  { name: "stripe", label: "Stripe", visible: false },
-  { name: "mui", label: "Material UI", visible: false },
   { name: "styledComponents", label: "styled-components", visible: false },
   { name: "wordpress", label: "WordPress (API REST)", visible: false },
 ].map(addId);
@@ -506,54 +501,51 @@ export const PROJECTS = [
     name: "_workfast",
     slug: "workfast",
     linkImage: workfast,
-    image: { width: 1679, height: 898 },
-    alt: "Portada de Workfast",
-    tags: ["react", "node", "express", "mongodb", "firebase", "stripe", "mui"],
-    year: "2022",
+    image: { width: 1440, height: 890 },
+    alt: "Portada de Workfast con los botones para buscar empleo o publicar una oferta, y ofertas de ejemplo",
+    tags: ["next", "react", "typescript", "tailwind", "postgresql", "prisma"],
+    year: "2022 - 2026",
     metadata: {
       rol: "Desarrollo full stack",
       tipo: "Plataforma de empleo",
     },
-    description: "Aplicación MERN con API REST para la búsqueda de empleos.",
+    description:
+      "Plataforma de empleo donde los reclutadores publican ofertas y los postulantes siguen cada postulación.",
     projects: [
       {
-        alias: "ver-landing",
-        linkProject: "https://workfast-landing.vercel.app/",
-        prod: true,
-      },
-      {
-        alias: "ver-postulante",
-        linkProject: "https://workfast-postulate.vercel.app/",
-        prod: true,
-      },
-      {
-        alias: "ver-reclutador",
-        linkProject: "https://workfast-recruiter.vercel.app/",
+        alias: "ver-sitio",
+        linkProject: "https://workfast.vercel.app",
         prod: true,
       },
     ],
     summary:
-      "Plataforma de empleo con un portal para quien busca trabajo y otro para quien contrata.",
+      "Una sola aplicación para publicar ofertas, postular con CV y tomar cursos en video. Reemplaza cuatro repositorios de 2022.",
     flow: {
-      title: "cómo se conectan los dos portales",
+      title: "cómo se conecta todo",
       steps: [
-        { name: "Postulante y reclutador", detail: "dos aplicaciones React" },
-        { name: "API REST", detail: "Node.js y Express" },
-        { name: "Base de datos", detail: "MongoDB" },
+        {
+          name: "Postulante y reclutador",
+          detail: "una sola aplicación web",
+        },
+        { name: "Next.js", detail: "páginas y API juntas" },
+        {
+          name: "PostgreSQL",
+          detail: "datos en Neon y archivos privados en Vercel Blob",
+        },
       ],
     },
     decisions: [
       {
-        title: "Dos portales, una API.",
-        text: "Postulantes y empresas usan aplicaciones distintas sobre los mismos datos.",
+        title: "De cuatro repositorios a uno.",
+        text: "Páginas, API y base de datos se cambian y se prueban juntas.",
       },
       {
-        title: "Sesión verificada en el servidor.",
-        text: "La API valida el token de Firebase antes de responder.",
+        title: "Los CV son privados.",
+        text: "Solo los abren su dueño y la empresa que recibió la postulación.",
       },
       {
-        title: "Plan premium.",
-        text: "Se activa con un pago mediante Stripe.",
+        title: "El rol se comprueba en el servidor.",
+        text: "Cada página y cada ruta revisan quién entra y qué puede hacer.",
       },
     ],
   },
