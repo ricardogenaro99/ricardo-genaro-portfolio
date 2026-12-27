@@ -96,6 +96,14 @@ a, button, input, select, textarea {
     transform var(--transition-fast);
 }
 
+/* Fundido entre la lista de proyectos y sus archivos. Lo que no cambia, como
+   la cabecera y el pie, se ve igual durante la transición */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration);
+  animation-timing-function: var(--ease-out);
+}
+
 /* Sin desplazamientos ni escalas; se conservan los cambios de color y opacidad */
 @media (prefers-reduced-motion: reduce) {
   :root {
