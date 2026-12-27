@@ -20,17 +20,22 @@ describe("Error404 page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Error 404, página no encontrada"
     );
-    expect(
-      screen.getByRole("link", { name: "ir-al-inicio" })
-    ).toHaveAttribute("href", "/");
-    expect(
-      screen.getByRole("link", { name: "ver-proyectos" })
-    ).toHaveAttribute("href", "/proyectos");
+    expect(screen.getByRole("link", { name: "ir-al-inicio" })).toHaveAttribute(
+      "href",
+      "/"
+    );
+    expect(screen.getByRole("link", { name: "ver-proyectos" })).toHaveAttribute(
+      "href",
+      "/proyectos"
+    );
   });
 
   test("con un mensaje propio no repite la navegación", () => {
     renderError({ message: "Seleccione un archivo." });
 
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Seleccione un archivo."
+    );
     expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
 });

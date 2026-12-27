@@ -69,7 +69,7 @@ El proyecto sigue una arquitectura modular en el frontend:
 
 * **`src/app/pages/`:** Vistas de primer nivel mapeadas con las rutas del enrutador. Cada página gestiona su propio scroll ref, tabs y state.
 * **`src/app/components/`:** Componentes modulares específicos de cada sección (Inicio, Sobre Mí, Proyectos, Contacto).
-* **`src/app/hooks/`:** `useForm` (formulario y envío) y `usePageMeta` (título, descripción, canonical y `noindex` por ruta).
+* **`src/app/hooks/`:** `useForm` (formulario y envío), `useViewTransitionLocation` (fundido entre la lista de proyectos y sus archivos) y `usePageMeta` (título, descripción, canonical y `noindex` por ruta).
 * **`src/app/shared/`:**
   * `components/` — Componentes genéricos de UI reutilizables:
     * `EditorTabBar` — Barra de pestañas tipo VS Code con soporte de `path` + `hash`.
@@ -146,7 +146,7 @@ src/
 │   │   │       └── ItemCheckSpanDefault.js  # Filtro de tecnología en sidebar
 │   │   └── contactame/
 │   ├── helpers/              # helpHttp (fetch con límite de 10 s)
-│   ├── hooks/                # useForm, usePageMeta
+│   ├── hooks/                # useForm, usePageMeta, useViewTransitionLocation
 │   ├── pages/                # Vistas de primer nivel y sus tests
 │   │   ├── Hola.js
 │   │   ├── SobreMi.js        # Página con tabs, scroll reset y rutas anidadas
