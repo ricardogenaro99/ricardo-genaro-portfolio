@@ -570,15 +570,7 @@ export const PROJECTS = [
       },
     ],
     summary:
-      "Trabajo freelance de 2022 - 2023 para el INICIP, rediseñado en 2026. Es una muestra de portafolio, no el sitio oficial, y usa datos locales de ejemplo.",
-    flow: {
-      title: "cómo cambió la fuente del contenido",
-      steps: [
-        { name: "Proyecto original", detail: "WordPress y su API REST" },
-        { name: "La API", detail: "ya no existe" },
-        { name: "Demo actual", detail: "datos locales de ejemplo" },
-      ],
-    },
+      "Portal que hice como freelance en 2022 - 2023 para el INICIP y que rediseñé en 2026. Es una muestra de portafolio, no el sitio oficial.",
     decisions: [
       {
         title: "El muro es el índice.",

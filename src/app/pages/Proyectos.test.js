@@ -435,29 +435,29 @@ describe("Proyectos page", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  // Hoy todos los proyectos tienen decisiones: se prueba con una copia sin ellas
-  test("un proyecto sin decisiones omite esa sección", () => {
-    const inicip = PROJECTS.find(({ slug }) => slug === "inicip");
-    const renderFile = (project) =>
-      render(
-        <MemoryRouter>
-          <ProjectFile project={project} />
-        </MemoryRouter>
-      );
+  test("un proyecto sin recorrido omite esa sección", () => {
+    renderProyectos("/proyectos/inicip");
 
-    const { unmount } = renderFile(inicip);
     expect(getHeadings()).toEqual([
       "_inicip",
-      "// cómo cambió la fuente del contenido",
       "// decisiones",
       "// tecnologías",
     ]);
-    unmount();
+    expect(document.querySelector("article ol")).toBeNull();
+  });
 
-    renderFile({ ...inicip, decisions: undefined });
+  // Hoy todos los proyectos tienen decisiones: se prueba con una copia sin ellas
+  test("un proyecto sin decisiones omite esa sección", () => {
+    const quena = PROJECTS.find(({ slug }) => slug === "quena");
+    render(
+      <MemoryRouter>
+        <ProjectFile project={{ ...quena, decisions: undefined }} />
+      </MemoryRouter>
+    );
+
     expect(getHeadings()).toEqual([
-      "_inicip",
-      "// cómo cambió la fuente del contenido",
+      "_quena",
+      `// ${quena.flow.title}`,
       "// tecnologías",
     ]);
   });
