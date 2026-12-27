@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
 import { device } from "app/shared/styles/Breakpoints";
+import { pressable } from "app/shared/styles/pressable";
 
 /* La página se compone sobre la cuadrícula de líneas del editor: los altos y
    separaciones son múltiplos de una línea para cuadrar con la numeración */
@@ -76,6 +77,7 @@ export const QuickFilterButton = styled.button`
   border-radius: 8px;
   color: var(--secondary-color-silver);
   ${focusRing}
+  ${pressable}
 
   && {
     font-size: var(--size-code);
@@ -108,6 +110,7 @@ export const ResetFiltersButton = styled.button`
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
   ${focusRing}
+  ${pressable}
 
   ${QuickFiltersBar} & {
     justify-self: center;
@@ -226,6 +229,7 @@ export const ProjectAction = styled.button`
   text-underline-offset: 6px;
   cursor: pointer;
   ${focusRing}
+  ${pressable}
 
   && {
     font-size: var(--size-code);
@@ -245,11 +249,11 @@ export const ProjectAction = styled.button`
 `;
 
 export const UnavailableAction = styled(ProjectAction).attrs({ as: "span" })`
-  &&,
-  &&:hover {
+  && {
     color: var(--secondary-color-gray);
     text-decoration: none;
     cursor: default;
+    transform: none;
   }
 `;
 

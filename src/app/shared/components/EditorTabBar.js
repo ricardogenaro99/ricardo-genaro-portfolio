@@ -37,11 +37,13 @@ const tabFrame = css`
   background: ${(props) => (props.$active ? "var(--primary-color-blue-active)" : "transparent")};
   color: ${(props) => (props.$active ? "var(--secondary-color-white)" : "var(--secondary-color-gray)")};
   border-bottom: 1px solid ${(props) => (props.$active ? "var(--accent-color-orange)" : "transparent")};
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background-color var(--transition), color var(--transition);
 
-  &:hover {
-    background: var(--primary-color-blue-active);
-    color: var(--secondary-color-white);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--primary-color-blue-active);
+      color: var(--secondary-color-white);
+    }
   }
 `;
 
@@ -87,10 +89,11 @@ const CloseLink = styled(Link)`
   margin-right: 4px;
   color: var(--secondary-color-gray);
   text-decoration: none;
-  transition: color 0.15s ease;
 
-  &:hover {
-    color: var(--secondary-color-white);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--secondary-color-white);
+    }
   }
 
   &:focus-visible {

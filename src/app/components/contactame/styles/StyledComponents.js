@@ -3,7 +3,7 @@ import styled, { keyframes } from "styled-components";
 const fadeInError = keyframes`
   from {
     opacity: 0;
-    transform: translateY(-3px);
+    transform: translateY(var(--enter-shift));
   }
   to {
     opacity: 1;
@@ -22,7 +22,7 @@ export const LabelTextAreaInputContainer = styled.div`
     font-size: var(--size-caption);
     line-height: 1.2em;
     font-weight: 500;
-    animation: ${fadeInError} 0.3s ease-out;
+    animation: ${fadeInError} var(--transition);
   }
 
   input,
@@ -36,12 +36,12 @@ export const LabelTextAreaInputContainer = styled.div`
     color: var(--secondary-color-white);
     resize: none;
     font-family: inherit;
-    transition: border-color 0.25s ease, background-color 0.25s ease,
-      box-shadow 0.25s ease;
 
-    &:hover {
-      background: var(--primary-color-blue-active);
-      border-color: var(--secondary-color-gray-hover-item);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--primary-color-blue-active);
+        border-color: var(--secondary-color-gray-hover-item);
+      }
     }
 
     &:focus {
@@ -95,7 +95,7 @@ export const SubmitErrorBanner = styled.div`
   font-size: var(--size-code);
   line-height: 1.4;
   font-weight: 500;
-  animation: ${fadeInError} 0.25s ease-out;
+  animation: ${fadeInError} var(--transition);
 `;
 
 export const MensajeEnviadoContainer = styled.div`
