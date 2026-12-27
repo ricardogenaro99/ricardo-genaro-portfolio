@@ -10,7 +10,7 @@ const Container = styled.aside`
   > div {
     position: fixed;
     top: var(--height-header);
-    height: calc(100vh - var(--height-header) - var(--height-footer));
+    height: var(--height-main);
     width: var(--max-width-explorer);
     overflow-y: auto;
     > section > * {

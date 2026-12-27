@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
 import { device } from "../../../styles/Breakpoints";
+import { pressable } from "../../../styles/pressable";
 
 export const HeaderContainer = styled.div`
   top: 0;
@@ -60,10 +61,13 @@ export const ButtonMenu = styled.button`
     &:focus-visible {
       outline: 2px solid var(--accent-color-orange);
     }
-    &:hover {
-      background: var(--primary-color-blue-active);
-      * {
-        color: var(--secondary-color-gray-hover-item);
+    ${pressable}
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--primary-color-blue-active);
+        * {
+          color: var(--secondary-color-gray-hover-item);
+        }
       }
     }
   }
@@ -94,12 +98,7 @@ export const Nav = styled.nav`
       props.$watchMenu ? "translateX(0)" : "translateX(100%)"};
     visibility: ${(props) => (props.$watchMenu ? "visible" : "hidden")};
     pointer-events: ${(props) => (props.$watchMenu ? "auto" : "none")};
-    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-      visibility 0.24s;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
+    transition: transform var(--transition), visibility var(--transition);
 
     > section {
       display: grid;
@@ -120,8 +119,6 @@ export const NavLinkStyle = styled(NavLink)`
   padding: 0 25px;
   position: relative;
   outline: none;
-  transition: background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
 
   /* El encabezado fija el color de cada elemento; el icono sigue al enlace */
   && svg,
@@ -129,9 +126,11 @@ export const NavLinkStyle = styled(NavLink)`
     color: inherit;
   }
 
-  &:hover {
-    background: var(--primary-color-blue-active);
-    color: var(--secondary-color-gray-hover-item);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--primary-color-blue-active);
+      color: var(--secondary-color-gray-hover-item);
+    }
   }
 
   &:focus-visible {

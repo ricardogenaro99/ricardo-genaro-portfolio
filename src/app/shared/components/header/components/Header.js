@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RiMenuFill } from "react-icons/ri";
+import { RiCloseFill, RiMenuFill } from "react-icons/ri";
 import { Link } from "react-router-dom";
 import {
   ButtonMenu,
@@ -10,6 +10,8 @@ import Navbar, { NAV_ID } from "./Navbar";
 
 const Header = () => {
   const [watchMenu, setWatchMenu] = useState(false);
+
+  const MenuIcon = watchMenu ? RiCloseFill : RiMenuFill;
 
   const clickItemButtonMenu = () => setWatchMenu(!watchMenu);
 
@@ -28,7 +30,7 @@ const Header = () => {
             aria-controls={NAV_ID}
             onClick={clickItemButtonMenu}
           >
-            <RiMenuFill size={sizeButtonMenu} aria-hidden="true" />
+            <MenuIcon size={sizeButtonMenu} aria-hidden="true" />
           </ButtonMenu>
         </div>
 

@@ -5,7 +5,7 @@ import { FormContactame, MensajeEnviado } from "app/components/contactame";
 import ValuesContactame from "app/components/contactame/components/ValuesContactame";
 import { SectionExplorerSobreMi } from "app/components/sobre-mi";
 import { useForm } from "app/hooks/useForm";
-import { Explorer, Loader, EditorTabBar } from "app/shared/components";
+import { Explorer, EditorTabBar } from "app/shared/components";
 import { URL_MAIL, URL_WSP } from "app/shared/utils/globalConsts";
 import { validationsForm } from "app/shared/validators/ValidationsForm";
 import {
@@ -101,9 +101,9 @@ const Contactame = () => {
         <ContentGridTemplate gridTemplateColumns="1fr 1fr">
           <WorkStationSectionTemplate ref={scrollRef1}>
             <ContainerCenterTemplate>
-              {loading ? (
-                <Loader />
-              ) : response ? (
+              {/* Siempre montado para que el cambio de texto se anuncie */}
+              <p role="status">{loading ? "enviando…" : null}</p>
+              {loading ? null : response ? (
                 <MensajeEnviado clickNuevoMensaje={resetForm} />
               ) : (
                 <FormContactame

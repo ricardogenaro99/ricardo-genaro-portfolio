@@ -41,10 +41,12 @@ export const SectionExplorerSobreMi = styled.div`
       color: var(--secondary-color-gray);
       text-decoration: none;
     }
-    &:hover {
-      color: var(--secondary-color-gray-hover-item);
-      a {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
         color: var(--secondary-color-gray-hover-item);
+        a {
+          color: var(--secondary-color-gray-hover-item);
+        }
       }
     }
     a[aria-current="page"] {

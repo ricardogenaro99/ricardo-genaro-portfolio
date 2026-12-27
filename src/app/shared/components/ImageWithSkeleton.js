@@ -1,14 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import styled, { keyframes } from "styled-components";
-
-const shimmer = keyframes`
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-`;
+import styled from "styled-components";
 
 const SkeletonContainer = styled.div`
   position: relative;
@@ -26,15 +17,10 @@ const Skeleton = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--primary-color-blue) 25%,
-    var(--lines-color) 50%,
-    var(--primary-color-blue) 75%
-  );
-  background-size: 200% 100%;
-  animation: ${shimmer} 1.5s infinite linear;
-  display: ${(props) => (props.$loaded ? "none" : "block")};
+  background: var(--primary-color-blue-active);
+  opacity: ${(props) => (props.$loaded ? 0 : 1)};
+  transition: opacity var(--transition);
+  pointer-events: none;
   z-index: 2;
   border-radius: inherit;
 `;
@@ -45,7 +31,7 @@ const StyledImage = styled.img`
   object-fit: cover;
   object-position: top center;
   opacity: ${(props) => (props.$loaded ? 1 : 0)};
-  transition: opacity 0.4s ease-in-out;
+  transition: opacity var(--transition);
   z-index: 1;
   border-radius: inherit;
 `;
