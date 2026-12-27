@@ -106,25 +106,11 @@ export const MensajeEnviadoContainer = styled.div`
   gap: 30px;
   max-width: 400px;
 
-  * {
-    text-align: center;
-  }
+  text-align: center;
 
-  div {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    flex-wrap: wrap;
-
-    span {
-      font-size: var(--size-subheadline);
-      font-weight: 400;
-      color: var(--secondary-color-white);
-    }
-
-    img {
-      height: 50px;
-      width: 50px;
-    }
+  h2 {
+    font-size: var(--size-subheadline);
+    font-weight: 400;
+    color: var(--secondary-color-white);
   }
 `;

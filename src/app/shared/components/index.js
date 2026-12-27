@@ -10,7 +10,6 @@ import { Enumeracion } from "./editor-text-style/Enumeracion";
 import Explorer from "./Explorer";
 import { Footer } from "./footer";
 import { Header } from "./header";
-import Loader from "./loader/Loader";
 import ImageWithSkeleton from "./ImageWithSkeleton";
 import TechIcon from "./TechIcon";
 import EditorTabBar from "./EditorTabBar";
@@ -26,7 +25,6 @@ export {
   Enumeracion,
   Accordion,
   ButtonGray,
-  Loader,
   ButtonGrayContainer,
   ImageWithSkeleton,
   TechIcon,
