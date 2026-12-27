@@ -1,5 +1,6 @@
 .App {
   min-height: 100vh;
+  min-height: 100dvh;
   font-size: var(--size-labels);
   color: var(--secondary-color-gray);
   display: grid;

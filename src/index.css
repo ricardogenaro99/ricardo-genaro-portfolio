@@ -63,6 +63,15 @@
   --line-height-work-station: 28px;
 }
 
+/* El alto visible descuenta las barras del navegador móvil */
+@supports (height: 100dvh) {
+  :root {
+    --height-main: calc(
+      100dvh - var(--height-header) - var(--height-footer)
+    );
+  }
+}
+
 body {
   background: var(--primary-color-blue);
 }
