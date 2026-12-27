@@ -6,7 +6,7 @@
 
 **Project:** Ricardo Genaro Portfolio
 **Theme:** IDE Dark Mode (VS Code inspired)
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
 **Category:** Developer Tool / IDE
 
 ---
@@ -31,6 +31,7 @@ La fuente de verdad es `src/index.css`:
 | Único acento de interfaz | `#fea55f` | `--accent-color-orange` |
 | Error | `#cc6767` | `--accent-color-error` |
 | Líneas y bordes | `#1e2d3d` | `--lines-color` |
+| Fondo de botón | `#192735` (hover `#243241`) | `--button-gray`, `--button-gray-hover` |
 
 Los demás colores (verde, violeta, crema, amarillo) son de sintaxis: solo dentro de código o iconos de archivo.
 
@@ -195,6 +196,18 @@ Renderizador dinámico de contenido para las sub-secciones de Sobre Mí.
 - Filtra el array `items` y muestra **únicamente** el item cuyo `removeAccents(itemName)` coincide con el hash activo.
 - Si no hay hash, muestra el primer item como fallback.
 - Con un hash desconocido también muestra el primero.
+
+### Header (`src/app/shared/components/header/`)
+
+Nombre y menú con las cuatro secciones; `_blog` va aparte y abre genaro-space en otra pestaña. En `≤ 830px` el menú se pliega tras un botón, que muestra una X mientras está abierto.
+
+### Error404 (`src/app/pages/Error404.js`)
+
+Mensaje centrado con los enlaces `ir-al-inicio` y `ver-proyectos`. Dentro de Sobre mí, una ruta desconocida muestra solo "Seleccione un archivo.", porque el panel lateral ya ofrece la navegación.
+
+### Formulario de contacto
+
+Mientras envía, muestra `enviando…` en una región `role="status"`. Al terminar, "Mensaje enviado" y el botón `enviar-nuevo-mensaje`. El panel de código de la derecha repite lo escrito, con la fecha local en `YYYY-MM-DD`, y es decorativo (`aria-hidden`).
 
 ### CardProyecto (`src/app/components/proyectos/components/CardProyecto.js`)
 
