@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { pressable } from "../styles/pressable";
 
 export const ButtonGrayContainer = styled.button`
   cursor: pointer;
@@ -12,11 +13,13 @@ export const ButtonGrayContainer = styled.button`
   align-items: center;
   font-weight: 500;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  ${pressable}
 
-  &:not(.disabled):hover {
-    background: var(--button-gray-hover);
-    border-color: rgba(255, 255, 255, 0.08);
+  @media (hover: hover) and (pointer: fine) {
+    &:not(.disabled):hover {
+      background: var(--button-gray-hover);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
   }
 
   &:focus-visible {

@@ -89,6 +89,7 @@ export const ContentGridTemplate = styled.div`
 `;
 
 export const EditorPaneTemplate = styled.div`
+  min-width: 0;
   display: flex;
   flex-direction: column;
   height: 100%;

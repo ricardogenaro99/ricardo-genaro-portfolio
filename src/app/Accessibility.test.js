@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "../App";
 
 const renderRoute = (route) => {
@@ -22,13 +22,18 @@ describe("Accesibilidad global", () => {
       document.getElementById(button.getAttribute("aria-controls")).tagName
     ).toBe("NAV");
 
+    const menuIcon = button.innerHTML;
+
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-label", "Cerrar menú");
     expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(button.innerHTML).not.toBe(menuIcon);
+    expect(button.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
 
     fireEvent.click(screen.getByText("_proyectos"));
     expect(button).toHaveAttribute("aria-label", "Abrir menú");
     expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(button.innerHTML).toBe(menuIcon);
   });
 
   test("la navegación agrupa las secciones propias y deja el blog, externo, al final", () => {
@@ -77,6 +82,23 @@ describe("Accesibilidad global", () => {
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent(name);
   });
+
+  test.each(["/no-existe", "/proyectos/no-existe"])(
+    "%s ofrece volver al inicio y a los proyectos",
+    (route) => {
+      renderRoute(route);
+
+      const main = within(screen.getByRole("main"));
+      expect(
+        main
+          .getAllByRole("link")
+          .map((link) => [link.textContent, link.getAttribute("href")])
+      ).toEqual([
+        ["ir-al-inicio", "/"],
+        ["ver-proyectos", "/proyectos"],
+      ]);
+    }
+  );
 
   test("los números de línea y delimitadores de comentario son decorativos", () => {
     const { container } = renderRoute("/sobre-mi");

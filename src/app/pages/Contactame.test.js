@@ -34,6 +34,14 @@ describe("Contactame page", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  test("la vista de código muestra la fecha local en formato YYYY-MM-DD", () => {
+    vi.useFakeTimers({ now: new Date(2026, 0, 5, 23, 30) });
+    renderContactame();
+    vi.useRealTimers();
+
+    expect(screen.getByText("'2026-01-05'")).toBeInTheDocument();
+  });
+
   test("el enlace de correo abre un mensaje con el asunto del portafolio", () => {
     renderContactame();
 
@@ -178,7 +186,7 @@ describe("Contactame page", () => {
     fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Gracias!/i)).toBeInTheDocument();
+      expect(screen.getByText("Mensaje enviado")).toBeInTheDocument();
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -194,7 +202,7 @@ describe("Contactame page", () => {
     });
   });
 
-  test("fallo de red o respuesta errónea muestra banner role='alert' y no muestra 'Gracias!'", async () => {
+  test("fallo de red o respuesta errónea muestra banner role='alert' y no da el mensaje por enviado", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockRejectedValueOnce(new Error("Fallo de red"))
@@ -223,18 +231,18 @@ describe("Contactame page", () => {
 
     const networkAlert = await screen.findByRole("alert");
     expect(networkAlert).toHaveTextContent(/Fallo de red/i);
-    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+    expect(screen.queryByText("Mensaje enviado")).toBeNull();
 
     // Segundo intento con respuesta { err: true }
     fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
 
     const apiAlert = await screen.findByRole("alert");
     expect(apiAlert).toHaveTextContent(/Error interno del servidor/i);
-    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+    expect(screen.queryByText("Mensaje enviado")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  test("respuesta exitosa muestra 'Gracias!' y 'enviar-nuevo-mensaje' resetea el formulario", async () => {
+  test("respuesta exitosa confirma el envío y 'enviar-nuevo-mensaje' resetea el formulario", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
       ok: true,
       json: async () => ({ success: "true" }),
@@ -252,15 +260,25 @@ describe("Contactame page", () => {
       target: { name: "mensaje", value: "Hola Ricardo!" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+    const status = screen.getByRole("status");
+    expect(status).toBeEmptyDOMElement();
 
-    expect(await screen.findByText(/Gracias!/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /enviar-mensaje/i }));
+    expect(status).toHaveTextContent("enviando…");
+
+    expect(
+      await screen.findByRole("heading", { name: "Mensaje enviado" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Te responderé al correo que dejaste.")
+    ).toBeInTheDocument();
+    expect(status).toBeEmptyDOMElement();
 
     fireEvent.click(
       screen.getByRole("button", { name: /enviar-nuevo-mensaje/i })
     );
 
-    expect(screen.queryByText(/Gracias!/i)).toBeNull();
+    expect(screen.queryByText("Mensaje enviado")).toBeNull();
     expect(screen.getByLabelText(/_nombre:/i)).toHaveValue("");
     expect(screen.getByLabelText(/_email:/i)).toHaveValue("");
     expect(screen.getByLabelText(/_mensaje:/i)).toHaveValue("");

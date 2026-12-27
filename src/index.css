@@ -44,8 +44,14 @@
 
   --padding-work-station: 3%;
 
-  --transition-time: 0.18s;
-  --transition: ease var(--transition-time);
+  --duration-fast: 120ms;
+  --duration: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition: var(--duration) var(--ease-out);
+  --transition-fast: var(--duration-fast) var(--ease-out);
+
+  /* Distancia desde la que entran los avisos */
+  --enter-shift: -3px;
 
   --outline: 1px solid var(--lines-color);
 
@@ -55,6 +61,15 @@
   --height-main: calc(100vh - var(--height-header) - var(--height-footer));
 
   --line-height-work-station: 28px;
+}
+
+/* El alto visible descuenta las barras del navegador móvil */
+@supports (height: 100dvh) {
+  :root {
+    --height-main: calc(
+      100dvh - var(--height-header) - var(--height-footer)
+    );
+  }
 }
 
 body {
@@ -75,7 +90,24 @@ h1, h2, h3, b {
 }
 
 a, button, input, select, textarea {
-  transition: color var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition), text-decoration-color var(--transition),
+    box-shadow var(--transition), opacity var(--transition),
+    transform var(--transition-fast);
+}
+
+/* Sin desplazamientos ni escalas; se conservan los cambios de color y opacidad */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --enter-shift: 0px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, box-shadow, opacity !important;
+  }
 }
 
 *::-webkit-scrollbar {
@@ -88,8 +120,10 @@ a, button, input, select, textarea {
   border-radius: 1px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  *::-webkit-scrollbar-thumb:hover {
+    box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2);
+  }
 }
 
 *::-webkit-scrollbar-track {

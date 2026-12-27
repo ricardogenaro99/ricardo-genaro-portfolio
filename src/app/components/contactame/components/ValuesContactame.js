@@ -1,5 +1,6 @@
 import { Enumeracion } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
+import { formatLocalDate } from "app/shared/utils/globalFuntions";
 import { ContainerOneColumnGapTemplate } from "app/templates/Templates";
 
 const gapPadding = "25px";
@@ -41,7 +42,7 @@ const ValuesContactame = ({ form }) => {
             <span className="code-orange">fecha</span>
             <span className="code-simb">{":"}</span>
             <span className="code-cream code-join">
-              '{new Date().toDateString()}'
+              '{formatLocalDate(new Date())}'
             </span>
           </CodeStyleContainer>
           <CodeStyleContainer gap={gapCode}>

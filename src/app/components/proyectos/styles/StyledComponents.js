@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
 import { device } from "app/shared/styles/Breakpoints";
+import { pressable } from "app/shared/styles/pressable";
 
 /* La página se compone sobre la cuadrícula de líneas del editor: los altos y
    separaciones son múltiplos de una línea para cuadrar con la numeración */
@@ -56,44 +57,65 @@ export const QuickFiltersBar = styled.div`
 
   @media ${device.tabletM} {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    padding-bottom: 12px;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  /* Cinco filtros y "Restablecer" completan dos filas de tres */
+  @media ${device.tabletS} {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 480px;
   }
 `;
 
-const filterButton = css`
-  min-height: 44px;
-  background: transparent;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  ${focusRing}
-`;
-
 export const QuickFilterButton = styled.button`
-  ${filterButton}
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--button-gray);
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: var(--secondary-color-silver);
-  text-decoration-color: transparent;
+  ${focusRing}
+  ${pressable}
+
+  && {
+    font-size: var(--size-code);
+  }
+
+  @media ${device.tabletS} {
+    padding: 0;
+  }
 
   &[aria-pressed="true"] {
+    background: var(--primary-color-blue-active);
+    border-color: var(--accent-color-orange);
     color: var(--accent-color-orange);
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:not([aria-pressed="true"]):hover {
+      background: var(--button-gray-hover);
       color: var(--secondary-color-white);
-      text-decoration-color: var(--secondary-color-gray);
     }
   }
 `;
 
 export const ResetFiltersButton = styled.button`
-  ${filterButton}
+  min-height: 44px;
   justify-self: start;
+  background: transparent;
   color: var(--secondary-color-gray);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  ${focusRing}
+  ${pressable}
+
+  ${QuickFiltersBar} & {
+    justify-self: center;
+    font-size: var(--size-code);
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -207,6 +229,7 @@ export const ProjectAction = styled.button`
   text-underline-offset: 6px;
   cursor: pointer;
   ${focusRing}
+  ${pressable}
 
   && {
     font-size: var(--size-code);
@@ -226,11 +249,11 @@ export const ProjectAction = styled.button`
 `;
 
 export const UnavailableAction = styled(ProjectAction).attrs({ as: "span" })`
-  &&,
-  &&:hover {
+  && {
     color: var(--secondary-color-gray);
     text-decoration: none;
     cursor: default;
+    transform: none;
   }
 `;
 

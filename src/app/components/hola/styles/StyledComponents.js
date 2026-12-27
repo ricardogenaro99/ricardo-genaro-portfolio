@@ -12,8 +12,10 @@ export const CtaLink = styled(ButtonGrayContainer).attrs({ as: Link })`
           background: var(--accent-color-orange);
           color: var(--primary-color-blue);
 
-          &:not(.disabled):hover {
-            background: var(--secondary-color-white);
+          @media (hover: hover) and (pointer: fine) {
+            &:not(.disabled):hover {
+              background: var(--secondary-color-white);
+            }
           }
         `
       : ""}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import avatar from "app/assets/avatar-profile.webp";
 import {
   Avatar,
@@ -8,6 +8,15 @@ import {
 import { Coment, ImageWithSkeleton } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
 import { URL_GENARO_SPACE, URL_GITHUB } from "app/shared/utils/globalConsts";
+
+// Permite partir la dirección tras cada barra antes que a mitad de palabra
+const withUrlBreaks = (url) =>
+  url.match(/[^/]+\/*/g).map((part, i) => (
+    <Fragment key={part}>
+      {i > 0 ? <wbr /> : null}
+      {part}
+    </Fragment>
+  ));
 
 const Hola = () => {
   return (
@@ -39,7 +48,7 @@ const Hola = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              "{URL_GITHUB}"
+              "{withUrlBreaks(URL_GITHUB)}"
             </a>
           </CodeStyleContainer>
           <Coment>{"// explora mis publicaciones y jardín digital"}</Coment>
@@ -53,7 +62,7 @@ const Hola = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              "{URL_GENARO_SPACE}"
+              "{withUrlBreaks(URL_GENARO_SPACE)}"
             </a>
           </CodeStyleContainer>
         </div>
