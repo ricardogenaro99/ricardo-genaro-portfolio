@@ -22,13 +22,18 @@ describe("Accesibilidad global", () => {
       document.getElementById(button.getAttribute("aria-controls")).tagName
     ).toBe("NAV");
 
+    const menuIcon = button.innerHTML;
+
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-label", "Cerrar menú");
     expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(button.innerHTML).not.toBe(menuIcon);
+    expect(button.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
 
     fireEvent.click(screen.getByText("_proyectos"));
     expect(button).toHaveAttribute("aria-label", "Abrir menú");
     expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(button.innerHTML).toBe(menuIcon);
   });
 
   test("la navegación agrupa las secciones propias y deja el blog, externo, al final", () => {
