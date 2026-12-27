@@ -36,7 +36,7 @@ La aplicación está organizada en una arquitectura de pestañas interactivas ti
    * Filtros por tecnología (solo se ofrecen los que usa al menos un proyecto).
    * **Se entra sin filtros seleccionados**, con todos los proyectos a la vista; pulsar una tecnología muestra solo los que la usan.
    * Al activar/desactivar filtros, la galería se recalcula en tiempo real.
-   * Lista abierta con números de línea (`CardProyecto`): los tres destacados con captura y el resto en filas de texto. Cada proyecto se abre como archivo en `/proyectos/<slug>` (`ProjectFile`), con resumen, recorrido, decisiones, tecnologías, enlaces y captura. Hoy son siete: `kinpet`, `quena`, `genaro-space`, `aws-cdk-nestjs`, `scaffolder`, `workfast` e `inicip`.
+   * Lista abierta con números de línea (`CardProyecto`): los tres destacados con captura y el resto en filas de texto. Cada proyecto se abre como archivo en `/proyectos/<slug>` (`ProjectFile`), con resumen, enlaces y captura arriba (si tiene pantalla), recorrido, decisiones y tecnologías. Hoy son siete: `kinpet`, `quena`, `genaro-space`, `aws-cdk-nestjs`, `scaffolder`, `workfast` e `inicip`.
    * Los iconos de los filtros laterales salen de `TechIcon`; en la lista y en los archivos las tecnologías van como texto.
    * Enlaces a los sitios publicados, repositorios o paquetes de cada proyecto (`ProjectLinks`).
 
@@ -96,7 +96,7 @@ El proyecto sigue una arquitectura modular en el frontend:
 
 ### Responsividad
 * **Breakpoints** definidos en `src/app/shared/styles/Breakpoints.js`.
-* **`≤ tabletM (830px)`:** La barra de pestañas (`EditorTabBar`) se oculta, salvo en Sobre Mí, donde se desplaza en horizontal; los filtros de Proyectos pasan del panel lateral a botones sobre la lista. El layout de dos columnas (explorer + editor) cambia a una sola columna vertical, con alturas fluidas (`height: auto`) para scroll nativo del navegador.
+* **`≤ tabletM (830px)`:** La barra de pestañas (`EditorTabBar`) se oculta, salvo en Sobre Mí, el error 404 y la barra de archivos de la ficha de proyecto, donde se desplaza en horizontal; los filtros de Proyectos pasan del panel lateral a botones sobre la lista. El layout de dos columnas (explorer + editor) cambia a una sola columna vertical, con alturas fluidas (`height: auto`) para scroll nativo del navegador.
 * **`≤ laptopS (1124px)`:** El `WorkStationSectionTemplate` cambia de scroll local a `overflow: visible`, permitiendo que la página entera se desplace. Los dos paneles de Contáctame pasan a una columna.
 * **`≤ mobileL (463px)`:** Ajustes finos de tamaños y márgenes.
 
@@ -109,7 +109,6 @@ El proyecto sigue una arquitectura modular en el frontend:
 * `styled-components`: Motor de estilos CSS-in-JS para encapsulación de diseño dinámico.
 * `react-icons`: Librería de iconos vectoriales (Simple Icons, Font Awesome, Remix Icon).
 * `react-router-dom`: Enrutamiento declarativo del lado del cliente con soporte de hash.
-* `web-vitals`: Instalada, pero `reportWebVitals()` se llama sin función, así que hoy no mide ni envía nada.
 
 ### Configuración y Despliegue
 * **Comando de Desarrollo:** `pnpm start` (puerto 3000)
@@ -180,5 +179,4 @@ src/
 * **Frontend Estático:** El portafolio no requiere de base de datos local ni servidor, ya que consume datos directamente del archivo de constantes estáticas `globalConsts.js` y de `pathNameLink.js` (Sobre Mí).
 * **Datos de Proyectos:** El filtrado de tecnologías se realiza completamente en memoria utilizando el estado local de React, lo que brinda una respuesta de UI instantánea sin latencia de red.
 * **Aislamiento de Secciones:** El componente `ModelContentSobreMi` depende del `location.hash` para determinar qué contenido renderizar. Si se accede sin hash o con uno desconocido, muestra el primer item de la lista como fallback.
-* **Código sin uso:** `src/app/hooks/useWindowDimensions.js` y `GridAutoFitTemplate` no se usan en ningún sitio.
 * **Concordancia Sidebar-Tabs:** En Sobre Mí, el sistema de archivos del explorador y las pestañas se mantienen sincronizados mediante rutas absolutas + hash anchors. Los nombres de archivo en el sidebar incluyen la extensión `.md` para concordar visualmente con las pestañas.

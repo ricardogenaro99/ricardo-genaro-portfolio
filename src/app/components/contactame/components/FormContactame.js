@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ButtonGray } from "app/shared/components";
 import { MENSAJE_MAX_CARACTERES } from "app/shared/validators/ValidationsForm";
 import {
@@ -13,9 +14,18 @@ const FormContactame = ({
   onChange,
   onSubmit,
   onBlur,
+  onActiveFieldChange,
 }) => {
+  // Al quitar el formulario del documento no llega ningún blur
+  useEffect(() => () => onActiveFieldChange(null), [onActiveFieldChange]);
+
   return (
-    <FormContactameContainer onSubmit={onSubmit} noValidate>
+    <FormContactameContainer
+      onSubmit={onSubmit}
+      onFocus={(e) => onActiveFieldChange(e.target.name || null)}
+      onBlur={() => onActiveFieldChange(null)}
+      noValidate
+    >
       <LabelInput
         name="nombre"
         autoComplete="name"

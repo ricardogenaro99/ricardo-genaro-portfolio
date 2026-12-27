@@ -20,6 +20,20 @@ const renderContactame = () =>
   );
 
 describe("Contactame page", () => {
+  test("marca en la vista de código la línea del campo con el foco", () => {
+    renderContactame();
+    const marked = () =>
+      [...document.querySelectorAll("code[data-modified]")].map(
+        (line) => line.textContent
+      );
+
+    expect(marked()).toEqual([]);
+    fireEvent.focus(screen.getByLabelText(/_email:/i));
+    expect(marked()).toEqual(["email:'',"]);
+    fireEvent.blur(screen.getByLabelText(/_email:/i));
+    expect(marked()).toEqual([]);
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

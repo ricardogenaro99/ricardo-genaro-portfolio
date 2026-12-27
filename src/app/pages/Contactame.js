@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { RiExternalLinkFill, RiMailFill, RiWhatsappFill } from "react-icons/ri";
 import { FormContactame, MensajeEnviado } from "app/components/contactame";
@@ -82,6 +82,9 @@ const Contactame = () => {
     resetForm,
   } = useForm(initialForm, validationsForm);
 
+  // Campo con el foco, para marcar su línea en la vista de código
+  const [activeField, setActiveField] = useState(null);
+
   const contactameTabs = [{ name: "contactame.js", path: "/contactame" }];
   const location = useLocation();
   const scrollRef1 = useRef(null);
@@ -113,6 +116,7 @@ const Contactame = () => {
                   form={form}
                   errors={errors}
                   submitError={submitError}
+                  onActiveFieldChange={setActiveField}
                 />
               )}
             </ContainerCenterTemplate>
@@ -120,7 +124,7 @@ const Contactame = () => {
           <WorkStationSectionTemplate ref={scrollRef2}>
             {/* Duplicado decorativo del formulario */}
             <ContainerCenterTemplate aria-hidden="true">
-              <ValuesContactame form={form} />
+              <ValuesContactame form={form} activeField={activeField} />
             </ContainerCenterTemplate>
           </WorkStationSectionTemplate>
         </ContentGridTemplate>

@@ -492,9 +492,11 @@ describe("Proyectos page", () => {
           .map(() => "H2"),
       ]);
 
-      // Actual en la pestaña y en el árbol de archivos, que sustituye a los filtros
+      // Actual en la pestaña, en la barra móvil (oculta en escritorio) y en el
+      // árbol de archivos, que sustituye a los filtros
       const current = [...document.querySelectorAll('[aria-current="page"]')];
       expect(current.map((link) => link.textContent)).toEqual([
+        `${name}.md`,
         `${name}.md`,
         `${name}.md`,
       ]);
@@ -601,6 +603,21 @@ describe("Proyectos page", () => {
       expect(document.body).toHaveFocus();
     }
   );
+
+  test("un archivo de proyecto ofrece en móvil pasar directamente a otro", () => {
+    renderProyectos("/proyectos/kinpet");
+    const bar = () =>
+      within(document.querySelector('[aria-label="Cambiar de proyecto"]'));
+
+    const links = bar().getAllByRole("link", { hidden: true });
+    expect(links).toHaveLength(PROJECTS.length);
+
+    fireEvent.click(links[PROJECTS.length - 1]);
+
+    const last = PROJECTS[PROJECTS.length - 1];
+    expect(pathname).toBe(`/proyectos/${last.slug}`);
+    expect(getTitle()).toHaveTextContent(last.name);
+  });
 
   test("un proyecto desconocido muestra el error 404", () => {
     renderProyectos("/proyectos/no-existe");

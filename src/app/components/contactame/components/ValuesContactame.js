@@ -2,10 +2,11 @@ import { Enumeracion } from "app/shared/components";
 import { CodeStyleContainer } from "app/shared/styles/CodeStyle";
 import { formatLocalDate } from "app/shared/utils/globalFuntions";
 import { ContainerOneColumnGapTemplate } from "app/templates/Templates";
+import { FieldLine } from "../styles/StyledComponents";
 
 const gapPadding = "25px";
 const gapCode = "0 0.5em";
-const ValuesContactame = ({ form }) => {
+const ValuesContactame = ({ form, activeField }) => {
   return (
     <Enumeracion>
       <ContainerOneColumnGapTemplate gap={gapPadding}>
@@ -32,11 +33,16 @@ const ValuesContactame = ({ form }) => {
             <span className="code-simb">{"{"}</span>
           </CodeStyleContainer>
           {Object.entries(form).map(([key, value], i) => (
-            <CodeStyleContainer key={i} padding={gapPadding} gap={gapCode}>
+            <FieldLine
+              key={i}
+              padding={gapPadding}
+              gap={gapCode}
+              data-modified={key === activeField ? true : undefined}
+            >
               <span className="code-orange">{key}</span>
               <span className="code-simb">{":"}</span>
               <span className="code-cream code-join">'{value ?? ""}',</span>
-            </CodeStyleContainer>
+            </FieldLine>
           ))}
           <CodeStyleContainer padding={gapPadding} gap={gapCode}>
             <span className="code-orange">fecha</span>

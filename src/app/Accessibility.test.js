@@ -94,6 +94,7 @@ describe("Accesibilidad global", () => {
           .getAllByRole("link")
           .map((link) => [link.textContent, link.getAttribute("href")])
       ).toEqual([
+        ["404.md", route],
         ["ir-al-inicio", "/"],
         ["ver-proyectos", "/proyectos"],
       ]);
