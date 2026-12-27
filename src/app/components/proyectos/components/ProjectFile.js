@@ -25,6 +25,14 @@ const ProjectFile = ({ project, titleRef }) => {
     project;
   const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
+  const actions = (
+    <FileSection as="div">
+      <ProjectActions>
+        <ProjectLinks project={project} />
+      </ProjectActions>
+    </FileSection>
+  );
+
   return (
     <ProjectFileContainer>
       <BackLink as={Link} to="/proyectos">
@@ -37,6 +45,20 @@ const ProjectFile = ({ project, titleRef }) => {
       </WorkspaceTitle>
       <ProjectType>{`${metadata.tipo} · ${metadata.rol} · ${year}`}</ProjectType>
       <FileSummary>{summary}</FileSummary>
+
+      {/* Con captura, va con los enlaces en la primera pantalla */}
+      {project.linkImage ? (
+        <>
+          {actions}
+          <ProjectScreenshot
+            src={project.linkImage}
+            alt={alt}
+            width={image.width}
+            height={image.height}
+            $ratio={image.width / image.height}
+          />
+        </>
+      ) : null}
 
       {flow ? (
         <FileSection>
@@ -72,20 +94,7 @@ const ProjectFile = ({ project, titleRef }) => {
         <ProjectTech>{getTechNames(project.tags)}</ProjectTech>
       </FileSection>
 
-      <FileSection as="div">
-        <ProjectActions>
-          <ProjectLinks project={project} />
-        </ProjectActions>
-      </FileSection>
-
-      {project.linkImage ? (
-        <ProjectScreenshot
-          src={project.linkImage}
-          alt={alt}
-          width={image.width}
-          height={image.height}
-        />
-      ) : null}
+      {project.linkImage ? null : actions}
 
       <FileFooter aria-label="Navegación entre proyectos">
         <ProjectAction as={Link} to="/proyectos">

@@ -34,7 +34,7 @@ export const PAGES_META = [
     path: "/proyectos",
     title: "Proyectos | Ricardo Genaro",
     description:
-      "Proyectos de Ricardo Genaro: _genaro_space, _quena, _workfast y más, con su rol, arquitectura, tecnologías y enlaces a las demos.",
+      "Proyectos de Ricardo Genaro: _kinpet, _quena, _genaro_space y más, con su rol, arquitectura, tecnologías y enlaces a las demos.",
   },
   ...PROJECTS.map(({ name, slug, summary }) => ({
     path: `/proyectos/${slug}`,

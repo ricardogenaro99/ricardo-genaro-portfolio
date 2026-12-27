@@ -13,6 +13,7 @@ import {
   EmptyProjectsState,
   FiltersPanel,
   ItemCheckSpanDefault,
+  MobileFilesBar,
   ProjectFile,
   ProjectFilesTree,
   ProjectsSection,
@@ -39,6 +40,11 @@ import { ICONS_TECH, PROJECTS } from "app/shared/utils/globalConsts";
 import Error404 from "./Error404";
 
 const PROYECTOS_TABS = [{ name: "proyectos.json", path: "/proyectos" }];
+
+const PROJECT_FILE_TABS = PROJECTS.map((project) => ({
+  name: getProjectFileName(project),
+  path: getProjectPath(project),
+}));
 
 const SHORT_FILTER_LABELS = {
   aws: "AWS",
@@ -232,6 +238,11 @@ const Proyectos = () => {
       </FiltersPanel>
       <EditorPaneTemplate>
         <EditorTabBar tabs={tabs} />
+        {project ? (
+          <MobileFilesBar aria-label="Cambiar de proyecto">
+            <EditorTabBar tabs={PROJECT_FILE_TABS} showOnMobile />
+          </MobileFilesBar>
+        ) : null}
         <WorkStationSectionTemplate ref={scrollRef}>
           <ContainerProyectos>
             <Enumeracion>

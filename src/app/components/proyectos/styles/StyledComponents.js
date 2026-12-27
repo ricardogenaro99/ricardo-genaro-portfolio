@@ -405,9 +405,10 @@ export const Decision = styled.p`
   }
 `;
 
+/* El alto se limita por el ancho, así la captura no se deforma */
 export const ProjectScreenshot = styled.img`
   display: block;
-  width: 100%;
+  width: min(100%, calc(${line(16)} * ${(props) => props.$ratio}));
   height: auto;
   margin-top: ${line(1)};
   border: 1px solid var(--lines-color);
@@ -427,6 +428,20 @@ export const FileFooter = styled.nav`
 
   a > span {
     font-size: inherit;
+  }
+`;
+
+/* Para cambiar de archivo cuando el panel lateral se pliega */
+export const MobileFilesBar = styled.nav`
+  display: none;
+
+  @media ${device.tabletM} {
+    display: block;
+  }
+
+  /* La barra de desplazamiento restaría alto táctil a las pestañas */
+  > div::-webkit-scrollbar {
+    display: none;
   }
 `;
 
